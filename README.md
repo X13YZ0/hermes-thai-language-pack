@@ -1,4 +1,4 @@
-# Thai Language Pack for Hermes Agent
+![Thai Language Pack for Hermes Agent](docs/images/thai-language-pack.png)
 
 [อ่านภาษาไทย](README.th.md) · [Download v1.1.2](https://github.com/X13YZ0/hermes-thai-language-pack/releases/download/v1.1.2/hermes-thai-language-pack-1.1.2.zip) · [Release notes](https://github.com/X13YZ0/hermes-thai-language-pack/releases/tag/v1.1.2)
 
