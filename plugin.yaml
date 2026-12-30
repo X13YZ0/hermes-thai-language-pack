@@ -1,7 +1,7 @@
-name: hermes-siam-ui
-version: 1.2.1
-description: Siam UI (ภาษาไทย) for Hermes Desktop, CLI, Gateway and TUI, based on shoesroom13/hermes-lang-thai
+name: hermes-thai-language-pack
+version: 1.2.2
+description: Thai Language Pack – แพ็กภาษาไทยสำหรับ Hermes Desktop, CLI, Gateway และ TUI · ต่อยอดจาก shoesroom13/hermes-lang-thai
 provides_locales:
   - id: th
-    endonym: ไทย (Siam UI)
+    endonym: ภาษาไทย (Thai Language Pack)
     rtl: false
