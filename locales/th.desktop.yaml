@@ -1744,7 +1744,7 @@ contextMenu.link.openExternal: เปิดในเบราว์เซอร�
 contextMenu.link.openInApp: เปิดในเบราว์เซอร์ในแอป
 contextMenu.page.copyPageUrl: คัดลอก URL ของหน้า
 contextMenu.page.inspectElement: ตรวจสอบองค์ประกอบ
-cron.actionsTitle: การทำงานกับงาน Cron
+cron.actionsTitle: จัดการงานตามกำหนดเวลา
 cron.blueprints.custom: กำหนดเอง
 cron.blueprints.dialogDesc: กรอกรายละเอียดแล้วตั้งเวลา
 cron.blueprints.emptyDesc: ไม่มีบลูพริ้นต์อัตโนมัติในแบ็กเอนด์นี้
@@ -1757,7 +1757,7 @@ cron.blueprints.scheduling: กำลังตั้งเวลา...
 cron.blueprints.startFrom: เริ่มจาก
 cron.blueprints.subtitle: อัตโนมัติสำเร็จรูป
 cron.blueprints.tab: บลูพริ้นต์
-cron.close: ปิด Cron
+cron.close: ปิดหน้างานตามกำหนดเวลา
 cron.control.catchUpChoices.default: ใช้ค่าเริ่มต้น
 cron.control.catchUpChoices.run: เรียกใช้หนึ่งครั้งเมื่อกลับมา
 cron.control.catchUpChoices.skip: ข้ามรอบที่พลาด
@@ -1770,13 +1770,13 @@ cron.control.stop: หยุด
 cron.control.stopped: ยกเลิกงานแล้ว
 cron.control.stopping: กำลังหยุด…
 cron.count: '{0} งาน'
-cron.createAction: สร้าง Cron
+cron.createAction: สร้างงาน
 cron.createDesc: ตั้งเวลาพรอมป์ต์ให้รันอัตโนมัติ ใช้ไวยากรณ์ cron หรือวลีธรรมชาติ เช่น “ทุก 15 นาที”
-cron.createTitle: งาน Cron ใหม่
-cron.created: สร้าง Cron แล้ว
+cron.createTitle: สร้างงานตามกำหนดเวลา
+cron.created: สร้างงานแล้ว
 cron.customHint: นิพจน์ cron หรือวลี เช่น “ทุกชั่วโมง” หรือ “วันธรรมดา 9:00 น.”
 cron.customPlaceholder: 0 9 * * * หรือ weekdays at 9am
-cron.customScheduleLabel: กำหนดเวลเอง
+cron.customScheduleLabel: กำหนดเวลาเอง
 cron.dayFallback: วันที่ {0}
 cron.days.0: วันอาทิตย์
 cron.days.1: วันจันทร์
@@ -1788,8 +1788,8 @@ cron.days.6: วันเสาร์
 cron.days.7: วันอาทิตย์
 cron.deleteDescPrefix: 'การทำเช่นนี้จะนำ '
 cron.deleteDescSuffix: ' ออกอย่างถาวร และจะหยุดทำงานทันที'
-cron.deleteTitle: ลบงาน Cron หรือไม่?
-cron.deleted: ลบ Cron แล้ว
+cron.deleteTitle: ลบงานนี้หรือไม่?
+cron.deleted: ลบงานแล้ว
 cron.deleting: กำลังลบ...
 cron.deliverLabel: ส่งไปที่
 cron.deliverNeedsHomeChannel: ตั้งช่องหลักก่อน
@@ -1798,10 +1798,10 @@ cron.deliveryLabels.email: อีเมล
 cron.deliveryLabels.local: เดสก์ท็อปนี้
 cron.deliveryLabels.slack: Slack
 cron.deliveryLabels.telegram: Telegram
-cron.edit: แก้ไข Cron
+cron.edit: แก้ไขงาน
 cron.editDesc: อัปเดตกำหนดเวลา พรอมป์ต์ หรือปลายทางที่จะส่ง การเปลี่ยนแปลงมีผลในการรันครั้งถัดไป
 cron.editJob: แก้ไขงาน
-cron.editTitle: แก้ไขงาน Cron
+cron.editTitle: แก้ไขงานตามกำหนดเวลา
 cron.emptyDescNew: ตั้งเวลาพรอมป์ต์ให้รันตามนิพจน์ cron Hermes จะรันและส่งผลลัพธ์ไปยังปลายทางที่คุณเลือก
 cron.emptyDescSearch: ลองใช้คำค้นที่กว้างขึ้น
 cron.emptyTitleNew: ยังไม่มีงานตามกำหนดเวลา
@@ -1809,38 +1809,38 @@ cron.emptyTitleSearch: ไม่พบรายการที่ตรงกั
 cron.everyDayAt: ทุกวันเวลา {0}
 cron.everyDayOfWeekAt: ทุกวัน{0} เวลา {1}
 cron.everyHourAt: ทุกชั่วโมงที่ :{0}
-cron.failedDelete: ลบงาน Cron ไม่สำเร็จ
-cron.failedLoad: โหลดงาน Cron ไม่สำเร็จ
-cron.failedSave: บันทึกงาน Cron ไม่สำเร็จ
-cron.failedTrigger: เรียกใช้งาน Cron ไม่สำเร็จ
-cron.failedUpdate: อัปเดตงาน Cron ไม่สำเร็จ
+cron.failedDelete: ลบงานไม่สำเร็จ
+cron.failedLoad: โหลดงานตามกำหนดเวลาไม่สำเร็จ
+cron.failedSave: บันทึกงานไม่สำเร็จ
+cron.failedTrigger: เริ่มงานไม่สำเร็จ
+cron.failedUpdate: อัปเดตงานไม่สำเร็จ
 cron.frequencyLabel: ความถี่
 cron.hideRuns: ซ่อนการรัน
 cron.last: 'ล่าสุด:'
 cron.lastRunFailed: 'การรันครั้งล่าสุดล้มเหลว:'
-cron.loading: กำลังโหลดงาน Cron...
+cron.loading: กำลังโหลดงานตามกำหนดเวลา…
 cron.manage: จัดการ
 cron.modelDefault: ค่าเริ่มต้น (โมเดลส่วนกลาง)
 cron.modelLabel: โมเดล
 cron.monthlyOnDayAt: ทุกเดือนวันที่ {0} เวลา {1}
 cron.nameLabel: ชื่อ
 cron.namePlaceholder: สรุปตอนเช้า
-cron.newCron: Cron ใหม่
+cron.newCron: สร้างงานใหม่
 cron.next: 'ถัดไป:'
 cron.noRuns: ยังไม่มีการรัน
 cron.optional: ไม่บังคับ
 cron.overdueSince: 'เลยกำหนดตั้งแต่:'
-cron.pause: หยุด Cron ชั่วคราว
+cron.pause: หยุดงานชั่วคราว
 cron.pauseTitle: หยุดชั่วคราว
-cron.paused: หยุด Cron ชั่วคราวแล้ว
+cron.paused: หยุดงานชั่วคราวแล้ว
 cron.promptLabel: พรอมป์ต์
 cron.promptPlaceholder: สรุปเธรด Slack ที่ยังไม่ได้อ่านและอีเมล 5 อันดับแรกให้ฉัน...
 cron.promptRequired: ต้องระบุพรอมป์ต์
 cron.promptScheduleRequired: ต้องระบุพรอมป์ต์และกำหนดเวลา
 cron.queuedRun: การรันในคิว
-cron.resume: ทำ Cron ต่อ
+cron.resume: เปิดใช้งานอีกครั้ง
 cron.resumeTitle: ทำต่อ
-cron.resumed: ทำ Cron ต่อแล้ว
+cron.resumed: เปิดใช้งานอีกครั้งแล้ว
 cron.runAgain: รันอีกครั้ง
 cron.runHistory: ประวัติการรัน
 cron.saveChanges: บันทึกการเปลี่ยนแปลง
@@ -1862,7 +1862,7 @@ cron.scheduleRequired: ต้องระบุกำหนดเวลา
 cron.scriptBadge: สคริปต์
 cron.scriptLabel: สคริปต์
 cron.scriptOnlyEditHint: 'งานแบบสคริปต์ล้วน (ไม่มีพรอมป์ต์ AI) รหัสงาน:'
-cron.search: ค้นหางาน Cron...
+cron.search: ค้นหางาน…
 cron.showRuns: แสดงการรัน
 cron.states.completed: เสร็จสิ้น
 cron.states.disabled: ปิดใช้
@@ -1876,8 +1876,8 @@ cron.tabs.jobs: งาน
 cron.title: งานตามกำหนดเวลา
 cron.topOfHour: ทุกต้นชั่วโมง
 cron.triggerNow: เรียกใช้ทันที
-cron.triggered: เรียกใช้ Cron แล้ว
-cron.updated: อัปเดต Cron แล้ว
+cron.triggered: สั่งให้เริ่มงานแล้ว
+cron.updated: อัปเดตงานแล้ว
 cron.weekdaysAt: วันธรรมดาเวลา {0}
 desktop.archiveFailed: เก็บเข้าคลังไม่สำเร็จ
 desktop.archived: เก็บเข้าคลังแล้ว

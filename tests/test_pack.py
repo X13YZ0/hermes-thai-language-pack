@@ -18,6 +18,19 @@ class Pack(unittest.TestCase):
         self.assertIn('Copyright (c) 2026 shoesroom13', (ROOT / 'LICENSE').read_text())
         self.assertIn('shoesroom13/hermes-lang-thai', (ROOT / 'README.md').read_text(encoding='utf-8'))
 
+    def test_scheduled_job_actions_use_thai_not_cron_jargon(self):
+        data = catalog(ROOT / 'locales/th.desktop.yaml')
+        self.assertEqual(data['cron.newCron'], 'สร้างงานใหม่')
+        for key, value in data.items():
+            if key.startswith('cron.') and key not in {
+                'cron.createDesc', 'cron.customHint', 'cron.emptyDescNew', 'cron.scheduleHints.custom'
+            }:
+                self.assertNotRegex(value, r'(?i)\bcron\b', key)
+
+    def test_custom_schedule_label(self):
+        data = catalog(ROOT / 'locales/th.desktop.yaml')
+        self.assertEqual(data['cron.customScheduleLabel'], 'กำหนดเวลาเอง')
+
     def test_thai_actions_and_dynamic_fallback(self):
         data = catalog(ROOT / 'locales/th.desktop.yaml')
         for k in ('assistant.approval.allow', 'boot.ready', 'simplifiedAgents.settings'):
