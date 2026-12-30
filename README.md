@@ -1,8 +1,8 @@
-![Thai Language Pack for Hermes Agent](docs/images/thai-language-pack.png)
+# Thai Language Pack for Hermes Agent
 
-[อ่านภาษาไทย](README.th.md) · [Download ZIP v1.1.2](https://github.com/X13YZ0/hermes-thai-language-pack/releases/download/v1.1.2/hermes-thai-language-pack-1.1.2.zip) · [Release notes](https://github.com/X13YZ0/hermes-thai-language-pack/releases/tag/v1.1.2) · [Report a translation issue](https://github.com/X13YZ0/hermes-thai-language-pack/issues/new)
+[อ่านภาษาไทย](README.th.md) · [Download v1.1.2](https://github.com/X13YZ0/hermes-thai-language-pack/releases/download/v1.1.2/hermes-thai-language-pack-1.1.2.zip) · [Release notes](https://github.com/X13YZ0/hermes-thai-language-pack/releases/tag/v1.1.2)
 
-Use **Hermes Agent 1.1.2** in Thai on Desktop, CLI, Gateway, and TUI. This community pack changes menus, buttons, and system messages. It leaves chat replies and tool output in their original language.
+This community language pack translates menus, buttons, and system messages in Hermes Agent 1.1.2 across Desktop, CLI, Gateway, and TUI. It does not change the language of chat replies or translate tool output.
 
 ## Install
 
