@@ -1,6 +1,6 @@
 # Thai Language Pack – แพ็กภาษาไทยสำหรับ Hermes
 
-ชุดภาษา `hermes-thai-language-pack` รุ่น 1.2.3 สำหรับ Desktop รวมหน้าตาใหม่, CLI/Gateway และ TUI ใช้รหัสภาษา `th` อ้างอิง Hermes Agent 1.1.2 เฉพาะข้อความส่วนติดต่อผู้ใช้ ไม่เปลี่ยนภาษาในบทสนทนาและไม่แปลผลลัพธ์เครื่องมือ
+ชุดภาษา `hermes-thai-language-pack` รุ่น 1.1.2 สำหรับ Desktop รวมหน้าตาใหม่, CLI/Gateway และ TUI ใช้รหัสภาษา `th` อ้างอิง Hermes Agent 1.1.2 เฉพาะข้อความส่วนติดต่อผู้ใช้ ไม่เปลี่ยนภาษาในบทสนทนาและไม่แปลผลลัพธ์เครื่องมือ
 
 ## เครดิตและสัญญาอนุญาต
 
@@ -38,7 +38,7 @@ python tools/check.py --reference "C:\path\to\hermes-agent\locales"
 python tools/check.py --reference "C:\path\to\hermes-agent\locales" --json --strict
 python -m unittest discover -s tests
 hermes plugins validate . --json
-python tools/package.py dist/hermes-thai-language-pack-1.2.3.zip
+python tools/package.py dist/hermes-thai-language-pack-1.1.2.zip
 ```
 
 ตัวตรวจทำงานในเครื่องเมื่อเรียกใช้ ไม่ส่งข้อความออกไปภายนอก อ่าน `en.yaml`, `_keys.desktop.json` และ `_keys.tui.json` ตรวจคีย์ที่ขาด (`missing`) หรือเลิกใช้ (`obsolete`) ค่า YAML ซ้ำ/ผิดชนิด และตัวแปรของ Core รวมถึง `{name}` ในข้อความ Desktop 4 รายการที่กำหนดไว้ใน `DESKTOP_NAMED` (`format_errors`) คีย์ที่ขาดใช้ภาษาอังกฤษของ Hermes แทน ไม่ควรเติมข้อความเดาเพื่อให้ตัวเลขครบ โดยเฉพาะคีย์ที่ต้องอาศัยอาร์เรย์หรือเงื่อนไข
