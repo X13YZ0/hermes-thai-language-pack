@@ -1,6 +1,6 @@
-name: hermes-lang-th
-version: 1.1.0
-description: Thai (ภาษาไทย) language pack for Hermes Desktop, CLI, and TUI
+name: hermes-lang-th-plus
+version: 1.2.0
+description: Thai Plus (ภาษาไทย) for Hermes Desktop, CLI, Gateway and TUI, based on shoesroom13/hermes-lang-thai
 provides_locales:
   - id: th
     endonym: ไทย
