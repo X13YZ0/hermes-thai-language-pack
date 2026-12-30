@@ -1,0 +1,44 @@
+{
+  "core": {
+    "format_errors": [],
+    "matched": 3704,
+    "total": 3704,
+    "missing": [],
+    "obsolete": []
+  },
+  "desktop": {
+    "format_errors": [],
+    "matched": 8012,
+    "total": 8032,
+    "missing": [
+      "composer.followUpPlaceholders",
+      "composer.newSessionPlaceholders",
+      "composer.portalPlaceholders",
+      "composer.voiceAccessNous",
+      "cron.control.lastCancelled",
+      "desktop.machineUnreachable",
+      "desktop.yoloSystem",
+      "freePlanLimit.body",
+      "freePlanLimit.status",
+      "intro.custom",
+      "notifications.errors.errorPage",
+      "notifications.voice.authFallbackToNous",
+      "notifications.voice.subscriptionRefused",
+      "promptNotices.sessionCommands.titleSet",
+      "settings.backup.pitchPoints",
+      "shell.statusbar.planUsageTitle",
+      "sidebar.projects.branchOff",
+      "sidebar.projects.toggle",
+      "ui.sidebar.toggle",
+      "updates.wait.pillHint"
+    ],
+    "obsolete": []
+  },
+  "tui": {
+    "format_errors": [],
+    "matched": 1482,
+    "total": 1482,
+    "missing": [],
+    "obsolete": []
+  }
+}

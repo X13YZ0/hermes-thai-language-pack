@@ -46,6 +46,16 @@ billing.confirm.payNow: ชำระเงิน {0} ทันที
 billing.confirm.portalCardCharged: จะตัดเงินจากบัตรที่บันทึกไว้ในพอร์ทัล
 billing.confirm.title: ยืนยันการซื้อ
 billing.confirm.total: 'รวม: {0}'
+billing.keepGoing.body: ใช้เครดิตเมื่อโควตาที่รวมอยู่ในแพ็กเกจหมด
+billing.keepGoing.offLine: 'ใช้เครดิตเมื่อโควตาหมด: ปิด (Hermes จะรอให้โควตารีเซ็ต)'
+billing.keepGoing.offNote: เมื่อปิดไว้ Hermes จะรอให้โควตารีเซ็ต
+billing.keepGoing.onLine: 'ใช้เครดิตเมื่อโควตาหมด: เปิด (หักจากเครดิตเมื่อใช้โควตาในแพ็กเกจครบแล้ว)'
+billing.keepGoing.rowTurnOff: 'ใช้เครดิตเมื่อโควตาหมด: ปิดใช้งาน'
+billing.keepGoing.rowTurnOn: 'ใช้เครดิตเมื่อโควตาหมด: เปิดใช้งาน'
+billing.keepGoing.title: ใช้เครดิตเมื่อโควตาหมดไหม?
+billing.keepGoing.turnOn: เปิดใช้งาน
+billing.keepGoing.turnedOff: '✅ ใช้เครดิตเมื่อโควตาหมด: ปิดแล้ว Hermes จะรอให้โควตารีเซ็ต'
+billing.keepGoing.turnedOn: '✅ ใช้เครดิตเมื่อโควตาหมด: เปิดแล้ว เมื่อใช้โควตาในแพ็กเกจครบ Hermes จะหักจากเครดิตของคุณ'
 billing.limit.hint: ↑/↓ เลือก · 1-{0} เลือกด่วน · Enter ยืนยัน · Esc ย้อนกลับ
 billing.limit.noCapVisible: ไม่แสดงเพดานรายเดือน (จัดการบนพอร์ทัล)
 billing.limit.readOnly: วงเงินรายเดือนตั้งบนพอร์ทัล — ที่นี่ดูได้อย่างเดียว
@@ -85,6 +95,53 @@ billing.stepUp.resuming: กำลังดำเนินการเติม�
 billing.stepUp.stillNeedsApproval: '! การใช้จ่ายจากระยะไกลยังต้องได้รับการอนุมัติ — รัน /topup เพื่อลองใหม่ ไม่มีการตัดเงินจากบัตรของคุณ'
 billing.stepUp.title: อนุญาตการใช้จ่ายจากระยะไกล
 billing.stepUp.waitingForBrowser: กำลังรอเบราว์เซอร์…
+canonical.controls.compressed: ✓ บีบอัดประวัติการสนทนาแล้ว
+canonical.controls.compressedStale: ประวัติการสนทนาที่บีบอัดไว้ไม่ใช่ฉบับล่าสุด โปรดเปิดเซสชันอีกครั้ง
+canonical.controls.identityUnavailable: ไม่พบข้อมูลระบุตัวตนที่ใช้รันเซสชัน โปรดเชื่อมต่อใหม่ก่อนแก้ไข
+canonical.controls.launchToolsets: 'กำหนดชุดเครื่องมือไว้ตั้งแต่เริ่มเซสชันแล้ว: {0}'
+canonical.controls.modelUsage: 'วิธีใช้: /model <model> [--provider <provider>] [--session]'
+canonical.controls.notAvailable: เกตเวย์ที่ใช้ร่วมกันยังไม่รองรับ /{0}
+canonical.controls.retryUnsupported: '/retry: ไม่รองรับสื่อหรือส่วนของเนื้อหาที่ไม่ทราบชนิด'
+canonical.controls.unsupportedModelOption: 'เกตเวย์ที่ใช้ร่วมกันไม่รองรับตัวเลือกโมเดลนี้: {0}'
+canonical.images.noOwnerPath: อัปโหลดรูปภาพแล้ว แต่ไม่ได้รับพาธของไฟล์บนเครื่องเจ้าของเซสชัน
+canonical.images.notFound: 'ไม่พบรูปภาพ: {0}'
+canonical.images.tooLarge: รูปภาพมีขนาดเกินขีดจำกัดการอัปโหลด 20 MiB
+canonical.images.unsupported: ไม่รองรับรูปภาพนี้ ข้อมูลรูปภาพต้องเป็น PNG, JPEG, GIF หรือ WebP
+canonical.launch.invalidToolProgress: 'ค่า HERMES_TUI_TOOL_PROGRESS ไม่ถูกต้อง: {0}'
+canonical.launch.noSourcePolicy: เกตเวย์ไม่รองรับนโยบายเซสชันของ {0} โปรดอัปเดตหรือรีสตาร์ทเกตเวย์
+canonical.launch.noTuiPolicy: เกตเวย์ไม่รองรับนโยบายเซสชันของ TUI โปรดอัปเดตหรือรีสตาร์ทเกตเวย์
+canonical.launch.unsupportedOptions: 'เกตเวย์ไม่รองรับตัวเลือกการเริ่ม TUI ต่อไปนี้: {0}'
+canonical.launch.unsupportedSessionOptions: 'เกตเวย์ไม่รองรับตัวเลือกเซสชันต่อไปนี้: {0}'
+canonical.queue.clipboardImageFailed: 'อ่านรูปภาพจากคลิปบอร์ดไม่สำเร็จ: {0}'
+canonical.queue.discardFailed: 'ทิ้งรายการไม่สำเร็จ: {0}'
+canonical.queue.imagesNotRestored: ไม่ได้แนบรูปภาพจากพรอมป์ที่แก้ไขกลับมา {0} รูป (ฉบับร่างเปลี่ยนไป)
+canonical.queue.invalidRecord: 'ข้อมูลรายการที่รอส่งไม่ถูกต้อง: {0}'
+canonical.queue.journalCleanupFailed: 'ส่งข้อมูลแล้ว แต่ล้างบันทึกการส่งไม่สำเร็จ: {0}'
+canonical.queue.lostRow: '[พักคิว: รายการหายระหว่างรีสตาร์ท · ↑ เลือก, Ctrl+X ทิ้ง] {0}'
+canonical.queue.notSavedDraftKept: 'บันทึกข้อมูลที่ป้อนไม่สำเร็จ: {0} — ยังเก็บฉบับร่างไว้'
+canonical.queue.notSavedOrderNotRestored: 'บันทึกข้อมูลที่ป้อนไม่สำเร็จ: {0} — ยังเก็บคิวไว้ในเครื่องนี้ แต่คืนลำดับคิวที่บันทึกไว้ไม่ได้'
+canonical.queue.notSavedQueueKept: 'บันทึกข้อมูลที่ป้อนไม่สำเร็จ: {0} — ยังเก็บคิวไว้'
+canonical.queue.pasteNotApplied: ไม่ได้วางข้อความ เนื่องจากฉบับร่างปลายทางไม่มีอยู่แล้ว
+canonical.queue.serverRow: '[{0}] {1}'
+canonical.queue.statusInputNotSaved: ไม่ได้บันทึกข้อมูลที่ป้อน
+canonical.queue.unconfirmedPrefix: '[ยังไม่ยืนยัน · Alt+K ลองอีกครั้ง] '
+canonical.queue.unknownExecution: ไม่ทราบสถานะการทำงาน — กด Ctrl+X เพื่อทิ้งรายการก่อนลองอีกครั้ง
+canonical.submit.admissionNotConfirmed: ยังไม่ยืนยันว่าได้รับคำขอ — เก็บข้อมูลที่ป้อนไว้แล้ว กด Alt+K เพื่อลองอีกครั้งด้วยรหัสคำขอเดิม
+canonical.submit.busyTextOnly: ระหว่างทำงานจะแก้ไขคำสั่งได้ด้วยข้อความเท่านั้น — ยังเก็บรูปภาพไว้ ส่งได้ด้วย /queue
+canonical.submit.correction: 'สถานะการแก้ไข: {0}'
+canonical.submit.correctionRejected: ปฏิเสธการแก้ไข — ยังเก็บข้อมูลที่ป้อนไว้
+canonical.submit.deliveryNotResent: ยังไม่ยืนยันการส่ง — ตรวจสอบเซสชันก่อนส่งข้อมูลใหม่ ระบบไม่ได้ส่งข้อมูลที่เก็บไว้ซ้ำ
+canonical.submit.executionUnconfirmed: 'ยังไม่ยืนยันสถานะการทำงาน: {0}'
+canonical.submit.imageNotSubmitted: 'ไม่ได้ส่งรูปภาพ: {0} — ยังเก็บข้อมูลที่ป้อนไว้'
+canonical.submit.inputRetained: 'เก็บข้อมูลที่ป้อนไว้แล้ว: {0} — กด Alt+K เพื่อลองส่งคำขอเดิมอีกครั้ง'
+canonical.submit.interruptFailed: 'หยุดการทำงานไม่สำเร็จ: {0}'
+canonical.submit.legacyDelivery: เซสชันนี้ไม่รองรับการเก็บคำขอที่รับไว้แบบถาวร — ใช้วิธีส่งแบบเดิมแทน
+canonical.submit.legacyUnconfirmed: ยังไม่ยืนยันการส่งแบบเดิม — ยังเก็บข้อมูลที่ป้อนไว้ โปรดตรวจสอบเซสชันก่อนส่งข้อมูลใหม่
+canonical.submit.legacyUnconfirmedWith: 'ยังไม่ยืนยันการส่งแบบเดิม: {0} — ยังเก็บข้อมูลที่ป้อนไว้ โปรดตรวจสอบเซสชันก่อนส่งข้อมูลใหม่'
+canonical.submit.startupQuerySwitched: ข้ามคำถามตอนเริ่มต้น เนื่องจากเซสชันที่ใช้งานอยู่เปลี่ยนไป
+canonical.submit.statusAdmissionUnconfirmed: ยังไม่ยืนยันว่าได้รับคำขอ
+canonical.submit.statusDeliveryUnconfirmed: ยังไม่ยืนยันการส่ง
+canonical.submit.statusImageNotSubmitted: ไม่ได้ส่งรูปภาพ
 chatBits.branding.availableSkills: ทักษะที่ใช้ได้
 chatBits.branding.availableTools: เครื่องมือที่ใช้ได้
 chatBits.branding.charsSuffix: — {0} ตัวอักษร
@@ -123,6 +180,9 @@ chatBits.entry.noTty: 'hermes-tui: ไม่มี TTY'
 chatBits.messageLine.chars: '{0} ตัวอักษร'
 chatBits.messageLine.emptyToolResult: (ผลลัพธ์เครื่องมือว่างเปล่า)
 chatBits.messageLine.longMessage: '[ข้อความยาว]'
+chatBits.messageLine.pasteSection: 'ข้อความที่วาง #{0}'
+chatBits.messageLine.pasteSectionHideHint: '{0} บรรทัด · คลิกหรือกด Ctrl+P เพื่อซ่อน'
+chatBits.messageLine.pasteSectionShowHint: '{0} บรรทัด · คลิกหรือกด Ctrl+P เพื่อแสดง'
 chatBits.messageLine.response: ตอบกลับ
 chatBits.messageLine.systemMessage: (ข้อความจากระบบ)
 chatBits.queued.editing: ' · กำลังแก้ไข {0} · Ctrl+X ลบ · Esc ยกเลิก'
@@ -157,6 +217,8 @@ common.no: ไม่
 common.unknown: ไม่ทราบ
 common.yes: ใช่
 composer.interruptHint: Ctrl+C เพื่อหยุด…
+composer.pasteCollapseHint: กำลังแก้ไขข้อความที่วาง · Ctrl+P ย่อ
+composer.pasteExpandHint: Ctrl+P ขยายข้อความที่วางเพื่ออ่านหรือแก้ไข
 composer.placeholders.ask: อยากถามอะไรอยู่?
 composer.placeholders.config: ลองถามว่า “ตัวโหลด config ทำงานยังไง?”
 composer.placeholders.explain: ลองถามว่า “อธิบาย codebase นี้หน่อย”
@@ -171,12 +233,20 @@ connection.failure.expired: ลิงก์หมดอายุแล้ว
 connection.failure.failed: ไม่สำเร็จ
 connection.field.required: ต้องระบุ {0}
 connection.field.set: ตั้ง
+connection.header.account: '{0} · {1}'
 connection.header.moreToAnswer: ยังมีอีก {0} รายการที่ต้องตอบหลังจากนี้
 connection.hint.browser: Enter เปิดในเบราว์เซอร์ · Esc ข้าม · Ctrl+C หยุดรอบนี้
 connection.hint.finishing: Esc ปิด · Ctrl+C หยุดรอบนี้
 connection.hint.form: ↑/↓ หรือ Tab เลื่อน · ←/→ เลือก · Enter ยืนยัน · Esc ข้าม · Ctrl+C หยุดรอบนี้
 connection.hint.retry: ←/→ เลือก · Enter ยืนยัน · Esc ข้าม · Ctrl+C หยุดรอบนี้
 connection.hint.working: Esc ข้าม · Ctrl+C หยุดรอบนี้
+connection.launch.connectsTo: 'เชื่อมต่อกับ: {0}'
+connection.launch.env: 'ตัวแปรสภาพแวดล้อม: {0}'
+connection.launch.previously: 'ก่อนหน้านี้: {0}'
+connection.launch.runs: 'รัน: {0}'
+connection.launch.scrollHint: ({0}-{1}/{2} · PgUp/PgDn)
+connection.launch.workingDir: 'ไดเรกทอรีทำงาน: {0}'
+connection.namedAccount: Hermes ตั้งชื่อบัญชี {0} นี้ว่า {1} คุณเปลี่ยนชื่อได้ทุกเมื่อ
 connection.notice.answerNotDelivered: การตอบกลับไม่ได้ส่งถึง Hermes โปรดลองอีกครั้ง
 connection.notice.browserDidNotOpen: เบราว์เซอร์ไม่เปิด โปรดคัดลอกลิงก์ด้านบน
 connection.notice.restartFailed: Hermes ไม่สามารถเริ่มการดำเนินการนี้ใหม่ได้ โปรดลองอีกครั้ง
@@ -187,9 +257,51 @@ connection.status.pending: รออยู่…
 connection.status.working: กำลังทำงาน…
 connection.verb.authorize: อนุญาต
 connection.verb.connect: เชื่อมต่อ
+connection.verb.disable: ปิดใช้งาน
 connection.verb.enable: เปิดใช้งาน
 connection.verb.install: ติดตั้ง
 connection.verb.reconnect: เชื่อมต่อใหม่
+connection.verb.remove: นำออก
+connection.verb.update: อัปเดต
+connectors.add.name: ตั้งชื่อให้บัญชีใหม่ของ {0}
+connectors.add.nameHint: Enter เชื่อมต่อ · Esc ยกเลิก
+connectors.add.noApps: ไม่มีตัวเชื่อมต่อให้เพิ่ม
+connectors.add.pickApp: ต้องการเพิ่มบัญชีของแอปใด?
+connectors.add.pickHint: ↑/↓ เลือก · Enter ยืนยัน · Esc ยกเลิก
+connectors.empty: ยังไม่มีบัญชีที่เชื่อมต่อ กด a เพื่อเพิ่มบัญชี
+connectors.errorLine: 'ข้อผิดพลาด: {0}'
+connectors.hint: r เปลี่ยนชื่อ · a เพิ่ม · c เชื่อมต่อใหม่ · x นำออก · Tab บัญชีที่เลิกใช้ · Esc/q ปิด
+connectors.hintHealthy: r เปลี่ยนชื่อ · a เพิ่ม · x นำออก · Tab บัญชีที่เลิกใช้ · Esc/q ปิด
+connectors.link.hint: Enter เปิดในเบราว์เซอร์ · Esc หยุดรอ
+connectors.link.reconnectTitle: เชื่อมต่อบัญชี {0} ชื่อ {1} อีกครั้ง
+connectors.link.starting: กำลังเริ่ม…
+connectors.link.title: เชื่อมต่อบัญชี {0} ชื่อ {1}
+connectors.link.waiting: กำลังรอให้คุณดำเนินการในเบราว์เซอร์ให้เสร็จ…
+connectors.loading: กำลังโหลดบัญชี…
+connectors.notice.browserDidNotOpen: เบราว์เซอร์ไม่เปิดขึ้นมา โปรดคัดลอกลิงก์ด้านบน
+connectors.notice.connected: เชื่อมต่อบัญชี {0} ชื่อ {1} แล้ว
+connectors.notice.nameInvalid: ใช้ตัวอักษรภาษาอังกฤษพิมพ์เล็ก ตัวเลข หรือเครื่องหมาย - รวม 1–32 ตัว โดยขึ้นต้นด้วยตัวอักษรหรือตัวเลข
+connectors.notice.nameTaken: ชื่อนี้ถูกใช้แล้ว
+connectors.notice.notConnected: เชื่อมต่อกับ {0} ไม่สำเร็จ โปรดลองอีกครั้ง
+connectors.notice.removed: นำบัญชี {0} ชื่อ {1} ออกแล้ว
+connectors.notice.renamed: เปลี่ยนชื่อบัญชี {0} เป็น {1} แล้ว
+connectors.notice.retiredNoReconnect: เชื่อมต่อบัญชีที่เลิกใช้แล้วอีกครั้งไม่ได้ โปรดเพิ่มบัญชีอื่นแทน
+connectors.notice.stopped: หยุดรอแล้ว ลิงก์ยังใช้ได้จนกว่าจะหมดอายุ
+connectors.notice.waitEnded: หยุดรอแล้วเนื่องจากลิงก์หมดอายุ ดูสถานะบัญชีได้ในรายการ
+connectors.remove.confirm: นำบัญชี {0} ชื่อ {1} ออกไหม? Hermes จะออกจากระบบบัญชีนี้
+connectors.rename.hint: Enter บันทึก · Esc ยกเลิก
+connectors.rename.title: เปลี่ยนชื่อบัญชี {0} “{1}”
+connectors.retiredFolded: เลิกใช้แล้ว {0} บัญชี (กด Tab เพื่อแสดง)
+connectors.retiredShown: กำลังแสดงบัญชีที่เลิกใช้แล้ว {0} บัญชี (กด Tab เพื่อซ่อน)
+connectors.status.active: ใช้งานอยู่
+connectors.status.expired: หมดอายุ
+connectors.status.failed: ล้มเหลว
+connectors.status.inactive: ไม่ได้ใช้งาน
+connectors.status.pending: รอดำเนินการ
+connectors.status.retired: เลิกใช้แล้ว
+connectors.status.revoked: ถูกเพิกถอนสิทธิ์
+connectors.title: บัญชีที่เชื่อมต่อ
+connectors.unnamedTag: (ไม่มีชื่อ)
 content.faces.face01: (｡•́︿•̀｡)
 content.faces.face02: (◔_◔)
 content.faces.face03: (¬‿¬)
@@ -297,7 +409,9 @@ hints.modelPicker: เปิดตัวเลือกโมเดล (เก�
 hints.newline: แทรกบรรทัดใหม่
 hints.openEditor: เปิด $EDITOR (VSCode/Cursor ใช้ Alt+G แทนได้)
 hints.paste: วางข้อความ; /paste แนบรูปจากคลิปบอร์ด
+hints.pasteExpand: ขยายหรือย่อข้อความที่วาง (ถ้าช่องพิมพ์ไม่มีข้อความที่วาง จะใช้กับข้อความที่ส่งไปแล้ว)
 hints.redraw: วาดใหม่ / รีเฟรชหน้าจอ
+hints.rewindPicker: เมื่อช่องพิมพ์ว่างและไม่ได้ทำงานอยู่ กด Esc สองครั้งเพื่อเลือกแก้ไขพรอมป์ก่อนหน้า (/rewind)
 hints.sessionSwitcher: เปิดตัวสลับเซสชันสด (ข้อความในคิวจะถูกลบขณะแก้ไข)
 hints.shell: รันคำสั่ง shell (เช่น !ls, !git status)
 hints.undoRedo: ยกเลิก / ทำซ้ำการแก้ไข
@@ -457,8 +571,16 @@ journey.title: แผนที่การเรียนรู้
 libText.agentRows.agent: ตัวช่วย
 libText.agentRows.resultReady: ผลลัพธ์พร้อมแล้ว
 libText.agentRows.starting: กำลังเริ่ม…
+libText.attachments.audioToken: '[[ เสียง: {0} ]]'
 libText.attachments.imageToken: '[[ รูปภาพ {0} ]]'
+libText.attachments.videoToken: '[[ วิดีโอ: {0} ]]'
 libText.billingDialog.dismiss: ปิด
+libText.billingDialog.limitCreditsAdd: หรือเติมเครดิตด้วย /billing topup
+libText.billingDialog.limitCreditsBoth: หรือเติมเครดิตแล้วเปิด “ใช้เครดิตเมื่อโควตาหมด” ใน /billing topup
+libText.billingDialog.limitCreditsUse: หรือเปิด “ใช้เครดิตเมื่อโควตาหมด” ใน /billing topup เพื่อใช้เครดิตที่มีอยู่
+libText.billingDialog.limitOpenTopup: เปิด /billing topup
+libText.billingDialog.limitSwitchTo: สลับไปใช้ {0}
+libText.billingDialog.limitTitle: ใช้ครบโควตาแล้ว
 libText.billingDialog.nousDetail: เครดิต Nous ของคุณหมดแล้ว — เติมเครดิตเพื่อใช้งานต่อ
 libText.billingDialog.nousTitle: เครดิต Nous หมดแล้ว
 libText.billingDialog.openBillingPage: เปิดหน้าบิลลิ่ง
@@ -559,6 +681,20 @@ pickers.model.persist.onlySuffix: ' เท่านั้น'
 pickers.model.persist.scopeGlobal: ทั้งระบบ
 pickers.model.persist.scopeSession: เซสชันนี้
 pickers.model.persist.toggleHint: ' · ^g สลับ'
+pickers.model.plan.basis: 1× = ราคาของ {0}
+pickers.model.plan.free: ฟรี
+pickers.model.plan.limitNames.day: รายวัน
+pickers.model.plan.limitNames.month: รายเดือน
+pickers.model.plan.limitNames.top_tier: รายเดือนสำหรับโมเดลขนาดใหญ่
+pickers.model.plan.limitNames.week: รายสัปดาห์
+pickers.model.plan.limitReached: ใช้โควตา{0}ครบแล้ว
+pickers.model.plan.limitThenCredits: ตอนนี้โมเดลที่มีค่าใช้จ่ายจะหักเครดิตของคุณตามการใช้งานจริง
+pickers.model.plan.limitThenCreditsLarge: ตอนนี้โมเดลขนาดใหญ่จะหักเครดิตของคุณตามการใช้งานจริง
+pickers.model.plan.limitThenWait: ใช้ได้เฉพาะโมเดลฟรีจนกว่าจะรีเซ็ต
+pickers.model.plan.limitThenWaitLarge: งดใช้โมเดลขนาดใหญ่ชั่วคราวจนกว่าจะรีเซ็ต
+pickers.model.plan.resetsIn: รีเซ็ตในอีก {0}
+pickers.model.plan.sectionOther: โมเดลอื่น ๆ
+pickers.model.plan.sectionRecommended: แนะนำ
 pickers.model.provider.current: 'ปัจจุบัน: {0}'
 pickers.model.provider.filterHint: พิมพ์เพื่อกรอง · ↑/↓ เลือก
 pickers.model.provider.hint: ↑/↓ เลือก · Enter เลือกใช้ · ^d ตัดการเชื่อมต่อ · Esc ล้าง/ย้อนกลับ · q ปิด
@@ -592,6 +728,7 @@ pickers.session.currentOrDefault: ปัจจุบัน/ค่าเริ่
 pickers.session.draftModel: 'โมเดล: {0}'
 pickers.session.errors.alreadyClosed: เซสชันถูกปิดไปแล้ว
 pickers.session.errors.couldNotLoadResumable: โหลดเซสชันที่ทำต่อได้ไม่สำเร็จ
+pickers.session.errors.notAttached: มุมมองนี้ไม่ได้เชื่อมกับเซสชันนั้น จึงไม่ได้ปิดเซสชันใด
 pickers.session.hint.close: ' ปิด'
 pickers.session.hint.delete: ' ลบ'
 pickers.session.hint.model: ' โมเดล'
@@ -630,9 +767,23 @@ pickers.session.status.working: กำลังทำงาน
 pickers.session.title: เซสชัน
 prompt.approval.always: อนุญาตเสมอ
 prompt.approval.deny: ปฏิเสธ
-prompt.approval.moreLines: … อีก {0} บรรทัด (เนื้อหาเต็มอยู่ด้านบน)
 prompt.approval.once: อนุญาตครั้งเดียว
+prompt.approval.pageEnd: บรรทัดที่ {0}–{1} จาก {2} (จบ) · กด v เพื่อกลับไปด้านบนสุด
+prompt.approval.pageMore: บรรทัดที่ {0}–{1} จาก {2} · กด v เพื่อดูส่วนที่เหลือก่อนเลือก
+prompt.approval.schedule.always: อนุญาตให้ตั้งเวลางานใหม่เสมอ
+prompt.approval.schedule.batchCount: เลือกแล้ว {0} จาก {1} งาน
+prompt.approval.schedule.batchHint: ↑/↓ เลื่อน · Space/1-{0} เลือก/เลิกเลือกงาน · Enter ยืนยัน · Esc/Ctrl+C ปฏิเสธ
+prompt.approval.schedule.batchNone: ยังไม่ได้เลือกงาน · หากกดอนุญาต ระบบจะถือว่าปฏิเสธ
+prompt.approval.schedule.batchTitle: ⏰ ตั้งเวลางานเหล่านี้ไหม?
+prompt.approval.schedule.editTitle: ⏰ แก้ไขงานนี้ไหม?
+prompt.approval.schedule.jobsAbove: '  ↑ ด้านบนมีอีก {0} งาน'
+prompt.approval.schedule.jobsBelow: '  ↓ ด้านล่างมีอีก {0} งาน'
+prompt.approval.schedule.once: อนุญาต
+prompt.approval.schedule.session: อนุญาตสำหรับแชทนี้
+prompt.approval.schedule.title: ⏰ ตั้งเวลางานนี้ไหม?
 prompt.approval.session: อนุญาตในเซสชันนี้
+prompt.approval.tell: ปฏิเสธและบอก Hermes ว่าให้ทำอะไรแทน
+prompt.approval.tellHint: พิมพ์สิ่งที่ต้องการให้ Hermes ทำแทน · Enter ปฏิเสธและส่ง · Esc ย้อนกลับ
 prompt.approval.title: ⚠ ต้องการการอนุมัติ
 prompt.clarify.hint: ↑/↓ เลือก · Enter {0} · Tab/Shift+Tab สลับคำถาม · Esc/Ctrl+C ยกเลิก
 prompt.clarify.typingHint: Enter {0} · Esc ย้อนกลับ
@@ -644,6 +795,9 @@ prompt.clarify.toggle: Space สลับ
 prompt.confirm.cancel: ไม่
 prompt.confirm.confirm: ใช่
 prompt.confirm.hint: ↑/↓ เลือก · Enter ยืนยัน · Y/N ทางลัด · Esc ยกเลิก
+prompt.rewind.browse: ดูประวัติการสนทนา · ↑↓/jk เลื่อน · ←→/hl เลือกพรอมป์ · ↵ แก้ไข · f แยกเซสชัน · esc กลับ
+prompt.rewind.pending: ↺ กำลังแก้ไขพรอมป์ {0} — Enter ย้อนกลับมาที่นี่แล้วส่ง · Esc Esc ยกเลิก
+prompt.rewind.prime: กด esc อีกครั้งเพื่อแก้ไขข้อความก่อนหน้า
 rpc.requestFailed: คำขอไม่สำเร็จ
 secure.secret.forEnvVar: สำหรับ {0}
 secure.sudo.title: ต้องใช้รหัสผ่าน sudo
@@ -657,6 +811,7 @@ secure.vault.codeTitle: รหัสยืนยัน {0}
 secure.vault.codeHint: ป้อนเฉพาะบนหน้าเว็บ · ไม่แสดงให้โมเดลเห็น · Esc ข้าม
 session.approval.approved: อนุมัติแล้ว ({0})
 session.approval.denied: ปฏิเสธแล้ว
+session.common.interpolationFailed: 'ไม่ได้ส่ง: รัน {!…} ไม่ได้ ({0}) — ยังเก็บข้อมูลที่ป้อนไว้'
 session.common.invalidResponse: 'ข้อความตอบกลับไม่ถูกต้อง: {0}'
 session.handoff.exitedWithCode: hermes {0} ออกจากโปรแกรมแล้ว รหัส {1}
 session.handoff.launchError: 'เกิดข้อผิดพลาดในการเปิด hermes: {0}'
@@ -677,6 +832,8 @@ session.input.yoloNeedsSession: yolo ต้องมีเซสชันที�
 session.input.yoloOff: ปิด yolo แล้ว
 session.input.yoloOn: เปิด yolo แล้ว
 session.input.yoloToggleFailed: สลับ yolo ไม่สำเร็จ
+session.lifecycle.backgroundFinished: เซสชันเบื้องหลัง "{0}" ทำงานรอบนี้เสร็จแล้ว · กด Ctrl+X เพื่อสลับไปดู
+session.lifecycle.backgroundWaiting: เซสชันเบื้องหลัง "{0}" กำลังรอคำตอบของคุณ · กด Ctrl+X เพื่อสลับไปดู
 session.lifecycle.failedToSetTitle: 'ตั้งชื่อเซสชันไม่สำเร็จ: {0}'
 session.lifecycle.interruptBeforeSwitch: โปรดหยุดรอบปัจจุบันก่อน แล้วลอง{0}อีกครั้ง
 session.lifecycle.newLiveSessionStarted: เริ่มเซสชันสดใหม่แล้ว
@@ -716,16 +873,20 @@ session.status.saveLogin: บันทึกข้อมูลเข้าสู
 session.status.verificationCode: รหัสยืนยันของ {0}
 session.status.waitingForInput: รอการป้อนข้อมูล…
 session.turn.interrupted: หยุดแล้ว
+slash.retired: '`/{0}` เปลี่ยนเป็น `/{1}` แล้ว'
 slashCmd.core.battery.state: ตัวบ่งชี้แบตเตอรี่ {0}
 slashCmd.core.battery.statusLive: ตัวบ่งชี้แบตเตอรี่ {0} — ปัจจุบัน {1} {2}%
 slashCmd.core.battery.statusNoBattery: ตัวบ่งชี้แบตเตอรี่ {0} — ไม่พบแบตเตอรี่บนเครื่องนี้
 slashCmd.core.battery.usage: 'วิธีใช้: /battery [on|off|status]'
+slashCmd.core.busy.compressing: เซสชันไม่ว่าง — กำลังรัน /compress รอให้เสร็จแล้วจึงรัน /{0}
+slashCmd.core.busy.replying: เซสชันไม่ว่าง — Hermes ยังตอบไม่เสร็จ ให้หยุดการตอบก่อน (กดปุ่มหยุด หรือ Ctrl+C ในเทอร์มินัล) แล้วจึงรัน /{0}
 slashCmd.core.clear.cancelLabel: ไม่ ทำต่อเซสชันปัจจุบัน
 slashCmd.core.clear.confirmClear: ใช่ ล้างเซสชัน
 slashCmd.core.clear.confirmNew: ใช่ เริ่มเซสชันใหม่
 slashCmd.core.clear.detail: การกระทำนี้จะยุติการสนทนาปัจจุบันและล้างบันทึกการสนทนา
 slashCmd.core.clear.forgingSession: กำลังสร้างเซสชัน…
 slashCmd.core.clear.newSessionStarted: เริ่มเซสชันใหม่แล้ว
+slashCmd.core.clear.previousKeptRunning: เริ่มเซสชันใหม่แล้ว · เซสชันเดิมยังทำงานอยู่เบื้องหลัง (กด Ctrl+X เพื่อสลับไปดู)
 slashCmd.core.clear.switchSessions: สลับเซสชัน
 slashCmd.core.clear.titleClear: ล้างเซสชันปัจจุบัน?
 slashCmd.core.clear.titleNew: เริ่มเซสชันใหม่?
@@ -750,6 +911,7 @@ slashCmd.core.focus.statusOff: มุมมองโฟกัสปิดอย�
 slashCmd.core.focus.statusOn: มุมมองโฟกัสเปิดอยู่ — แสดงเฉพาะพรอมป์ของคุณและการตอบกลับสุดท้าย
 slashCmd.core.focus.usage: 'วิธีใช้: /focus [on|off|status]'
 slashCmd.core.fortune.usage: 'วิธีใช้: /fortune [random|daily]'
+slashCmd.core.help.connectors: จัดการบัญชีที่เชื่อมต่อ (เปลี่ยนชื่อ เพิ่มบัญชี เชื่อมต่อใหม่ นำออก)
 slashCmd.core.help.detailsGlobal: ตั้งโหมดแสดงรายละเอียดตัวช่วยส่วนกลาง
 slashCmd.core.help.detailsSection: กำหนดค่าเฉพาะบล็อก (thinking/tools/subagents/activity)
 slashCmd.core.help.dialogTest: เปิดตัวอย่างกล่องโต้ตอบพร้อมพื้นหลังจำลอง
@@ -770,16 +932,43 @@ slashCmd.core.mouse.tracking: การติดตามเมาส์ {0}
 slashCmd.core.mouse.usage: 'วิธีใช้: /mouse [on|off|toggle|wheel|buttons|all]'
 slashCmd.core.paste.usage: 'วิธีใช้: /paste'
 slashCmd.core.prompt.editorFailed: 'ตัวแก้ไขเกิดข้อผิดพลาด: {0}'
+slashCmd.core.queue.alreadyStarted: รายการที่ {0} ในคิวเริ่มทำงานแล้ว ระบบจะทำตามข้อความเดิมที่ส่งมา
+slashCmd.core.queue.clearedOne: ล้างพรอมป์ในคิวแล้ว {0} รายการ
+slashCmd.core.queue.clearedOther: ล้างพรอมป์ในคิวแล้ว {0} รายการ
 slashCmd.core.queue.countOne: '{0} ข้อความอยู่ในคิว'
 slashCmd.core.queue.countOther: '{0} ข้อความอยู่ในคิว'
+slashCmd.core.queue.empty: ไม่มีรายการในคิว
+slashCmd.core.queue.gatewayFifo: เกตเวย์ประมวลผลพรอมป์ในคิวตามลำดับที่ส่งมา ให้แก้ไขหรือนำรายการออกแทน
+slashCmd.core.queue.moveOutOfRange: ตำแหน่งที่ต้องการย้ายอยู่นอกคิว ขณะนี้มี {0} รายการ
+slashCmd.core.queue.moved: ย้ายรายการที่ {0} ในคิวไปยังตำแหน่งที่ {1} แล้ว
+slashCmd.core.queue.notFound: ไม่พบรายการที่ {0} ในคิว ขณะนี้มี {1} รายการ
+slashCmd.core.queue.pendingHeader: 'คิว (รอดำเนินการ {0} รายการ):'
 slashCmd.core.queue.queued: 'อยู่ในคิว: "{0}"'
+slashCmd.core.queue.removed: 'นำรายการที่ {0} ออกจากคิวแล้ว: {1}'
+slashCmd.core.queue.updated: 'แก้ไขรายการที่ {0} ในคิวแล้ว: {1}'
+slashCmd.core.queue.usage: 'วิธีใช้: /queue <prompt> | /queue list | /queue edit N <prompt> | /queue rm N | /queue move FROM TO | /queue clear'
+slashCmd.core.queue.usageAdd: 'วิธีใช้: /queue add <prompt>'
+slashCmd.core.queue.usageEdit: 'วิธีใช้: /queue edit <number> <new prompt>'
+slashCmd.core.queue.usageMove: 'วิธีใช้: /queue move <from> <to>'
+slashCmd.core.queue.usageRemove: 'วิธีใช้: /queue rm <number>'
 slashCmd.core.quit.dashboardDisabled: ออกจากระบบปิดใช้งานในแชทแดชบอร์ดแบบโฮสต์ — ใช้ /new เพื่อเริ่มเซสชันใหม่
 slashCmd.core.redraw.done: วาดหน้าจอใหม่แล้ว
 slashCmd.core.retry.nothing: ไม่มีอะไรให้ลองอีกครั้ง
+slashCmd.core.rewind.cancelled: ↺ ยกเลิกการย้อนกลับแล้ว ไม่ได้ลบข้อความใด ๆ
+slashCmd.core.rewind.done: ย้อนกลับไปที่พรอมป์ {0} แล้ว (ลบไป {1} ข้อความ)
+slashCmd.core.rewind.editNotSent: '↺ ไม่ได้ส่งข้อความที่แก้ไข: เซสชันเปลี่ยนไปก่อนย้อนกลับ จึงไม่ได้ลบข้อความใด ๆ (กด ↑ เพื่อเรียกข้อความกลับมา)'
+slashCmd.core.rewind.editNotSentUnknown: '↺ ไม่ได้ส่งข้อความที่แก้ไข: เซสชันเปลี่ยนไประหว่างย้อนกลับ การย้อนกลับอาจมีผลแล้ว โปรดตรวจสอบเซสชันนั้น (กด ↑ เพื่อเรียกข้อความกลับมา)'
+slashCmd.core.rewind.forked: แยกเซสชันใหม่จากจุดก่อนพรอมป์ {0} แล้ว — แก้ไขพรอมป์แล้วกด Enter เพื่อส่ง
+slashCmd.core.rewind.imagesKeptAsNotes: แนบรูปภาพซ้ำไม่ได้ {0} รูป เพราะเครื่องนี้อ่านไฟล์ของเกตเวย์ไม่ได้ จึงเก็บหมายเหตุเกี่ยวกับรูปภาพไว้ในข้อความ
+slashCmd.core.rewind.noPrevious: ไม่มีข้อความก่อนหน้าให้แก้ไข
+slashCmd.core.rewind.nothing: ไม่มีจุดให้ย้อนกลับ
+slashCmd.core.rewind.unsupported: /rewind ต้องใช้เกตเวย์ที่ใช้ร่วมกัน (hermes serve)
 slashCmd.core.save.failed: บันทึกไม่สำเร็จ
+slashCmd.core.save.legacyRefused: 'ไม่ได้บันทึก: เกตเวย์นี้ไม่รองรับการส่งออกด้วย /save (เป็นรุ่นเก่าหรือเป็นบริการเสริมที่ไม่ได้ดูแลเซสชัน) จึงสร้างสำเนาที่ปกปิดข้อมูลสำคัญ ตั้งชื่อเอง หรือใช้รูปแบบ md/html ไม่ได้ ให้เชื่อมต่อกับเกตเวย์ที่ดูแลเซสชันนี้หรืออัปเดตเกตเวย์ หรือใช้ /save โดยไม่ระบุตัวเลือกเพื่อบันทึก JSON ดิบไว้บนเครื่องที่รันเกตเวย์'
 slashCmd.core.save.noActiveSession: ไม่มีเซสชันที่ใช้งานอยู่ — ไม่มีอะไรให้บันทึก
 slashCmd.core.save.noConversation: ยังไม่มีการสนทนา
 slashCmd.core.save.saved: 'บันทึกการสนทนาไปที่: {0}'
+slashCmd.core.save.savedOnHost: 'บันทึกการสนทนาเป็น JSON ดิบบนเครื่องที่รันเกตเวย์แล้ว: {0}'
 slashCmd.core.status.empty: (ไม่มีสถานะ)
 slashCmd.core.status.noActiveSession: ไม่มีเซสชันที่ใช้งานอยู่
 slashCmd.core.status.pageTitle: สถานะ
@@ -836,17 +1025,22 @@ slashCmd.ops.browser.connected: 'เชื่อมต่อเบราว์�
 slashCmd.ops.browser.connectedLive: เชื่อมต่อเบราว์เซอร์ตระกูล Chromium ที่กำลังทำงานผ่าน CDP แล้ว
 slashCmd.ops.browser.disconnected: ยกเลิกการเชื่อมต่อเบราว์เซอร์แล้ว
 slashCmd.ops.browser.endpoint: 'เอนด์พอยต์: {0}'
-slashCmd.ops.browser.modeBrowserUse: 'เบราว์เซอร์: โหมด Browser Use (ใช้ browser_exec ผ่าน Browser Use CLI 3.0)'
-slashCmd.ops.browser.newSessionsOnly: ใช้ได้กับเซสชันใหม่ — เซสชันปัจจุบันยังคงเครื่องมือเดิม (ใช้ /new เพื่อเริ่มเซสชันใหม่)
 slashCmd.ops.browser.nextCallUsesEndpoint: การเรียกเครื่องมือเบราว์เซอร์ครั้งถัดไปจะใช้เอนด์พอยต์ CDP นี้
 slashCmd.ops.browser.notConnected: ยังไม่ได้เชื่อมต่อเบราว์เซอร์ (ลอง /browser connect <url> หรือตั้ง browser.cdp_url ใน config.yaml)
 slashCmd.ops.browser.urlUnavailable: (url ไม่พร้อมใช้)
 slashCmd.ops.browser.usage: 'วิธีใช้: /browser [connect|disconnect|status|use] [url] · ถาวร: ตั้ง browser.cdp_url ใน config.yaml'
-slashCmd.ops.browser.useDisabled: ปิดโหมด Browser Use แล้ว — คืนเครื่องมือเบราว์เซอร์ในตัว
-slashCmd.ops.browser.useEnabled: เปิดโหมด Browser Use แล้ว — ใช้ browser_exec ผ่าน Browser Use CLI 3.0
-slashCmd.ops.browser.useUsage: 'วิธีใช้: /browser use [off]'
+slashCmd.ops.pluginsUpdate.current: = เป็นเวอร์ชันล่าสุดแล้ว
+slashCmd.ops.pluginsUpdate.failed: ✗ ล้มเหลว
+slashCmd.ops.pluginsUpdate.needsReview: '! ต้องตรวจสอบ'
+slashCmd.ops.pluginsUpdate.none: ไม่มีปลั๊กอินที่ต้องอัปเดต
+slashCmd.ops.pluginsUpdate.review: ตรวจสอบรายการเหล่านั้นด้วย `hermes plugins update <name>` ในเทอร์มินัล
+slashCmd.ops.pluginsUpdate.running: กำลังตรวจหาการอัปเดตสำหรับปลั๊กอินที่ติดตั้งไว้…
+slashCmd.ops.pluginsUpdate.skipped: 'ข้าม {0}: {1}'
+slashCmd.ops.pluginsUpdate.title: 'การอัปเดตปลั๊กอิน:'
+slashCmd.ops.pluginsUpdate.updated: ✓ อัปเดตแล้ว
 slashCmd.ops.reloadEnv.reloadedOne: โหลด .env ใหม่แล้ว (อัปเดต {0} ตัวแปร)
 slashCmd.ops.reloadEnv.reloadedOther: โหลด .env ใหม่แล้ว (อัปเดต {0} ตัวแปร)
+slashCmd.ops.reloadEnv.usage: 'วิธีใช้: /reload [mcp [now|always]|skills]'
 slashCmd.ops.reloadMcp.complete: โหลดใหม่เสร็จสิ้น
 slashCmd.ops.reloadMcp.confirmRequired: /reload-mcp ต้องมีการยืนยัน
 slashCmd.ops.reloadMcp.reloaded: โหลดเซิร์ฟเวอร์ MCP ใหม่แล้ว
@@ -864,7 +1058,11 @@ slashCmd.ops.replayDiff.unresolved: 'replay-diff: แกะดัชนีไม
 slashCmd.ops.replayDiff.usage: 'วิธีใช้: /replay-diff <a> <b> (เช่น /replay-diff 1 2 เพื่อเปรียบเทียบคู่ล่าสุด)'
 slashCmd.ops.rollback.diffTitle: ผลต่างการย้อนกลับ
 slashCmd.ops.rollback.failed: 'ย้อนกลับไม่สำเร็จ: {0}'
+slashCmd.ops.rollback.failedDeletes: '⚠️ ลบไม่ได้ (ยังอยู่ที่เดิม): {0}'
+slashCmd.ops.rollback.keptOversize: '↷ เก็บไว้ (ไฟล์ใหญ่เกินกว่าจะบันทึกในเช็คพอยต์ จึงไม่มีสำเนาให้ย้อนกลับ): {0}'
+slashCmd.ops.rollback.keptUserEdits: "↷ เก็บส่วนที่คุณแก้ไขเองไว้: {0}\nใช้ /rollback <N> --all หากต้องการคืนค่าไฟล์เหล่านี้ด้วย"
 slashCmd.ops.rollback.listTitle: เช็คพอยต์การย้อนกลับ
+slashCmd.ops.rollback.morePaths: ' (+{0} รายการ)'
 slashCmd.ops.rollback.noChanges: ไม่มีการเปลี่ยนแปลงนับตั้งแต่เช็คพอยต์นี้
 slashCmd.ops.rollback.noMetadata: (ไม่มีเมทาดาต้า)
 slashCmd.ops.rollback.noSession: ไม่มีเซสชันที่ใช้งานอยู่ — ไม่มีอะไรให้ย้อนกลับ
@@ -932,6 +1130,9 @@ slashCmd.session.indicator.current: 'ตัวบ่งชี้: {0}'
 slashCmd.session.indicator.switched: ตัวบ่งชี้ → {0}
 slashCmd.session.indicator.usage: 'วิธีใช้: /indicator [{0}]'
 slashCmd.session.model.cancel: ยกเลิก
+slashCmd.session.model.confirmStale: 'ไม่ได้เปลี่ยนโมเดล: เซสชันเปลี่ยนไปก่อนที่ระบบจะได้รับการยืนยัน โปรดรัน /model อีกครั้ง'
+slashCmd.session.model.confirmTitle: ยืนยันการเปลี่ยนไปใช้โมเดล {0}
+slashCmd.session.model.deferredRefused: เปลี่ยนไปใช้โมเดล {0} ไม่สำเร็จ ({1}) จึงยังใช้โมเดลเดิม
 slashCmd.session.model.expensiveDetail: ราคาที่รู้จักของโมเดลนี้สูงผิดปกติ
 slashCmd.session.model.expensiveTitle: เลือกโมเดลราคาสูง
 slashCmd.session.model.invalidResponse: 'ข้อผิดพลาด: การตอบกลับไม่ถูกต้อง: การสลับโมเดล'
@@ -953,6 +1154,8 @@ slashCmd.session.theme.current: 'ธีม: {0}'
 slashCmd.session.theme.switched: ธีม → {0}
 slashCmd.session.theme.usage: 'วิธีใช้: /theme [auto|light|dark]'
 slashCmd.session.usage.balanceTitle: ยอดคงเหลือ
+slashCmd.session.usage.cacheCold: 'แคชพรอมป์: ไม่พร้อมใช้ (เมื่อส่งข้อความถัดไป ระบบจะประมวลผลพรอมป์ทั้งหมดอีกครั้ง)'
+slashCmd.session.usage.cacheLive: 'แคชพรอมป์: พร้อมใช้ เหลือเวลาอีก {0}'
 slashCmd.session.usage.compressions: 'จำนวนการบีบอัด: {0}'
 slashCmd.session.usage.context: 'บริบท: {0} / {1} ({2}%)'
 slashCmd.session.usage.cta: รัน /subscription เพื่อเปลี่ยนแพ็กเกจ · /topup เพื่อเติมยอดคงเหลือ
@@ -996,6 +1199,7 @@ slashCmd.subscription.openBrowserFailedManage: 'เปิดเบราว์�
 slashCmd.subscription.openBrowserFailedPortal: เปิดเบราว์เซอร์ไม่ได้ — เข้า {0} เพื่อทำขั้นตอนนี้ให้เสร็จ
 slashCmd.subscription.openingManage: กำลังเปิดหน้าสมาชิกในเบราว์เซอร์ — ทำเสร็จที่นั่น แล้วรัน /subscription ใหม่
 slashCmd.subscription.openingPortal: กำลังเปิดพอร์ทัลในเบราว์เซอร์ — ทำเสร็จที่นั่น แล้วรัน /subscription ใหม่
+slashCmd.topup.billingUsage: 'วิธีใช้: /billing [topup|upgrade]'
 slashCmd.topup.charge.authenticationRequired: 🔴 ธนาคารของคุณต้องการการยืนยันตัวตน (3DS) ทำขั้นตอนยืนยันบนพอร์ทัลเพื่อเสร็จสิ้นการซื้อครั้งนี้
 slashCmd.topup.charge.cardDeclined: 🔴 บัตรของคุณถูกปฏิเสธ ลองบัตรใบอื่นบนพอร์ทัล
 slashCmd.topup.charge.couldNotCheck: '🔴 ตรวจสอบสถานะการเรียกเก็บเงินไม่ได้: {0}'
@@ -1042,12 +1246,14 @@ slashCmd.wake.listening: 'ปลุก: กำลังฟัง{0}'
 slashCmd.wake.micSilent: ⚠ ไมโครโฟนออกแต่เสียงเงียบ
 slashCmd.wake.notOwnerStop: อินเทอร์เฟซนี้ไม่ได้ถือตัวรับฟัง
 slashCmd.wake.notRunning: ไม่ได้ทำงานอยู่
+slashCmd.wake.notSavedInConfig: 'บันทึกการตั้งค่าไม่สำเร็จ: {0}'
 slashCmd.wake.notStarted: 'ปลุก: ยังไม่เริ่ม — {0}'
 slashCmd.wake.nothingToStop: 'ปลุก: ไม่มีตัวรับฟังให้หยุด — {0}{1}'
 slashCmd.wake.off: 'ปลุก: ปิดอยู่{0} · /wake on เพื่อเริ่มฟัง'
 slashCmd.wake.offOwnedBy: 'ปลุก: ปิดที่นี่ · ตัวรับฟังถูกถือโดย {0}{1}'
 slashCmd.wake.ownedBy: ถือโดย {0}
 slashCmd.wake.reason.disabled: ปิดใช้งาน (ตั้งค่า wake_word.enabled)
+slashCmd.wake.reason.disabledElsewhere: ปิดไว้จากช่องทางอื่น
 slashCmd.wake.reason.disabledForSurface: จำกัดไว้ที่อินเทอร์เฟซอื่น (ตั้งค่า wake_word.surface)
 slashCmd.wake.reason.notOwner: ตัวรับฟังถูกถือโดยอินเทอร์เฟซอื่น
 slashCmd.wake.reason.owned: ตัวรับฟังถูกถือโดยอินเทอร์เฟซอื่น
@@ -1057,6 +1263,8 @@ slashCmd.wake.unavailable: 'ปลุก: ไม่พร้อมใช้'
 slashCmd.wake.usage: 'วิธีใช้: /wake [on|off|status]'
 slashCmd.wake.withHint: '{0} — {1}'
 status.bgTasks: '{0} งานเบื้องหลัง'
+status.cacheCold: ○ แคชไม่พร้อม
+status.cacheLive: ● แคชพร้อม
 status.compacting: กำลังบีบอัด
 status.compressions: บีบอัดแล้ว {0} ครั้ง
 status.devCredits: (เครดิตพัฒนา)
@@ -1192,11 +1400,21 @@ userMessages.promptTimeout.sudo: หน้าต่างกรอกรหั�
 userMessages.promptTimeout.vaultCode: หน้าต่างกรอกโค้ดยืนยันปิดไปแล้วเพราะไม่ได้รับตอบกลับตรงเวลา การเข้าสู่ระบบจึงถูกข้าม กรุณาส่งคำขอใหม่เมื่อมีโค้ดแล้ว
 userMessages.promptTimeout.vaultSaveLogin: หน้าต่างบันทึกข้อมูลล็อกอินปิดไปแล้วเพราะไม่ได้รับตอบกลับตรงเวลา จึงไม่มีอะไรถูกบันทึก กรุณาส่งคำขอใหม่เมื่อพร้อม
 userMessages.promptTimeout.vaultUnlockPrompt: หน้าต่างปลดล็อกปิดไปแล้วเพราะไม่ได้รับตอบกลับตรงเวลา ตัวจัดการรหัสผ่านจึงถูกล็อกอยู่ กรุณาส่งคำขอใหม่เมื่อพร้อมปลดล็อก
+userMessages.rpc.connectionChanged: Hermes เชื่อมต่อใหม่ระหว่างดำเนินการ โปรดลองอีกครั้ง
+userMessages.rpc.disconnected: การเชื่อมต่อกับ Hermes ขาดหายไป ระบบจะเชื่อมต่อใหม่อัตโนมัติ รอสักครู่แล้วลองอีกครั้ง
+userMessages.rpc.launchCredentialsChanged: ไม่ได้ดำเนินการ เพราะคีย์ API ที่ใช้เริ่มแชทนี้ถูกเปลี่ยนหรือลบไปแล้ว ระบบจะไม่สลับไปใช้คีย์อื่นเอง พิมพ์ /new เพื่อเริ่มแชทใหม่ด้วยคีย์ปัจจุบัน
+userMessages.rpc.methodUnavailable: แบ็กเอนด์ Hermes นี้ไม่รองรับ {0} จึงไม่ได้ดำเนินการ
+userMessages.rpc.noReply: Hermes ใช้เวลาตอบนานกว่าปกติ อาจกำลังทำงานอื่นอยู่ รอสักครู่แล้วลองอีกครั้ง หากยังเกิดปัญหา ให้พิมพ์ /logs แล้วแจ้งข้อความในบรรทัดท้าย ๆ
 userMessages.rpc.notConnected: Hermes ยังไม่ได้เชื่อมต่อ จึงยังไม่ได้ส่งข้อความเมื่อกี้ ระบบจะเชื่อมต่อใหม่เอง รอสักครู่แล้วลองอีกครั้ง ถ้าเป็นปัญหาต่อเนื่องให้พิมพ์ /logs
+userMessages.rpc.restarting: Hermes กำลังรีสตาร์ท รอสักครู่แล้วลองอีกครั้ง
+userMessages.rpc.sessionHasChildren: ไม่ได้ลบแชทนี้ เพราะมีเซสชันย่อย (เช่น งานของเอเจนต์ย่อย) ที่จะถูกลบไปด้วย
 userMessages.rpc.sessionNotFound: แชทนี้ไม่ได้เชื่อมต่อกับแบ็กเอนด์อีกต่อไป (ว่างไว้นานหรือแบ็กเอนด์รีสตาร์ท) ประวัติของคุณถูกบันทึกไว้แล้ว พิมพ์ /resume เพื่อเปิดใหม่
+userMessages.rpc.sessionReadOnly: แชทนี้เป็นประวัติที่บันทึกไว้ Hermes แสดงให้ดูได้แต่สนทนาต่อไม่ได้ จึงไม่ได้ประมวลผลข้อความของคุณ พิมพ์ /new เพื่อเริ่มแชทใหม่
+userMessages.rpc.shellBackendRefused: ไม่ได้รันคำสั่ง เพราะ !commands จะทำงานบนเครื่องที่รันเกตเวย์ แต่เทอร์มินัลของเซสชันนี้ใช้แบ็กเอนด์ {0} โปรดขอให้เอเจนต์รันแทน เพราะเทอร์มินัลของเอเจนต์ทำงานใน {0}
+userMessages.rpc.shellBackendRefusedUnnamed: ไม่ได้รันคำสั่ง เพราะ !commands จะทำงานบนเครื่องที่รันเกตเวย์ แต่แบ็กเอนด์ของเทอร์มินัลในเซสชันนี้ไม่ได้อยู่บนเครื่องนั้น โปรดขอให้เอเจนต์รันแทน
 userMessages.rpc.slashCrashed: '/{0} ทำไม่สำเร็จ: command helper เกิด crash ลองอีกครั้ง หรือพิมพ์ /logs เพื่อดู stack trace'
 userMessages.rpc.slashTimedOut: '/{0} ทำไม่สำเร็จ: command helper หมดเวลา ลองอีกครั้ง ถ้าเกิดซ้ำให้พิมพ์ /logs และรายงานบรรทัดสุดท้าย'
-userMessages.rpc.timedOut: Hermes ไม่ตอบกลับภายใน {0} วินาที ลองอีกครั้ง ถ้าเกิดซ้ำให้พิมพ์ /logs และรายงานบรรทัดสุดท้าย
+userMessages.rpc.unreachable: ติดต่อ Hermes ไม่ได้ หากยังเชื่อมต่อไม่ได้ ให้ออกจากโปรแกรมแล้วรัน `hermes doctor`
 userMessages.rpc.versionSkew: เวอร์ชันของ terminal UI กับแบ็กเอนด์ Hermes ไม่เข้ากัน รัน /update หรือออกจากโปรแกรมแล้วรัน `hermes update` แล้วเปิด TUI ใหม่
 userMessages.skills.noneInstalled: ยังไม่ได้ติดตั้งทักษะใด ๆ พิมพ์ /skills browse เพื่อเรียกดูแคตตาล็อก หรือ /skills install <name>
 userMessages.turn.code.auth.hint: แก้คีย์ด้วย /model แล้วส่ง /retry
@@ -1211,9 +1429,14 @@ userMessages.turn.code.contentPolicyBlocked.hint: พูดใหม่ในอ
 userMessages.turn.code.contentPolicyBlocked.title: ผู้ให้บริการโมเดลปฏิเสธคำขอนี้ (นโยบายเนื้อหา)
 userMessages.turn.code.contextOverflow.hint: รัน /compress แล้วส่ง /retry
 userMessages.turn.code.contextOverflow.title: การสนทนายาวเกินขีดจำกัดของโมเดลนี้
+userMessages.turn.code.dataPolicyDenied.hint: ใช้ /model เพื่อเปลี่ยนไปใช้โมเดลที่ไม่นำข้อมูลของคุณไปฝึก หรือพิมพ์ /new เพื่อเริ่มแชทใหม่
+userMessages.turn.code.dataPolicyDenied.title: โมเดลนี้อาจนำข้อมูลของคุณไปฝึก และแชทนี้มีผลลัพธ์จากแอปที่เชื่อมต่ออยู่
 userMessages.turn.code.formatError.hint: ลองส่ง /retry ถ้ายังไม่สำเร็จให้สลับโมเดลด้วย /model
 userMessages.turn.code.formatError.hintNoRetry: เลือกโมเดลอื่นด้วย /model ถ้ายังไม่สำเร็จให้สลับด้วย /model
 userMessages.turn.code.formatError.title: ผู้ให้บริการโมเดลปฏิเสธรูปแบบคำขอ
+userMessages.turn.code.localRuntimeUnavailable.hint: เมื่อเซิร์ฟเวอร์ทำงานแล้ว ให้ลอง /retry หรือเปลี่ยนโมเดลด้วย /model
+userMessages.turn.code.localRuntimeUnavailable.hintNoRetry: เริ่มเซิร์ฟเวอร์โมเดลในเครื่อง (ผ่านแอป Hermes บนเดสก์ท็อป หรือ `hermes model` → Local models) หรือเปลี่ยนโมเดลด้วย /model
+userMessages.turn.code.localRuntimeUnavailable.title: เซิร์ฟเวอร์โมเดลในเครื่องไม่ได้ทำงานอยู่
 userMessages.turn.code.modelNotFound.hint: เลือกโมเดลอื่นด้วย /model
 userMessages.turn.code.modelNotFound.title: ผู้ให้บริการโมเดลไม่รู้จักโมเดลนี้
 userMessages.turn.code.overloaded.hint: รอสักครู่แล้วส่ง /retry

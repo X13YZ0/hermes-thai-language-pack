@@ -1,5 +1,7 @@
 approval:
   dangerous_header: '⚠️  คำสั่งที่มีอันตราย: {description}'
+  schedule_header: "⏰  ตั้งเวลาให้งานนี้ไหม? {description}"
+  schedule_edit_header: "⏰  แก้ไขงานนี้ไหม? {description}"
   choose_long: '      [o]ครั้งเดียว  |  [s]เซสชันนี้  |  [a]เสมอ  |  [d]ปฏิเสธ'
   choose_short: '      [o]ครั้งเดียว  |  [s]เซสชันนี้  |  [d]ปฏิเสธ'
   prompt_long: '      เลือก [o/s/a/D]: '
@@ -8,6 +10,16 @@ approval:
   prompt_smart_deny: '      เลือก [o/D]: '
   smart_deny_once_inputs: o,once
   smart_deny_deny_inputs: d,deny
+  why:
+    manual: "ต้องขออนุญาตเพราะตั้งค่าให้อนุมัติด้วยตนเอง และยังไม่มีสิทธิ์ที่บันทึกไว้สำหรับแชตหรือโปรไฟล์นี้ที่ครอบคลุมการดำเนินการนี้ การอนุญาตเฉพาะเซสชันมีผลเฉพาะในแชตที่ให้สิทธิ์เท่านั้น"
+    smart_escalated: "ต้องขออนุญาตเพราะระบบตรวจสอบอัจฉริยะอนุมัติเองไม่ได้ และยังไม่มีสิทธิ์ที่บันทึกไว้สำหรับแชตหรือโปรไฟล์นี้ที่ครอบคลุมการดำเนินการนี้ การอนุญาตเฉพาะเซสชันมีผลเฉพาะในแชตที่ให้สิทธิ์เท่านั้น"
+    smart_denied: "ต้องขออนุญาตเพราะระบบตรวจสอบอัจฉริยะประเมินว่ามีความเสี่ยง คำตอบจึงมีผลเฉพาะครั้งนี้"
+    one_run: "ต้องขออนุญาตเพราะคำสั่งประเภทนี้ต้องอนุมัติทีละครั้ง จึงใช้สิทธิ์ที่บันทึกไว้ไม่ได้"
+    partial: "สิทธิ์ที่บันทึกไว้ครอบคลุม {covered} แล้ว แต่ยังไม่ครอบคลุม {pending}"
+    near_rule: "กฎ `{rule}` ที่บันทึกไว้ในโปรไฟล์นี้ไม่ตรงกับคำสั่งนี้ทุกประการ"
+    chained: "ใช้กฎ `{rule}` ที่บันทึกไว้ในโปรไฟล์นี้ไม่ได้ เพราะกฎคำสั่งที่บันทึกไว้จะไม่มีผลกับคำสั่งที่เชื่อมกันด้วยตัวดำเนินการของเชลล์"
+    scope_session: "อนุญาตเฉพาะเซสชัน มีผลเฉพาะแชตนี้"
+    scope_permanent: "อนุญาตเสมอ มีผลในโปรไฟล์นี้"
   timeout: '      ⏱ ไม่มีการตอบกลับใน {waited} — คำสั่งไม่ได้ถูกรัน ถามอีกครั้งเพื่อลองใหม่ หรือเพิ่มขีดจำกัด: hermes config set approvals.timeout {suggested}'
   allowed_once: '      ✓ อนุญาตครั้งเดียว'
   allowed_session: '      ✓ อนุญาตสำหรับเซสชันนี้'
@@ -29,6 +41,7 @@ approval:
     notify_failed: ส่งคำขออนุมัติไม่สำเร็จ — {noun}นี้ไม่ถูกรัน
     cancelled: คำขออนุมัติถูกถอนออกหรือไม่ส่งถึงคุณ — {noun}นี้ไม่ถูกรัน
     blocked: ไม่ได้รับอนุญาตให้รัน{noun}นี้ในเซสชันที่ไม่มีการดูแล
+    preapproved: "แชตนี้ดำเนินการได้เฉพาะสิ่งที่ได้รับอนุญาตล่วงหน้าเท่านั้น จึงข้าม{noun}"
     default: '{noun}นี้ไม่ถูกรัน'
   noun:
     command: คำสั่ง
@@ -42,7 +55,37 @@ approval:
     second_one: '{count} วินาที'
     second_other: '{count} วินาที'
 cli:
+  backtrack:
+    title: "↺ บันทึกการสนทนา — เลือกพรอมต์ที่จะแก้ไข"
+    keys_hint: "ดูบันทึกการสนทนา · ↑↓/jk เลื่อน · ←→/hl เลือกพรอมต์ · ↵ แก้ไข · f แยกสาขา · esc ย้อนกลับ"
+    prime_hint: "กด esc อีกครั้งเพื่อแก้ไขข้อความก่อนหน้า"
+    no_previous: "ไม่มีข้อความก่อนหน้าให้แก้ไข"
+    editing_hint: "↺ กำลังแก้ไขพรอมต์ {number} — Enter ย้อนมาที่นี่แล้วส่ง · Esc Esc ยกเลิก"
+    edit_cancelled: "↺ ยกเลิกการย้อนกลับแล้ว ไม่ได้ลบข้อความใด"
+    rewound: "↺ ย้อนกลับไปที่พรอมต์ {number} แล้ว (เก็บถาวร {count} ข้อความ) กำลังส่งข้อความที่แก้ไข"
+    forked: "⑂ แยกสาขาก่อนพรอมต์ {number} แล้ว เซสชันเดิม {parent} ไม่เปลี่ยนแปลง แก้ไขพรอมต์ด้านล่างแล้วกด Enter เพื่อส่ง"
+    nothing: "(._.) ไม่มีพรอมต์ก่อนหน้าให้ย้อนกลับไป"
+    target_changed: "(x_x) เซสชันเปลี่ยนไปหลังจากคุณเลือกพรอมต์ {number} จึงไม่ได้ลบข้อความใด ข้อความที่แก้ไขกลับมาอยู่ในช่องพิมพ์แล้ว"
+    invalid: "(._.) ไม่มีพรอมต์ {value} — เลือกตั้งแต่ 1 ถึง {total}"
+    usage: "วิธีใช้: /rewind [N | fork N]"
+    rewind_failed: "(x_x) ย้อนกลับไม่สำเร็จ ประวัติไม่เปลี่ยนแปลง: {error}"
+  modern:
+    thought_for: "ใช้เวลาคิด {seconds} วินาที"
+    thought: "คิดแล้ว"
+    working: "กำลังทำงาน…"
+    preparing: "กำลังเตรียม {what}…"
+    hint_steer: "ปรับทิศทาง"
+    hint_queue: "เข้าคิว"
+    hint_interrupt: "ขัดจังหวะ"
+    hint_stop: "หยุด"
+    hint_commands: "คำสั่ง"
+    hint_files: "ไฟล์"
+    hint_shell: "เชลล์"
+    placeholder_busy_steer: "พิมพ์เพื่อแนะนำแนวทางในรอบนี้ · กด Tab เพื่อเข้าคิวไว้หลังจบรอบ"
+    placeholder_busy_interrupt: "พิมพ์เพื่อเปลี่ยนทิศทางในรอบนี้ · กด Tab เพื่อเข้าคิวไว้หลังจบรอบ"
+    placeholder_busy_queue: "พิมพ์เพื่อเข้าคิวข้อความไว้หลังจบรอบนี้"
   billing:
+    subcommand_usage: "วิธีใช้: /billing [topup|upgrade]"
     load_failed: '{label}: {error}'
     load_failed_label: โหลดข้อมูลการเรียกเก็บเงินไม่สำเร็จ
     not_logged_in: ยังไม่ได้เข้าสู่ระบบ Nous Portal
@@ -75,9 +118,9 @@ cli:
     plan_free: ฟรี
     renews_suffix: ' · ต่ออายุ {date}'
     plan_line: 'แผน: {plan}{renews}'
-    free_models_only_hint: '> ฟรี · โมเดลฟรีเท่านั้น รัน /subscription เพื่อใช้โมเดลแบบชำระเงิน'
-    low_balance_usage: '! ยอดคงเหลือต่ำ · เหลือ {amount} รัน /topup หรือ /subscription'
-    usage_cta: รัน /subscription เพื่อเปลี่ยนแผน · /topup เพื่อเติมยอดคงเหลือ
+    free_models_only_hint: "> ฟรี · โมเดลฟรีเท่านั้น รัน /billing upgrade เพื่อใช้โมเดลแบบชำระเงิน"
+    low_balance_usage: "! ยอดคงเหลือต่ำ · เหลือ {amount} รัน /billing topup หรือ /billing upgrade"
+    usage_cta: "รัน /billing upgrade เพื่อเปลี่ยนแผน · /billing topup เพื่อเติมยอดคงเหลือ"
     choice_cancel: ยกเลิก
     choice_back: ย้อนกลับ
     choice_go_back: ย้อนกลับ
@@ -105,6 +148,20 @@ cli:
     desc_auto_reload: เติมเงินอัตโนมัติเมื่อยอดคงเหลือต่ำ
     choice_monthly_limit: วงเงินรายเดือน
     desc_monthly_limit: แสดงวงเงินการใช้จ่ายรายเดือน (อ่านอย่างเดียว)
+    keep_going_choice: "ใช้เครดิตเพื่อทำงานต่อ"
+    keep_going_desc: "ใช้เครดิตของคุณเมื่อโควตาในแพ็กเกจหมด"
+    keep_going_on_line: "ใช้เครดิตเพื่อทำงานต่อ: เปิด (ใช้เครดิตของคุณเมื่อโควตาในแพ็กเกจหมด)"
+    keep_going_off_line: "ใช้เครดิตเพื่อทำงานต่อ: ปิด (Hermes จะรอให้โควตารีเซ็ต)"
+    keep_going_confirm_title: "ใช้เครดิตเพื่อทำงานต่อไหม?"
+    keep_going_confirm_body: "ใช้เครดิตของคุณเมื่อโควตาในแพ็กเกจหมด หากปิดไว้ Hermes จะรอให้โควตารีเซ็ต"
+    keep_going_turn_on: "เปิด"
+    keep_going_keep_off_desc: "ปิดไว้ตามเดิม: Hermes จะรอให้โควตารีเซ็ต"
+    keep_going_is_on_title: "เปิดใช้เครดิตเพื่อทำงานต่ออยู่"
+    keep_going_turn_off: "ปิด"
+    keep_going_turn_off_desc: "Hermes จะรอให้โควตารีเซ็ต"
+    keep_going_leave_on: "เปิดไว้ตามเดิม"
+    keep_going_turned_on: "✅ ใช้เครดิตเพื่อทำงานต่อ: เปิดแล้ว เมื่อโควตาในแพ็กเกจหมด ระบบจะใช้เครดิตของคุณ"
+    keep_going_turned_off: "✅ ใช้เครดิตเพื่อทำงานต่อ: ปิดแล้ว Hermes จะรอให้โควตารีเซ็ต"
     cancelled: ยกเลิกแล้ว
     cancelled_yellow: 🟡 ยกเลิกแล้ว
     cancelled_no_funds: ยกเลิกแล้ว ไม่มีการเติมเงิน
@@ -162,16 +219,16 @@ cli:
     monthly_cap_reached: 🔴 ถึงวงเงินการใช้จ่ายรายเดือนแล้ว
     try_again_in_min: ' (ลองอีกครั้งใน ~{minutes} นาที)'
     too_many_charges: 🟡 มีการหักเงินมากเกินไปในขณะนี้{mins} นี่ไม่ใช่ความล้มเหลวของการชำระเงิน
-    remote_spending_needs_approval: 🔴 การใช้งานระยะไกลต้องการการอนุมัติ — รัน /topup เพื่ออนุญาต แล้วลองอีกครั้ง
+    remote_spending_needs_approval: "🔴 การใช้จ่ายระยะไกลต้องการการอนุมัติ — รัน /billing topup เพื่ออนุญาต แล้วลองอีกครั้ง"
     your_topup: การเติมเงินของคุณ
     charge_stepup_explain: เพื่อหักเงินจากเทอร์มินัลนี้ อนุญาตการใช้งานระยะไกลครั้งเดียว มันจะเปิดเบราว์เซอร์เพื่ออนุมัติ แล้ว {amount} จะดำเนินต่อที่นี่ทันที
     charge_stepup_noninteractive: รัน `hermes portal` และอนุญาตการใช้งานระยะไกล แล้วลองอีกครั้ง
-    charge_stepup_declined: ไม่มีการหักเงิน รัน /topup เมื่อคุณต้องการอนุญาตการใช้งานระยะไกล
+    charge_stepup_declined: "ไม่มีการหักเงิน รัน /billing topup เมื่อคุณต้องการอนุญาตการใช้จ่ายระยะไกล"
     charge_stepup_not_granted: อนุญาตการใช้งานระยะไกลไม่สำเร็จ — แอดมินหรือเจ้าขององค์กรต้องอนุมัติ บัตรของคุณไม่ถูกหักเงิน
-    allowed_but_org_off: การใช้งานระยะไกลได้รับอนุญาตสำหรับเทอร์มินัลนี้แล้ว แต่ยังปิดอยู่สำหรับองค์กรนี้ แอดมินด้านการเรียกเก็บเงินสามารถเปิดได้จากหน้า Hermes Agent บนพอร์ทัล แล้วรัน /topup อีกครั้ง
+    allowed_but_org_off: "การใช้จ่ายระยะไกลได้รับอนุญาตสำหรับเทอร์มินัลนี้แล้ว แต่ยังปิดอยู่สำหรับองค์กรนี้ แอดมินด้านการเรียกเก็บเงินสามารถเปิดได้จากหน้า Hermes Agent บนพอร์ทัล แล้วรัน /billing topup อีกครั้ง"
     allowed_no_card: อนุญาตการใช้งานระยะไกลแล้ว — แต่ยังไม่มีบัตรที่บันทึกไว้
     topup_on_portal_to_continue: เติมเงินและจัดการการเรียกเก็บเงินบนพอร์ทัลเพื่อดำเนินการต่อ
-    allowed_run_topup: อนุญาตการใช้งานระยะไกลแล้ว รัน /topup เพื่อดำเนินการต่อ
+    allowed_run_topup: "อนุญาตการใช้จ่ายระยะไกลแล้ว รัน /billing topup เพื่อดำเนินการต่อ"
     choice_resume_topup: ดำเนินการเติม {amount} ต่อ
     desc_resume_topup: ทำรายการซื้อที่พักไว้อีกครั้งให้จบ
     resume_topup_title: ดำเนินการเติมเงินของคุณต่อ
@@ -209,7 +266,7 @@ cli:
     load_failed_label: โหลดการสมัครสมาชิกไม่สำเร็จ
     team_header: การสมัครสมาชิกแบบทีม
     a_team_org: องค์กรทีม
-    team_connected: เทอร์มินัลนี้เชื่อมต่อกับ {org} ทีมใช้ยอดคงเหลือร่วมกัน · รัน /topup เพื่อเติมเงิน
+    team_connected: "เทอร์มินัลนี้เชื่อมต่อกับ {org} ทีมใช้ยอดคงเหลือร่วมกัน · รัน /billing topup เพื่อเติมเงิน"
     personal_note: การสมัครสมาชิกส่วนตัวอยู่บนบัญชีส่วนตัวของคุณ
     your_plan: แผนของคุณ
     cancels: ยกเลิก
@@ -230,7 +287,7 @@ cli:
     low_balance: '! ยอดคงเหลือต่ำ · เหลือ {amount} เติมเงินหรืออัปเกรดก่อนที่การทำงานจะหยุดกลางคัน'
     plan_changes_need_admin: การเปลี่ยนแผนต้องใช้สิทธิ์แอดมิน/เจ้าขององค์กร
     manage_url_line: 'จัดการการสมัครสมาชิกของคุณ: {url}'
-    open_then_rerun: เปิดในเบราว์เซอร์ แล้วรัน /subscription อีกครั้ง
+    open_then_rerun: "เปิดในเบราว์เซอร์ แล้วรัน /billing upgrade อีกครั้ง"
     start_subscription: เริ่มสมัครสมาชิก
     choose_plan: เลือกแผน
     start_opens_portal: การเริ่มสมัครสมาชิกจะเปิดพอร์ทัลเพื่อเพิ่มบัตรของคุณ
@@ -239,7 +296,7 @@ cli:
     cancelled_no_plan_started: 🟡 ยกเลิกแล้ว ไม่มีแผนที่เริ่ม
     opening_portal_to_start: กำลังเปิดพอร์ทัลเพื่อเริ่ม {plan}…
     open_url_to_start: 'เปิด URL นี้เพื่อเริ่ม {plan}: {url}'
-    finish_in_browser: ทำขั้นตอนให้จบในเบราว์เซอร์ แล้วรัน /subscription อีกครั้ง
+    finish_in_browser: "ทำขั้นตอนให้จบในเบราว์เซอร์ แล้วรัน /billing upgrade อีกครั้ง"
     manage_your_subscription: จัดการการสมัครสมาชิกของคุณ
     desc_open_subscription_page: เปิดหน้าการสมัครสมาชิกในเบราว์เซอร์
     choice_copy_link: คัดลอกลิงก์
@@ -295,14 +352,14 @@ cli:
     pending_scheduled: กำหนดเวลาแล้ว — แผนของคุณไม่เปลี่ยนวันนี้ คุณยังใช้ต่อไปจนสิ้นสุดรอบการเรียกเก็บเงิน แล้วจึงสลับ
     pending_cancel_scheduled: กำหนดเวลาแล้ว — แผนของคุณยังใช้งานได้จนสิ้นสุดรอบการเรียกเก็บเงิน แล้วจึงยกเลิก วันนี้ไม่มีการเปลี่ยนแปลง
     pending_resumed: ยกเลิกแล้ว — คุณยังใช้แผนปัจจุบันต่อไป
-    rerun_to_review: รัน /subscription อีกครั้งได้ทุกเมื่อเพื่อตรวจสอบ
+    rerun_to_review: "รัน /billing upgrade อีกครั้งได้ทุกเมื่อเพื่อตรวจสอบ"
     stepup_explain: เพื่อเปลี่ยนแผนจากเทอร์มินัล อนุญาตการใช้งานระยะไกลครั้งเดียว มันจะเปิดเบราว์เซอร์เพื่ออนุมัติ แล้วการเปลี่ยนแปลงของคุณจะดำเนินต่อที่นี่ทันที
-    stepup_noninteractive: รัน `hermes portal` และอนุญาตการใช้งานระยะไกล แล้วรัน /subscription อีกครั้ง
+    stepup_noninteractive: "รัน `hermes portal` และอนุญาตการใช้จ่ายระยะไกล แล้วรัน /billing upgrade อีกครั้ง"
     stepup_declined: ไม่มีการเปลี่ยนแปลง อนุญาตการใช้งานระยะไกลเมื่อคุณพร้อม
     stepup_not_granted: อนุญาตการใช้งานระยะไกลไม่สำเร็จ — แอดมินหรือเจ้าขององค์กรต้องอนุมัติสำหรับองค์กรนี้
     remote_spending_not_allowed_yet: 🟡 ยังไม่ได้รับอนุญาตการใช้งานระยะไกล อนุญาตก่อน แล้วลองอีกครั้ง
     upgrade_ambiguous: 🟡 ยืนยันการอัปเกรดไม่สำเร็จ — บัตรของคุณอาจถูกหักเงินหรือไม่ก็ได้
-    rerun_to_check_plan: รัน /subscription อีกครั้งเพื่อตรวจสอบแผนของคุณก่อนลองใหม่
+    rerun_to_check_plan: "รัน /billing upgrade อีกครั้งเพื่อตรวจสอบแผนของคุณก่อนลองใหม่"
   model:
     switched: '✓ สลับโมเดลแล้ว: {model}'
     acting_model: 'โมเดลที่ทำงาน (ถูกคิดเงินตามการรัน): {model}'
@@ -323,17 +380,19 @@ cli:
     usage_switch_reasoning: สลับและตั้งระดับการให้เหตุผล
     usage_switch_provider: สลับผู้ให้บริการ
     usage_refresh: ดึงรายการโมเดลล่าสุดใหม่
+    reset_none: "ใช้โมเดลเริ่มต้นที่ตั้งไว้ ({model}) อยู่แล้ว — ไม่มีอะไรให้รีเซ็ต"
+    reset_no_default: "ไม่ได้ระบุ model.default ใน config.yaml — ไม่มีค่าเริ่มต้นให้กลับไปใช้"
     choice_switch_anyway: สลับเลย
     desc_switch_anyway: ใช้โมเดลนี้กับเซสชัน Hermes ปัจจุบัน
     choice_cancel: ยกเลิก
     desc_keep_current_model: คงโมเดลปัจจุบันไว้
+    confirm_choice_prompt: "เลือก [1/2]: "
     switch_cancelled: ยกเลิกการสลับโมเดลแล้ว
     selection_failed: '✗ เลือกโมเดลไม่สำเร็จ: {error}'
     switch_failed: ⚠ สลับโมเดลเป็น {model} ไม่สำเร็จ ({error}) — ยังอยู่ที่ {old_model}
     cleared_picker_cache: ล้างแคชตัวเลือกโมเดลแล้ว กำลังโหลดใหม่...
     moa_one_shot_queued: จัดคิว MoA one-shot ด้วยพรีเซ็ต {preset} แล้ว — โมเดลก่อนหน้าจะคืนค่าหลังจากเทิร์นนี้
     normalized_model: ปรับโมเดล '{old}' เป็น '{new}' สำหรับ {provider} แล้ว
-    normalized_copilot_model: ปรับโมเดล Copilot '{old}' เป็น '{new}' แล้ว
     stripped_provider_prefix: ตัดคำนำผู้ให้บริการออกจาก '{old}' แล้ว — ใช้ '{new}' สำหรับ {provider}
     restored_from_session: 'คืนโมเดลจากเซสชันแล้ว: {model}'
     could_not_load_config: '❌ โหลด config ไม่สำเร็จ: {error}'
@@ -385,6 +444,13 @@ cli:
     approval_choose_full: … (เลือก {label})
     approval_command_truncated: … (ตัดทอนคำสั่งแล้ว — ใช้ /logs หรือ /debug เพื่อดูข้อความเต็ม)
     approval_description_truncated: … (ตัดทอนคำอธิบายแล้ว)
+    approval_schedule_truncated: "… (แสดงรายละเอียดงานทั้งหมดไว้ด้านบนแล้ว)"
+    approval_title_schedule: "⏰  ตั้งเวลาให้งานนี้ไหม?"
+    approval_title_schedule_batch: "⏰  ตั้งเวลาให้งานเหล่านี้ไหม?"
+    approval_title_schedule_edit: "⏰  แก้ไขงานนี้ไหม?"
+    approval_schedule_once: "อนุญาต"
+    approval_schedule_session: "อนุญาตสำหรับแชตนี้"
+    approval_schedule_always: "อนุญาตให้สร้างงานใหม่เสมอ"
     confirm_title: ยืนยันการดำเนินการ
     confirm_footer: พิมพ์ 1/2/3 หรือใช้ ↑/↓ แล้ว Enter กด ESC/Ctrl+C เพื่อยกเลิก
     detail_truncated: … (ตัดทอนรายละเอียดแล้ว)
@@ -468,11 +534,14 @@ cli:
     redirected_turn: '↪ เปลี่ยนทิศทางเทิร์นปัจจุบัน: ''{preview}'''
     model_selection_failed: '✗ เลือกโมเดลไม่สำเร็จ: {error}'
     auto_attached_image: '📎 แนบรูปอัตโนมัติ: {name}'
+    auto_attached_audio: "📎 แนบเสียงโดยอัตโนมัติ: {name} ({duration})"
+    auto_attached_video: "📎 แนบวิดีโอโดยอัตโนมัติ: {name} ({duration})"
     detected_file: '📄 ตรวจพบไฟล์: {name}'
     images_attached_one: 📎 แนบรูป {count} รูป
     images_attached_other: 📎 แนบรูป {count} รูป
     command_interrupted: คำสั่งถูกขัดจังหวะ
     welcome: ยินดีต้อนรับสู่ Hermes Agent! พิมพ์ข้อความหรือ /help เพื่อดูคำสั่ง
+    vscode_images_hint: "VS Code แสดงรูปภาพที่นี่แบบเต็มความละเอียดได้ โดยเปิด terminal.integrated.enableImages ในการตั้งค่า"
     activated_skills_label: 'สกิลที่เปิดใช้:'
     redaction_disabled_title: ⚠  การปกปิดข้อมูลลับถูกปิดใช้
     redaction_disabled_body: (HERMES_REDACT_SECRETS={value}) API key และโทเคนอาจปรากฏเต็มรูปแบบในผลลัพธ์แชท, session JSON และบันทึก ตั้ง {setting} ใน config.yaml เพื่อเปิดใช้อีกครั้ง
@@ -549,6 +618,31 @@ cli:
     label_recording: '  บันทึก: {value}'
     label_record_key: '  ปุ่มบันทึก: {shortcut}'
     label_requirements: 'ความต้องการ:'
+    realtime:
+      enabled_suffix: " — เรียลไทม์ (grok)"
+      auto_listen_hint: "ระบบเริ่มฟังโดยอัตโนมัติ — พูดได้เลย"
+      record_key_hint: "กด {shortcut} เพื่อหยุดฟังชั่วคราวหรือฟังต่อ"
+      start_failed: "เริ่มระบบเสียงแบบเรียลไทม์ไม่สำเร็จ: {error}"
+      connecting: "กำลังเชื่อมต่อระบบเสียงแบบเรียลไทม์ (grok)..."
+      input_unavailable: "รับเสียงไม่ได้: {error}"
+      paused: "หยุดฟังแบบเรียลไทม์ชั่วคราวแล้ว — กด {shortcut} เพื่อฟังต่อ"
+      idle_paused: "ไม่มีเสียงพูดมาสักพักแล้ว — หยุดฟังแบบเรียลไทม์ชั่วคราว (กด {shortcut} เพื่อฟังต่อ)"
+      unsaid: "ไม่ได้อ่านออกเสียง (การสนทนาด้วยเสียงสิ้นสุดลงขณะหยุดชั่วคราว): {text}"
+      ready: "🎙 ระบบเสียงแบบเรียลไทม์พร้อมแล้ว — พูดได้เลย"
+      ready_hint: "(กด {shortcut} เพื่อหยุดชั่วคราว)"
+      reconnecting: "กำลังเชื่อมต่อระบบเสียงแบบเรียลไทม์อีกครั้ง…"
+      unavailable: "ระบบเสียงแบบเรียลไทม์ไม่พร้อมใช้งาน ({detail})"
+      configured_unavailable: "ตั้งค่าระบบเสียงแบบเรียลไทม์แล้วแต่ใช้งานไม่ได้: {detail}"
+      approval_spoken: "Hermes ต้องการให้คุณอนุมัติในเทอร์มินัล"
+      status_line: "  เรียลไทม์:  {state} — xAI grok S2S, ระบบประมวลผล: {brain}"
+      state_live: "{connection}, {listening}"
+      state_connected: "เชื่อมต่อแล้ว"
+      state_connecting: "กำลังเชื่อมต่อ"
+      state_listening: "กำลังฟัง"
+      state_paused: "หยุดชั่วคราว"
+      state_failed: "ล้มเหลว (ใช้โหมดดั้งเดิมแทนอยู่)"
+      state_idle: "เปิดใช้งานแล้ว (ยังไม่ทำงาน)"
+      brain_supervisor: "ผู้ควบคุม (grok สนทนา ส่วน Hermes ให้คำปรึกษา)"
   render:
     response_transformed: '[ปรับรูปแบบการตอบกลับหลังสตรีมแล้ว]'
     banner_tagline: '{name} - AI Agent Framework'
@@ -584,6 +678,7 @@ cli:
     queue_heading: คิว · อยู่ในคิว {count} · /queue list{controls}
     more_queued: +{count} อื่น ๆ
     transcript_unavailable: ยังไม่มีบันทึกการสนทนาแบบสด
+    control_pending: "กำลังส่ง…"
     steer_prompt: 'สั่งนำทาง: '
     roster_empty: ไม่มีซับเอเจ้นต์หรือโปรเซสพื้นหลังที่ทำงานอยู่ ผลลัพธ์จะมาถึงในการสนทนา
     entry_gone: รายการนี้ไม่ได้ทำงานอยู่แล้ว
@@ -603,6 +698,7 @@ cli:
     process_goal_label: โปรเซสพื้นหลัง
     last_output: 'ล่าสุด: {detail}'
     starting: กำลังเริ่ม
+    running: "กำลังทำงาน"
     exit_code: ออกด้วยโค้ด {code}
     verdict_killed: ถูกหยุด
     verdict_lost: หลุด
@@ -618,6 +714,16 @@ cli:
     outcome_session: อนุญาตสำหรับเซสชัน
     outcome_always: เพิ่มในรายการอนุญาตแล้ว
     outcome_deny: ปฏิเสธ
+    schedule_label: "ตั้งเวลา"
+    schedule_timeout: "⏱ หมดเวลา — ไม่ได้สร้างงานนี้"
+    schedule_edit_timeout: "⏱ หมดเวลา — ไม่ได้แก้ไขงานนี้"
+    schedule_outcome_deny: "ปฏิเสธแล้ว — ไม่ได้สร้างงานนี้"
+    schedule_outcome_deny_batch: "ปฏิเสธแล้ว — ไม่ได้สร้างงานเหล่านี้"
+    schedule_timeout_batch: "⏱ หมดเวลา — ไม่ได้สร้างงานเหล่านี้"
+    schedule_edit_outcome_deny: "ปฏิเสธแล้ว — ไม่ได้แก้ไขงานนี้"
+    jobs_toggle_hint: "กด 1–{last} เพื่อเลือกว่าจะเก็บหรือทิ้งแต่ละงาน แล้วเลือกคำตอบ"
+    jobs_none_kept: "ไม่ได้เลือกเก็บงานใดไว้ หากอนุมัติตอนนี้จะเป็นการปฏิเสธทุกงาน"
+    schedule_truncated_enlarge: "… (เพิ่มความสูงของหน้าต่างเทอร์มินัลเพื่อดูรายละเอียดงานทั้งหมด)"
   clarify:
     bell_context: คำถามชี้แจง
     label: คำถามชี้แจง
@@ -628,12 +734,24 @@ cli:
     secret_set: ตั้งค่าแล้ว
     set_up: ตั้งค่า {name}
     button_connect: เชื่อมต่อ
+    button_install: "ติดตั้ง"
+    button_update: "อัปเดต"
+    button_enable: "เปิดใช้งาน"
+    button_disable: "ปิดใช้งาน"
+    button_remove: "นำออก"
+    button_authorize: "อนุญาต"
+    launch_runs: "รัน: {target}"
+    launch_connects_to: "เชื่อมต่อกับ: {target}"
+    launch_previously: "ก่อนหน้านี้: {target}"
+    launch_working_dir: "โฟลเดอร์ทำงาน: {cwd}"
+    launch_env: "ตัวแปรสภาพแวดล้อม: {vars}"
     button_cancel: ยกเลิก
     button_continue: ดำเนินการต่อ
     press_enter_open: กด Enter เพื่อเปิดในเบราว์เซอร์
     failed: การเชื่อมต่อล้มเหลว
     authorized_no_tools: ได้รับอนุญาตแล้ว แต่เครื่องมือใช้ไม่ได้
     connected: เชื่อมต่อแล้ว
+    named_account: "Hermes ตั้งชื่อบัญชี {name} นี้ว่า {alias} คุณเปลี่ยนชื่อได้ทุกเมื่อ"
     waiting: กำลังรอ…
   editor:
     only_interactive: เครื่องมือแก้ไขภายนอกใช้ได้เฉพาะใน CLI แบบอินเทอร์แอกทีฟ
@@ -649,7 +767,6 @@ cli:
     unrecognized_choice: 🟡 ไม่รู้จักตัวเลือก '{raw}' — ยกเลิก /{command} แล้ว
     cancelled: 🟡 ยกเลิก /{command} แล้ว {unchanged}
     re_enable_hint: '   เปิดใช้อีกครั้งด้วย `approvals.{setting}: true` ใน config.yaml'
-    persist_opt_out_failed: ⚠️  บันทึกการเลือกไม่ใช้ไม่สำเร็จ — {once_verb} ครั้งเดียว
     persist_failed_proceeding: ⚠️  บันทึกการเลือกไม่ใช้ไม่สำเร็จ — ดำเนินครั้งเดียว
     choice_prompt: 'ตัวเลือก [1/2/3]: '
     destructive_title: ⚠️  /{command} — ทำลายสถานะการสนทนา
@@ -721,6 +838,14 @@ cli:
     move_out_of_range: 'การย้ายคิวเกินช่วง ขนาดปัจจุบัน: {size}'
     moved: ย้ายรายการคิว {source} ไปที่ {destination} แล้ว
     usage_add: 'การใช้งาน: /queue add <prompt>'
+    gateway_refused: "เกตเวย์ไม่ได้นำข้อความเข้าคิว: {error} ไม่มีรายการใดถูกเพิ่มลงในคิว โปรดส่งอีกครั้งเมื่อจบรอบ"
+    submit_unknown: "เกตเวย์ไม่ตอบกลับ ({error}) พรอมต์จึงอาจอยู่ในคิวแล้ว ตรวจสอบด้วย /queue list ก่อนส่งอีกครั้ง"
+    move_gateway_fifo: "เกตเวย์ประมวลผลพรอมต์ในคิวตามลำดับที่ส่ง ให้แก้ไขหรือนำพรอมต์ออกแทน"
+    remove_refused: "นำรายการที่ {index} ออกจากคิวไม่ได้: {error}"
+    edit_refused: "แก้ไขรายการที่ {index} ในคิวไม่ได้: {error}"
+    already_started: "รายการที่ {index} ในคิวเริ่มทำงานแล้ว จึงทำงานตามข้อความเดิมที่ส่งมา"
+    started_stopped: "รายการที่ {index} ในคิวเริ่มทำงานไปแล้ว เกตเวย์จึงหยุดรายการนั้นให้แล้ว"
+    change_unknown: "เกตเวย์ไม่ตอบกลับเกี่ยวกับรายการที่ {index} ในคิว ({error}) โปรดตรวจสอบด้วย /queue list ก่อนลองอีกครั้ง"
   reload:
     env_reloaded: โหลด .env ใหม่แล้ว (อัปเดต {count} ตัวแปร)
   steer:
@@ -728,6 +853,7 @@ cli:
     failed: 'Steer ไม่สำเร็จ: {error}'
     queued: '⏩ จัดคิว steer แล้ว — มาถึงหลังจากการเรียกเครื่องมือถัดไป: {preview}'
     rejected_empty: Steer ถูกปฏิเสธ (ข้อมูลว่าง)
+    unconfirmed: "ยืนยันไม่ได้ว่าข้อความแก้ไขถึงปลายทางแล้วหรือยัง จึงไม่ได้ส่งอีกครั้งเพื่อป้องกันข้อความซ้ำ หากต้องการเรียกข้อความกลับมา ให้กดลูกศรขึ้น"
     no_agent_queued: 'ไม่มี agent ที่ทำงาน — จัดคิวเป็นเทิร์นถัดไป: {preview}'
   title:
     session_id: 'Session ID: {session_id}'
@@ -743,6 +869,9 @@ cli:
     invalid_count: (._.) จำนวน {value} ไม่ถูกต้อง — ใช้ /undo หรือ /undo N
     removes_last_exchange: นี่จะลบการแลกเปลี่ยนผู้ใช้/ผู้ช่วยล่าสุดออกจากประวัติ
     removes_last_turns: นี่จะลบเทิร์นของผู้ใช้ล่าสุด {count} เทิร์นออกจากประวัติ
+  viewer_turn:
+    continued_on: "── ทำต่อบน {surface} ──"
+    continued_elsewhere: "── ทำต่อที่อื่น ──"
   resume:
     tool_calls_one: '[เรียกเครื่องมือ {count} ครั้ง: {names}]'
     tool_calls_other: '[เรียกเครื่องมือ {count} ครั้ง: {names}]'
@@ -782,7 +911,7 @@ cli:
     switching_to_fallback: '⚠️  {reason} — กำลังสลับไปตัวสำรอง: {provider} / {model}'
     first_run_no_provider: ☤ ยังไม่ได้ตั้งค่าผู้ให้บริการการประมวลผล — มาแก้กัน
     first_run_pick_provider: คุณจะเลือกผู้ให้บริการ (Nous Portal OAuth เร็วที่สุด ไม่ต้องใช้ API key) และโมเดล
-    first_run_prompt: 'ตั้งค่าผู้ให้บริการตอนนี้? [ใช่/ไม่]:'
+    first_run_prompt: "ตั้งค่าผู้ให้บริการตอนนี้ไหม? [Y/n]:"
     first_run_skipped: ข้ามแล้ว รัน 'hermes model' หรือ 'hermes setup' ได้ทุกเมื่อ
     first_run_cancelled: ยกเลิกการตั้งค่าแล้ว รัน 'hermes model' ได้ทุกเมื่อ
     provider_setup_failed: '⚠️  ตั้งค่าผู้ให้บริการไม่สำเร็จ: {error}'
@@ -799,13 +928,14 @@ cli:
       ที่ kqueue ไม่สามารถลงทะเบียน fd 0 ได้
 
       ลองติดตั้ง Python ใหม่ด้วย pyenv หรือ Homebrew แล้วรันใหม่: hermes setup'
-    warning: 'คำเตือน: {warning}'
   chat:
     initializing_agent: กำลังเริ่ม agent...
     context_refs: '[@ บริบท: อ้างอิง {count} รายการ, {tokens} โทเคน]'
     context_injection_refused: ปฏิเสธการแทรกบริบทแล้ว
     skipped_unreadable_images: ⚠ ข้ามพาทธ์รูปที่อ่านไม่ได้ {count} รายการ
     attaching_images_natively: '📎 แนบรูป {count} รูปแบบเนทีฟ (โมเดลรองรับการมองเห็น): {names}'
+    attaching_media_natively: "📎 กำลังส่งไฟล์แนบ {count} ไฟล์ให้โมเดลโดยตรง (โมเดลรองรับเสียง/วิดีโอ): {names}"
+    media_sent_as_path: "⚠ ส่ง {name} เป็นพาธไฟล์แทน: {reason}"
     new_message_interrupting: ⚡ ตรวจพบข้อความใหม่ — กำลังขัดจังหวะ...
     unknown_error: ข้อผิดพลาดที่ไม่ทราบสาเหตุ
     continuous_voice_stopped: หยุดโหมดเสียงต่อเนื่องเพราะข้อผิดพลาด
@@ -816,7 +946,7 @@ cli:
     delivering_leftover_steer: '⏩ ส่ง /steer ที่เหลือเป็นเทิร์นถัดไป: ''{preview}'''
     reasoning_label: การให้เหตุผล
     reasoning_more_lines: '... (อีก {count} บรรทัด — /reasoning full เพื่อแสดง)'
-    billing_cta_nous: รัน [bold]/topup[/] เพื่อเพิ่มเครดิต หรือ [bold]/subscription[/] เพื่อเปลี่ยนแผน
+    billing_cta_nous: "รัน [bold]/billing topup[/] เพื่อเพิ่มเครดิต หรือ [bold]/billing upgrade[/] เพื่อเปลี่ยนแผน"
     billing_cta_provider: เพิ่มเครดิตด้วย {provider}
     your_provider: ผู้ให้บริการของคุณ
     billing_cta_switch: หรือสลับผู้ให้บริการด้วย [bold]/model <model> --provider <provider>[/]
@@ -910,7 +1040,7 @@ cli:
     battery_none_nothing_shown: ไม่ตรวจพบแบตเตอรี่ จึงไม่มีอะไรจะแสดงที่นี่
     battery_currently: ' — ปัจจุบัน {reading}'
     battery_state: ตัวแสดงแบตเตอรี่ {state}{detail}
-    battery_usage: 'การใช้งาน: /battery [on|off|status]'
+    battery_usage: "การใช้งาน: /statusbar battery [on|off|status]"
     battery_on: ตัวแสดงแบตเตอรี่เปิดอยู่{detail}
     battery_off: ตัวแสดงแบตเตอรี่ปิดอยู่
     latency_label: '{value} วิ'
@@ -925,8 +1055,11 @@ cli:
     goal_turns: ⊙ เป้าหมาย {used}/{max}
     goal: ⊙ เป้าหมาย
     ctx_pinned: ' ปักหมุด'
+    ctx_fallback: " สำรอง"
     ctx_unknown: ctx --
     yolo_badge: ⚠ YOLO
+    cache_live: "● ใช้งานได้"
+    cache_cold: "○ ไม่พร้อมใช้"
     stash_header_one: 📌 คลังเก็บชั่วคราว ({count} รายการ)
     stash_header_other: 📌 คลังเก็บชั่วคราว ({count} รายการ)
     stash_footer: ↑↓ Enter=คืนค่า  D=ลบ  Esc
@@ -1004,15 +1137,15 @@ cli:
       full_state_clamped: จำกัดที่ 10 บรรทัด
       effort_line: 'ระดับการให้เหตุผล:  {level}'
       display_line: 'การแสดงการให้เหตุผล: {display} ({full})'
-      usage: 'การใช้งาน: /reasoning <none|minimal|low|medium|high|xhigh|max|ultra|show|hide|full|clamp> [--global]'
+      usage: "การใช้งาน: /reasoning <{levels}|show|hide|full|clamp> [--global]"
       display_saved: '✓ การแสดงการให้เหตุผล: {headline} (บันทึกแล้ว)'
       display_off_note: 'หมายเหตุ: การแสดงการให้เหตุผลปิดอยู่ — รัน /reasoning show เพื่อดู'
-      valid_levels: 'ระดับที่ใช้ได้: none, minimal, low, medium, high, xhigh, max, ultra'
+      valid_levels: "ระดับที่ใช้ได้: {levels}"
       valid_display: 'การแสดง:      show, hide'
       valid_scope: 'ขอบเขต:        ค่าเริ่มต้นเป็นการกำหนดตามเซสชัน, --global เพื่อบันทึกถาวร'
       effort_set: ✓ ตั้งระดับการให้เหตุผลเป็น '{effort}' {scope} แล้ว
     indicator:
-      usage: 'การใช้งาน: /indicator [{styles}]'
+      usage: "การใช้งาน: /statusbar indicator [{styles}]"
       status: 'รูปแบบตัวแสดงการทำงาน: {style}'
       unknown_style: '(._.) ไม่รู้จักรูปแบบตัวแสดงการทำงาน: {arg}'
       label: รูปแบบตัวแสดงการทำงาน
@@ -1023,7 +1156,7 @@ cli:
       feature_anthropic: Anthropic Fast Mode
       feature_openai: Priority Processing
       feature_ultrafast: OpenAI Ultrafast
-      ultrafast_not_supported: '(._.) Ultrafast ใช้ได้เฉพาะกับ GPT-6 Astra (โมเดลปัจจุบัน: {model})'
+      ultrafast_not_supported: "(._.) โมเดล {model} ใช้ Ultrafast ไม่ได้กับบัญชีหรือเส้นทางนี้"
       usage: 'การใช้งาน: /fast [normal|fast|auto|cold|ultrafast|status] [--global]'
       status: '{feature}: {status}'
       set_to: ✓ ตั้ง {feature} เป็น {value} {scope} แล้ว
@@ -1032,7 +1165,7 @@ cli:
       progress_save: ┊ กำลังบันทึก…
       progress_drawing: ┊ กำลังวาด {state}…
       describe_prompt: '(o_o) อธิบายสัตว์เลี้ยงของคุณ: '
-      usage: '(o_o) การใช้งาน: /hatch <description>  (เช่น /hatch a tiny cyber fox)'
+      usage: "(o_o) การใช้งาน: /pet hatch <description>  (เช่น /pet hatch a tiny cyber fox)"
       default_name: สัตว์เลี้ยง
       designing: (o_o) กำลังออกแบบ '{concept}'… (ใช้เวลาประมาณหนึ่งนาทีกับการเรียกโมเดลสร้างภาพ)
       base_failed: '(x_x) สร้างรูปลักษณ์พื้นฐานไม่สำเร็จ: {error}'
@@ -1082,9 +1215,9 @@ cli:
       chat_turn_undone: ยกเลิกเทิร์นแชทให้ตรงกับสถานะไฟล์ที่คืนค่าแล้ว
     snapshot:
       unknown_subcommand: 'ไม่รู้จักคำสั่งย่อย: {subcommand}'
-      usage: 'การใช้งาน: /snapshot [list|create [label]|restore <id>|prune [N]]'
+      usage: "การใช้งาน: /backup snapshot [list|create [label]|restore <id>|prune [N]]"
       none_yet: ยังไม่มีสแนปช็อกสถานะ
-      create_hint: 'สร้างได้ด้วย: /snapshot create [label]'
+      create_hint: "สร้างได้ด้วย: /backup snapshot create [label]"
       list_header: 'สแนปช็อกสถานะ ({dir}/state-snapshots/):'
       col_num: '#'
       col_id: ID
@@ -1093,21 +1226,21 @@ cli:
       col_label: ป้ายกำกับ
       created: 'สร้างสแนปช็อกแล้ว: {snapshot_id}'
       nothing_to_snapshot: ไม่พบไฟล์สถานะสำหรับสแนปช็อก
-      usage_restore: 'การใช้งาน: /snapshot restore <snapshot-id>'
+      usage_restore: "การใช้งาน: /backup snapshot restore <snapshot-id>"
       most_recent: 'ล่าสุด: {snapshot_id}'
       invalid_number: หมายเลขสแนปช็อกไม่ถูกต้อง ใช้ 1-{max}
       restored: 'คืนค่าสถานะจาก: {snapshot_id}'
       restart_recommended: แนะนำให้รีสตาร์ทโปรเซส gateway/dashboard เพื่อให้เห็นการเปลี่ยนแปลงของ state.db
       not_found: 'ไม่พบสแนปช็อก: {snapshot_id}'
       restore_incomplete: สแนปช็อก {snapshot_id} คืนค่าไม่ครบ — บางไฟล์ถูกปฏิเสธ (ดูบันทึก)
-      usage_prune: 'การใช้งาน: /snapshot prune [keep-count]'
+      usage_prune: "การใช้งาน: /backup snapshot prune [keep-count]"
       pruned: ล้างสแนปช็อกเก่า {deleted} รายการแล้ว (เก็บไว้ {keep})
     export:
-      usage: 'การใช้งาน: /export [profile] [-o output.tar.gz]'
+      usage: "การใช้งาน: /backup export [profile] [-o output.tar.gz]"
       exported: ✓ ส่งออก '{name}' ไปที่ {path} แล้ว
-      share_hint: 'แบ่งปันได้: ผู้ใช้อื่นรัน /import หรือ `hermes profile import <archive>`'
+      share_hint: "แบ่งปันได้: ผู้ใช้อื่นรัน /backup import หรือ `hermes profile import <archive>`"
     import:
-      usage: 'การใช้งาน: /import <archive.tar.gz> [--name <name>]'
+      usage: "การใช้งาน: /backup import <archive.tar.gz> [--name <name>]"
       imported: ✓ นำเข้าโปรไฟล์ '{name}' ที่ {path} แล้ว
       wrapper_created: 'สร้าง wrapper แล้ว: {path}'
       use_it: 'ใช้ได้ด้วย: hermes -p {name}'
@@ -1182,7 +1315,7 @@ cli:
       taking_long: gateway ใช้เวลานานผิดปกติในการโอนย้ายให้จบ
       check_platform: ตรวจสอบ {platform} — เซสชันอาจยังมาถึงที่นั่น
       no_longer_waiting: CLI นี้ไม่รอต่อไปแล้ว หลีกเลี่ยงการทำเซสชันนี้ต่อที่นี่;
-      retry_when_settled: ถ้าไม่มีอะไรมาถึง ลอง /handoff อีกครั้งเมื่อสถานะ settles
+      retry_when_settled: "ถ้ายังไม่ได้รับข้อความ ให้รอจนกว่าสถานะจะคงที่แล้วลอง /handoff อีกครั้ง"
       timed_out: หมดเวลารอ gateway `hermes gateway` ทำงานอยู่หรือ?
       session_intact: เซสชัน CLI ของคุณยังสมบูรณ์
     resume:
@@ -1193,7 +1326,7 @@ cli:
       resumed_other: ↻ ทำเซสชัน {session_id}{title} ต่อแล้ว ({count} ข้อความผู้ใช้, ทั้งหมด {total})
       resumed_empty: ↻ ทำเซสชัน {session_id}{title} ต่อแล้ว — ไม่มีข้อความ เริ่มใหม่
       not_found: 'ไม่พบเซสชัน: {target}'
-      not_found_hint: ใช้ /sessions หรือ `hermes sessions list` เพื่อดูเซสชันที่มีอยู่
+      not_found_hint: "ใช้ /resume หรือ `hermes sessions list` เพื่อดูเซสชันที่มีอยู่"
       compressed_redirect: เซสชัน {session_id} ถูกบีบอัดเข้าเป็น {resolved_id} — กำลังดึงข้อมูลต้นทางของคุณมาใช้ต่อกับรุ่นสืบเนื่อง
     sessions:
       none_yet: (._.) ยังไม่มีเซสชันก่อนหน้า
@@ -1267,6 +1400,7 @@ cli:
       id: 'ID: {job_id}'
       name: 'ชื่อ: {name}'
       state: 'สถานะ: {state}'
+      paused_tag: "หยุดชั่วคราว"
       schedule: 'กำหนดเวลา: {schedule}'
       schedule_repeat: 'กำหนดเวลา: {schedule} ({repeat})'
       next_run: 'รันถัดไป: {value}'
@@ -1309,8 +1443,6 @@ cli:
     plan:
       planning: '📋 กำลังวางแผน: {task}'
       from_conversation: 📋 กำลังวางแผนจากบริบทของการสนทนานี้...
-    initiate_setup:
-      starting: 🧭 กำลังเริ่มการตั้งค่า...
     init:
       updating: ⚡ กำลังอัปเดต AGENTS.md จากการสแกนโปรเจกต์...
       generating: ⚡ กำลังสร้าง AGENTS.md จากการสแกนโปรเจกต์...
@@ -1365,12 +1497,6 @@ cli:
       engine_lightpanda: 'เอ็นจิน: Lightpanda — {reason} (ไม่มีภาพหน้าจอ)'
       binary: 'ไบนารี: {path}'
       binary_not_found: ⚠ ไม่พบไบนารี lightpanda — {hint}
-      use_usage: 'การใช้งาน: /browser use [off]'
-      use_on_hint: /browser use       — สลับไปโหมด Browser Use (browser_exec ผ่าน CLI 3.0)
-      use_off_hint: /browser use off   — กลับไปใช้เครื่องมือเบราว์เซอร์ที่มากับระบบ
-      use_enabled: 🌐 เปิดใช้โหมด Browser Use แล้ว — browser_exec ผ่าน Browser Use CLI 3.0
-      use_disabled: 🌐 ปิดโหมด Browser Use แล้ว — คืนเครื่องมือเบราว์เซอร์ที่มากับระบบ
-      session_reset: รีเซ็ตเซสชันแล้ว การตั้งค่าเครื่องมือใหม่ใช้งานอยู่
       scheme_missing: (หายไป)
       unsupported_scheme: '⚠ ไม่รองรับ browser url scheme: {scheme} (คาดหวังหนึ่งใน: http, https, ws, wss)'
       invalid_port: '⚠ พอร์ตใน browser url ไม่ถูกต้อง: {url}'
@@ -1392,39 +1518,22 @@ cli:
       already_default: เบราว์เซอร์ไม่ได้เชื่อมต่อกับเบราว์เซอร์ตระกูล Chromium แบบสด (ใช้โหมดเริ่มต้นอยู่)
       disconnected: 🌐 ยกเลิกการเชื่อมต่อเบราว์เซอร์ตระกูล Chromium แบบสดแล้ว
       reverted: คืนเครื่องมือเบราว์เซอร์เป็นโหมดเริ่มต้นแล้ว (headless ในเครื่องหรือผู้ให้บริการคลาวด์)
-      status_lightpanda: '🌐 เบราว์เซอร์: Lightpanda ในเครื่อง (agent-browser --engine lightpanda)'
+      status_lightpanda: "🌐 เบราว์เซอร์: Lightpanda ในเครื่อง (lightpanda serve)"
       status_lightpanda_note: '⚡ Lightpanda: นำทางเร็วขึ้น ไม่รองรับภาพหน้าจอ'
-      status_lightpanda_fallback: มี Chromium สำรองอัตโนมัติสำหรับภาพหน้าจอและคำสั่งที่ล้มเหลว
-      status_chrome: '🌐 เบราว์เซอร์: Chromium headless ในเครื่อง (agent-browser --engine chrome)'
-      status_auto: '🌐 เบราว์เซอร์: Chromium headless ในเครื่อง (agent-browser)'
-      status_browser_use: '🌐 เบราว์เซอร์: โหมด Browser Use (browser_exec ผ่าน Browser Use CLI 3.0)'
-      status_browser_use_note: Chrome ในเครื่องผ่าน CDP หรือเบราว์เซอร์คลาวด์ของ Browser Use
-      status_use_off_hint: /browser use off      — กลับไปใช้เครื่องมือเบราว์เซอร์ที่มากับระบบ
+      status_auto: "🌐 เบราว์เซอร์: Chromium แบบไม่มีหน้าต่างในเครื่อง"
       status_connected: '🌐 เบราว์เซอร์: เชื่อมต่อกับเบราว์เซอร์ตระกูล Chromium แบบสดผ่าน CDP'
       status_reachable: 'สถานะ: ✓ เข้าถึงได้'
       status_unreachable: 'สถานะ: ⚠ เข้าถึงไม่ได้ (เบราว์เซอร์อาจไม่ได้ทำงานอยู่)'
       status_cloud: '🌐 เบราว์เซอร์: {provider} (คลาวด์)'
       status_connect_hint: /browser connect      — เชื่อมต่อกับเบราว์เซอร์ตระกูล Chromium แบบสดของคุณ
       status_disconnect_hint: /browser disconnect   — กลับเป็นค่าเริ่มต้น
-      usage: 'การใช้งาน: /browser connect|disconnect|status|use'
+      usage: "การใช้งาน: /browser connect|disconnect|status"
       usage_connect: connect      เชื่อมต่อเครื่องมือเบราว์เซอร์กับเซสชันเบราว์เซอร์ตระกูล Chromium แบบสดของคุณ
       usage_disconnect: disconnect   กลับเป็นแบ็กเอนด์เบราว์เซอร์เริ่มต้น
       usage_status: status       แสดงโหมดเบราว์เซอร์ปัจจุบัน
-      usage_use: use [off]    สลับไปโหมด Browser Use (CLI 3.0) / กลับไปเครื่องมือที่มากับระบบ
-    heartbeat:
-      label: Heartbeat
-      paused: '⏸ Heartbeat หยุดชั่วคราวแล้ว: {prompt}'
-      none_set: ยังไม่ได้ตั้ง heartbeat
-      none_to_resume: ไม่มี heartbeat ให้ทำต่อ
-      resumed: '▶ Heartbeat ทำงานต่อแล้ว (ทุก {interval}): {prompt}'
-      cleared: ✓ ล้าง heartbeat แล้ว
-      usage: 'การใช้งาน: /heartbeat every <interval> <prompt>   (เช่น /heartbeat every 10m Check CI)'
-      usage_also: 'รวม: /heartbeat status | pause | resume | clear'
-      interval_too_small: ช่วงเวลาสั้นเกินไป — ขั้นต่ำคือ {min_seconds} วิ
-      prompt_required: 'การใช้งาน: /heartbeat every <interval> <prompt> — ต้องมีพรอมป์'
-      invalid_label: heartbeat ไม่ถูกต้อง
-      set: '♥ ตั้ง heartbeat แล้ว (ทุก {interval}): {prompt}'
-      set_note: ทำงานเป็นเทิร์นปกติเมื่อเซสชันว่างและพ้นช่วงเวลาที่กำหนด /heartbeat pause | resume | clear เพื่อจัดการ — มีอายุเฉพาะขณะโปรเซส Hermes นี้ทำงาน — ใช้ `hermes cron` สำหรับกำหนดเวลาที่คงทน
+      remote_gateway: "/browser connect และ /browser disconnect ใช้จัดการเบราว์เซอร์ตระกูล Chromium บนเครื่องโฮสต์ของเกตเวย์ — ใช้ได้เมื่อเชื่อมต่อกับเกตเวย์ในเครื่องเท่านั้น"
+      checking: "กำลังตรวจสอบการดีบักระยะไกลของเบราว์เซอร์ตระกูล Chromium ที่ {url}..."
+      status_gateway_default: "🌐 เบราว์เซอร์: ใช้ระบบเบราว์เซอร์เริ่มต้นของเกตเวย์ (ไม่มีการเชื่อมต่อ CDP ที่ทำงานอยู่)"
     refine:
       nothing_yet: ยังไม่มีอะไรให้ปรับแต่ง — ส่งข้อความก่อน
       empty: ยังไม่มีอะไรให้ปรับแต่ง — การสนทนาว่างอยู่
@@ -1443,8 +1552,8 @@ cli:
       goal_defers_note: 'หมายเหตุ: มี /goal ที่ทำงานอยู่ขับเคลื่อนเซสชันนี้ — การปลุกของลูปจะเลื่อนออกจนกว่าเป้าหมายจะจบ หยุดชั่วคราว หรือพักไว้'
     subgoal:
       no_goal: ไม่มีเป้าหมายที่ทำงานอยู่ ตั้งด้วย /goal <text>
-      usage_remove: 'การใช้งาน: /subgoal remove <n>'
-      remove_needs_int: '/subgoal remove: <n> ต้องเป็นจำนวนเต็ม (ดัชนีเริ่มจาก 1)'
+      usage_remove: "การใช้งาน: /goal remove <n>"
+      remove_needs_int: "/goal remove: <n> ต้องเป็นจำนวนเต็ม (ดัชนีเริ่มจาก 1)"
       removed: '✓ ลบเป้าหมายย่อย {index} แล้ว: {text}'
       cleared_one: ✓ ล้างเป้าหมายย่อย {count} รายการแล้ว
       cleared_other: ✓ ล้างเป้าหมายย่อย {count} รายการแล้ว
@@ -1469,7 +1578,7 @@ cli:
       editor_failed: '(>_<) เปิดเครื่องมือแก้ไขไม่ได้: {error}'
       empty: (._.) พรอมป์ว่าง — ไม่มีการส่ง
     focus:
-      usage: 'การใช้งาน: /focus [on|off|status]'
+      usage: "การใช้งาน: /verbose focus [on|off|status]"
     toggle:
       save_failed: บันทึกการตั้งค่า {setting} ลง config.yaml ไม่สำเร็จ
     footer:
@@ -1516,11 +1625,16 @@ cli:
     type_help: พิมพ์ /help เพื่อดูรายการทั้งหมด
     ambiguous: 'คำสั่งกำกวม: {command}'
     did_you_mean_many: 'คุณหมายถึง: {candidates}?'
+    messaging_only: "{command} ใช้ในแชตของแอปส่งข้อความ (Telegram, Discord, Slack, …) ไม่ใช่ใน CLI — ไม่ได้ส่งข้อความใด"
   config:
     title: (^_^) การตั้งค่า
     loaded: (โหลดแล้ว)
     not_found: (ไม่พบ)
     microsoft_entra_id: Microsoft Entra ID
+    google_vertex_oauth: "Google OAuth (Vertex AI)"
+    key_cmd_token: "โทเคนจาก key_cmd (คำสั่ง)"
+    minimax_oauth: "MiniMax OAuth"
+    token_provider: "ผู้ให้บริการโทเคน"
     api_key_not_set: ยังไม่ได้ตั้ง!
     value_not_set: ยังไม่ได้ตั้ง
     section_model: โมเดล
@@ -1602,7 +1716,7 @@ cli:
   mcp_watch:
     changed_reload_skipped: 🔄 config ของ MCP server เปลี่ยน — ข้ามการโหลดใหม่ (ปิดการโหลดใหม่อัตโนมัติ)
     not_applied_run: 'การตั้งค่าใหม่ยังไม่ถูกใช้ ต้องการใช้ตอนนี้ รัน:'
-    cache_note: '⚠️  หมายเหตุ: /reload-mcp สร้างชุดเครื่องมือใหม่และทำให้แคชพรอมป์ของผู้ให้บริการเสียผล (ข้อความถัดไปจะส่งโทเคนอินพุตทั้งหมดใหม่)'
+    cache_note: "⚠️  หมายเหตุ: /reload mcp จะสร้างชุดเครื่องมือใหม่และทำให้แคชพรอมต์ของผู้ให้บริการใช้ไม่ได้ (ข้อความถัดไปจะส่งโทเคนอินพุตทั้งหมดอีกครั้ง)"
     changed_reloading: 🔄 config ของ MCP server เปลี่ยน — กำลังโหลดการเชื่อมต่อใหม่...
   plugin:
     command_error: 'ข้อผิดพลาดคำสั่งปลั๊กอิน: {error}'
@@ -1614,7 +1728,7 @@ cli:
     timed_out: คำสั่งด่วนหมดเวลา (30 วิ)
     error: 'ข้อผิดพลาดคำสั่งด่วน: {error}'
   reload_mcp:
-    title: ⚠️  /reload-mcp — คำเตือนการทำให้แคชพรอมป์เสียผล
+    title: "⚠️  /reload mcp — คำเตือนเกี่ยวกับการล้างแคชพรอมต์"
     detail: 'การโหลด MCP servers ใหม่สร้างชุดเครื่องมือใหม่สำหรับเซสชันนี้และ
 
       ทำให้แคชพรอมป์ของผู้ให้บริการเสียผล ข้อความถัดไปจะ
@@ -1629,8 +1743,6 @@ cli:
     choice_cancel: ยกเลิก
     choice_cancel_hint: ไม่เปลี่ยนเครื่องมือ MCP
     unchanged: เครื่องมือ MCP ไม่เปลี่ยนแปลง
-    always_msg: 🔒 การเรียก /reload-mcp ในอนาคตจะทำงานโดยไม่ต้องยืนยัน
-    once_verb: กำลังโหลดใหม่
     reloading: 🔄 กำลังโหลด MCP servers ใหม่...
     reconnected: '♻️  เชื่อมต่อใหม่แล้ว: {names}'
     added: '➕ เพิ่มแล้ว: {names}'
@@ -1642,6 +1754,10 @@ cli:
     total: 📚 มีสกิล {count} สกิล
     added_header: '➕ สกิลที่เพิ่ม:'
     removed_header: '➖ สกิลที่ลบ:'
+  gateway_restart:
+    waiting: "Hermes กำลังเริ่มระบบใหม่เพื่อให้การอัปเดตหรือการรีสตาร์ตเสร็จสมบูรณ์ กำลังรอให้ระบบกลับมาทำงาน…"
+    timed_out: "Hermes ไม่กลับมาทำงานภายในเวลาที่กำหนดหลังรีสตาร์ต ตรวจสอบด้วย `hermes gateway status` แล้วเริ่ม `hermes` อีกครั้ง"
+    stopped: "หยุดรอให้ Hermes รีสตาร์ตแล้ว ไม่ได้เริ่มการทำงานใด"
   session_store:
     unavailable_rich: "[bold yellow]⚠ ตัวเก็บเซสชันใช้ไม่ได้[/bold yellow] — การสนทนานี้จะ [bold]ไม่ถูกบันทึก[/bold] และทำต่อภายหลังไม่ได้ การค้นหาเซสชันที่ผ่านมาจะถูกปิดใช้ด้วย\n  เหตุผล: {reason}.\n  {action}\n  [dim]รายละเอียด: {details}[/dim]"
     unavailable_plain: 'คำเตือน: ตัวเก็บเซสชันใช้ไม่ได้ — การสนทนานี้จะไม่ถูกบันทึกและทำต่อภายหลังไม่ได้ เหตุผล: {reason} {action}'
@@ -1686,6 +1802,7 @@ cli:
     label_current_context: 'บริบทปัจจุบัน:'
     label_messages: 'ข้อความ:'
     label_compressions: 'การบีบอัด:'
+    label_prompt_cache: "แคชพรอมต์:"
   verbose:
     label_off: 'ความคืบหน้าเครื่องมือ: ปิด'
     detail_off: โหมดเงียบ แสดงเพียงการตอบสุดท้าย
@@ -1695,6 +1812,7 @@ cli:
     detail_all: แสดงการเรียกเครื่องมือทุกครั้ง
     label_verbose: 'ความคืบหน้าเครื่องมือ: ละเอียด'
     detail_verbose: อาร์กิวเมนต์ ผลลัพธ์ และบล็อกคิดแบบเต็ม
+    usage: "วิธีใช้: /verbose [off|new|all|verbose] · /verbose focus [on|off|status]"
   whoami:
     you_label: 'คุณ:'
     you_value: cli (เทอร์มินัลในเครื่อง)
@@ -1708,8 +1826,22 @@ cli:
     next_session_deepens: เซสชัน `hermes -w` ถัดไปจะขยายคลอนและตัด worktree ที่ผสานแล้วอัตโนมัติ
     unpushed_keeping: '⚠ worktree มีคอมมิตที่ยังไม่ push เก็บไว้: {path}'
     uncommitted_keeping: '⚠ worktree มีการเปลี่ยนแปลงที่ยังไม่คอมมิต เก็บไว้: {path}'
+    kept_reason: "⚠ เก็บเวิร์กทรีไว้ ({reason}): {path}"
     clean_up_manually: 'เพื่อล้างเอง: git worktree remove --force {path}'
     cleaned_up: '✓ ล้าง worktree แล้ว: {path}'
+    exit_question_dirty: "เวิร์กทรีนี้มีการเปลี่ยนแปลงที่ยังไม่ได้คอมมิต: {path}"
+    exit_question_unpushed: "เวิร์กทรีนี้มีคอมมิตที่ยังไม่ได้พุช: {path}"
+    exit_choice_keep: "เก็บเวิร์กทรีไว้ (ค่าเริ่มต้น)"
+    exit_choice_archive: "เก็บสำเนาถาวรแล้วนำออก (กู้คืนได้)"
+    exit_choice_discard: "นำออกและทิ้งการเปลี่ยนแปลง"
+    archiving: "กำลังเก็บสำเนาถาวรของ {path} … (อาจใช้เวลาสักพักหากเวิร์กทรีมีขนาดใหญ่)"
+    archived: "✓ เก็บสำเนาเวิร์กทรีไว้ที่ {ref} และนำเวิร์กทรีออกแล้ว: {path}"
+    restore_hint: "กู้คืนด้วย: hermes worktree restore {name}"
+    archive_failed: "✗ เก็บสำเนาถาวรของ {path} ไม่ได้ จึงเก็บต้นฉบับไว้: {error}"
+    archived_kept: "✓ เก็บสำเนาเวิร์กทรีไว้ที่ {ref} แล้ว แต่ยังเก็บต้นฉบับไว้ ({reason}): {path}"
+    sweep_archived_removed: "เก็บสำเนาถาวรและนำออกแล้ว → {ref}"
+    sweep_archived_kept: "เก็บสำเนาถาวรแล้ว เก็บต้นฉบับไว้ ({reason}) → {ref}"
+    discarded: "นำเวิร์กทรีออกและทิ้งการเปลี่ยนแปลงแล้ว: {path}"
 display:
   verb:
     web_search: ค้นหาเว็บ
@@ -1755,7 +1887,7 @@ display:
     todo_verb_planning: กำลังวางแผน
     todo_reading: กำลังอ่านรายการงาน
     todo_tasks: '{verb} {count} งาน'
-    missing_old_text: <ไม่มี old_text>
+    missing_old_text: "<missing old_text>"
     send_message_to: 'ถึง {target}: "{message}"'
     session_search_recall: 'เรียกความทรงจำ: "{query}"'
   diff:
@@ -1859,6 +1991,11 @@ display:
     aux_failure_label: การทบทวนในพื้นหลัง
   notice:
     uncompressed_context_overflow: '⚠️ บริบทของเซสชัน (~{tokens} โทเคน) เกินหน้าต่างบริบทของโมเดล (~{context_length} โทเคน) โดยปิดการบีบอัดไว้ (compression.enabled: false) ใช้ /compact เพื่อบีบอัดประวัติ หรือเปิดการบีบอัดใน config.yaml'
+    jobs_saved: "บันทึกแล้ว: {names}"
+    jobs_unregistered: "บันทึกแล้ว แต่ตัวจัดกำหนดการยังไม่รับงาน (หยุดงานชั่วคราวแล้วให้ทำงานต่อเพื่อลองอีกครั้ง): {names}"
+    jobs_left_out: "ไม่รวม: {names}"
+    jobs_none_saved: "ไม่ได้บันทึกงานใด: {names}"
+    jobs_not_saved: "บันทึกไม่ได้ (เลยเวลากำหนดรันครั้งแรกแล้ว หรืองานถูกปฏิเสธ): {names}"
 explainer:
   no_reply_prefix: '⚠️ ไม่มีการตอบกลับ: '
   empty_response: '{model} ยังไม่ได้ตอบกลับในครั้งนี้ แม้จะลองใหม่แล้ว ส่ง `continue` เพื่อลองอีกครั้ง หรือสลับโมเดลด้วย /model'
@@ -1880,6 +2017,9 @@ explainer:
     compression_closed: เทิร์นนี้หยุดลงเพราะเซสชันนี้ถูกหมุนเวียนจากการบีบอัดบริบท และไม่สามารถนำการทำต่อที่กำลังทำงานอยู่มาใช้ได้ ตัวจัดเก็บข้อมูลเองยังปกติดี — รีเฟรชไคลเอนต์ (หรือเริ่มเทิร์นใหม่) เพื่อให้รับ session id ใหม่ แล้วส่งข้อความของคุณอีกครั้ง
     turn_lease: เทิร์นนี้หยุดลงเพราะโพรเซส Hermes อื่นเข้าคุมเซสชันนี้ คำตอบของคุณไม่ได้ถูกบันทึก — รอให้โพรเซสนั้นทำงานเสร็จ แล้วส่งข้อความของคุณอีกครั้ง
     session_row_missing: เซสชันนี้ถูกลบออกจากที่จัดเก็บข้อมูลขณะที่แชทยังเปิดอยู่ และ Hermes สร้างใหม่ไม่ได้ ข้อความนี้จึงไม่ได้ถูกบันทึก ส่งข้อความของคุณอีกครั้ง หากยังล้มเหลวอยู่ ให้รัน `hermes {profile_arg}doctor`
+    tool_round_busy: "ระบบจัดเก็บเซสชันไม่ว่าง เครื่องมือบางตัวอาจทำงานไปแล้ว โปรดตรวจสอบผลก่อนดำเนินการซ้ำ"
+    tool_round: "Hermes บันทึกการใช้เครื่องมือรอบนี้ไม่ได้ เครื่องมือบางตัวอาจทำงานไปแล้ว โปรดตรวจสอบผลก่อนดำเนินการซ้ำ"
+    tool_round_check: "เครื่องมือบางตัวอาจทำงานไปแล้ว โปรดตรวจสอบผลก่อนดำเนินการซ้ำ"
     locked: เทิร์นนี้หยุดลงเพราะที่จัดเก็บข้อมูลเซสชันถูกใช้งานอยู่ (โพรเซส Hermes อื่นกำลังเขียนลงฐานข้อมูลสถานะ) ข้อความของคุณน่าจะถูกบันทึกแล้ว — โปรดส่งอีกครั้งในครู่เดียว
     replaced: ไฟล์ฐานข้อมูลเซสชันถูกแทนที่ขณะ Hermes กำลังทำงาน ข้อความนี้จึงไม่ได้ถูกบันทึก (เก็บสำเนาอยู่ที่ {home}/sessions/) ให้หยุด Hermes (`hermes {profile_arg}gateway stop`) แล้วรัน `hermes {profile_arg}doctor` — ไม่ใช่ `hermes {profile_arg}doctor --fix` เพราะคำสั่งนั้นจะไปซ่อมไฟล์ผิดตัวแทน — จากนั้นเริ่มใหม่แล้วส่งข้อความของคุณอีกครั้ง ขั้นตอนการกู้คืนขั้นสูงอยู่ในล็อก
     deleted_wal: 'โพรเซส Hermes อื่นยังถือสำเนาเก่าของ write-ahead log ของฐานข้อมูลเซสชันอยู่ จึงหยุดการเขียนเพื่อรักษาไฟล์ให้ปลอดภัย และข้อความนี้ไม่ได้ถูกบันทึก (เก็บสำเนาอยู่ที่ {home}/sessions/) ไม่มีข้อมูลหายเลย ให้ปิดโพรเซส Hermes ทั้งหมดของโปรไฟล์นี้ (แอป Desktop, `hermes {profile_arg}gateway stop`, dashboard, cron) แล้วรัน `hermes {profile_arg}doctor` — มันจะระบุโพรเซสที่ยังถือล็อกอยู่ — จากนั้นเริ่ม Hermes ใหม่และส่งข้อความของคุณอีกครั้ง ห้ามรัน `doctor --fix` หรือลบไฟล์ state.db ใด ๆ ขณะที่ยังทำงานอยู่ คู่มือ: {recovery_docs}'
@@ -1887,10 +2027,6 @@ explainer:
     fts_index: 'เทิร์นนี้หยุดลงเพราะดัชนีการค้นหาของเซสชัน (FTS5) เสียหายและถอดออกไม่ได้ ข้อความนี้จึงไม่ได้ถูกบันทึก ตัวเก็บข้อความเองไม่เสียหาย: ห้ามรันเครื่องมือกู้คืนหรือกู้คืนจากสำเนาสำรอง รัน `hermes {profile_arg}doctor --fix` (หรือรีสตาร์ท Hermes ซึ่งจะซ่อมดัชนีตอนเปิด) แล้วส่งข้อความของคุณอีกครั้ง'
     disk: 'Hermes บันทึกบทสนทนานี้ลงดิสก์ไม่ได้ จึงหยุดทำงานแทนที่จะให้ข้อความของคุณหาย ดิสก์อาจจะเต็ม: คืนพื้นที่ว่าง (หรือแก้ไขสิทธิ์ของ {home}/state.db) แล้วส่งข้อความของคุณอีกครั้ง'
     default: 'Hermes บันทึกบทสนทนานี้ไม่ได้ จึงหยุดทำงานแทนที่จะให้ข้อความของคุณหาย สาเหตุที่เป็นไปได้: ไดรฟ์เต็มพื้นที่ หรือโพรเซส Hermes อื่นกำลังถือฐานข้อมูลอยู่ ปิดหน้าต่าง Hermes อื่น ๆ รัน `hermes {profile_arg}doctor` เพื่อตรวจสอบที่จัดเก็บข้อมูล แล้วส่งข้อความของคุณอีกครั้ง'
-  file_mutation:
-    header: '⚠️ ตัวตรวจสอบการแก้ไขไฟล์: มี {count} รายการแก้ไขไฟล์ที่ล้มเหลวในเทิร์นนี้ แม้ว่าข้อความข้างต้นจะบอกอย่างอื่นก็ตาม รัน `git status` หรือ `read_file` เพื่อยืนยันว่าอะไรถูกบันทึกจริง'
-    entry: '  • `{path}` — [{tool}] {preview}'
-    failed: ล้มเหลว
   shared:
     and_more: '  • … และอีก {count} รายการ'
     the_model: โมเดล
@@ -1919,6 +2055,9 @@ gateway:
     usage_switch_model: '`/model <name>` — สลับโมเดล'
     usage_switch_provider: '`/model <name> --provider <slug>` — สลับผู้ให้บริการ'
     usage_persist: '`/model <name> --global` — บันทึกถาวร'
+    usage_reset: "`/model reset` — ล้างการตั้งค่าโมเดลเฉพาะเซสชันนี้"
+    reset_done: "ล้างการตั้งค่าโมเดลเฉพาะเซสชันแล้ว — ตอนนี้ใช้ `{model}` (ค่าเริ่มต้นของช่องหรือของทั้งระบบ) โดยเก็บประวัติการสนทนาไว้"
+    reset_none: "ไม่ได้ตั้งค่าโมเดลเฉพาะเซสชัน — ใช้ `{model}` (ค่าเริ่มต้นของช่องหรือของทั้งระบบ) อยู่แล้ว"
     err_skew: 'เกตเวย์นี้กำลังรันโค้ดจาก {boot_rev} แต่โค้ดบนดิสก์เปลี่ยนเป็น {disk_rev} แล้ว การสลับโมเดลอาจทำให้โมดูลเก่าขัดข้อง — รีสตาร์ทเกตเวย์เพื่อโหลดโค้ดใหม่: hermes gateway restart'
     err_switch_failed: สลับโมเดลเป็น {model} ไม่สำเร็จ ({error}); ยังคงใช้ {current} ต่อไป
     err_config_not_updated: ไม่ได้อัปเดต config.yaml ({error})
@@ -1926,6 +2065,8 @@ gateway:
     next_turn_only: '    (เทิร์นถัดไปเท่านั้น — กลับเป็นค่าเดิมหลังจากตอบหนึ่งครั้ง)'
     switch_cancelled: 🟡 ยกเลิกการสลับโมเดลแล้ว โมเดลปัจจุบันไม่เปลี่ยน ({model})
     guard_confirm: "⚠️ **{title}**\n\n{message}\n\n_ทางเลือกสำรองด้วยข้อความ: ตอบกลับ `{prefix}approve` เพื่อสลับ หรือ `{prefix}cancel` เพื่อคงโมเดลปัจจุบัน_"
+    err_once_local: "เซสชันนี้ใช้ `--once` ไม่ได้ ให้ใช้ `/model <name>` แล้วเปลี่ยนกลับเมื่อจบรอบ"
+    local_next_turn: "มีผลตั้งแต่ข้อความถัดไปของคุณ"
   agents:
     header: 🤖 **เอเจนต์และงานที่ทำงานอยู่**
     active_agents: '**เอเจนต์ที่ทำงานอยู่:** {count}'
@@ -1944,6 +2085,12 @@ gateway:
     active_ago: ' · ทำงานล่าสุดเมื่อ {seconds}s ที่แล้ว'
   approve:
     no_pending: ไม่มีคำสั่งที่รออนุมัติ
+    job_allowed: "✅ อนุญาตแล้ว เอเจนต์กำลังทำงานต่อ..."
+    kept_jobs: "เก็บงานไว้ทั้ง {count} งาน: {names}"
+    kept_some_jobs: "เก็บงานไว้ {kept} จาก {total} งาน: {names}"
+    no_such_jobs: "การ์ดนี้ไม่มีงานหมายเลข {numbers} จึงยังไม่ได้ตอบรับหรือปฏิเสธรายการใด"
+    suggestion_waiting: "ยังมีข้อเสนองานรอคำตอบอยู่: ใช้ /approve jobs (หรือ /approve 1,3) เพื่อเก็บงานไว้ หรือ /deny jobs เพื่อปฏิเสธข้อเสนอ"
+    choose_card: "มีทั้งคำขออนุญาตรันคำสั่งและข้อเสนองานรอคำตอบอยู่ จึงยังไม่ได้อนุมัติรายการใด โปรดระบุให้ชัดเจน: ใช้ /approve command (หรือปุ่มบนการ์ดคำสั่ง) เพื่ออนุญาตให้รันคำสั่ง หรือ /approve jobs หรือ /approve 1,3 สำหรับงาน ส่วน /deny ยังคงใช้ปฏิเสธคำสั่ง"
     once_singular: ✅ อนุมัติคำสั่งแล้ว เอเจนต์กำลังทำงานต่อ...
     once_plural: ✅ อนุมัติคำสั่งแล้ว ({count} คำสั่ง) เอเจนต์กำลังทำงานต่อ...
     session_singular: ✅ อนุมัติคำสั่งแล้ว (อนุมัติแพตเทิร์นนี้สำหรับเซสชันนี้) เอเจนต์กำลังทำงานต่อ...
@@ -1951,7 +2098,7 @@ gateway:
     always_singular: ✅ อนุมัติคำสั่งแล้ว (อนุมัติแพตเทิร์นนี้แบบถาวร) เอเจนต์กำลังทำงานต่อ...
     always_plural: ✅ อนุมัติคำสั่งแล้ว (อนุมัติแพตเทิร์นนี้แบบถาวร) ({count} คำสั่ง) เอเจนต์กำลังทำงานต่อ...
   background:
-    usage: "การใช้งาน: /bg <พรอมต์>\nตัวอย่าง: /bg Summarize the top HN stories today\n\nรันพรอมต์ในเซสชันแยก คุณแชทต่อได้ — ผลลัพธ์จะปรากฏที่นี่เมื่อเสร็จ"
+    usage: "การใช้งาน: /bg <prompt>\nตัวอย่าง: /bg Summarize the top HN stories today\n\nรันพรอมต์ในเซสชันแยก คุณแชทต่อได้ — ผลลัพธ์จะปรากฏที่นี่เมื่อเสร็จ"
     started: "\U0001F504 เริ่มงานเบื้องหลังแล้ว: \"{preview}\"\nรหัสงาน: {task_id}\nคุณแชทต่อได้ — ผลลัพธ์จะปรากฏเมื่อเสร็จ"
     task_finished: ✅ งานเบื้องหลังเสร็จแล้ว
     task_failed: ❌ งานเบื้องหลังล้มเหลว
@@ -1966,7 +2113,7 @@ gateway:
     still_running: ⏳ งานเบื้องหลังยังทำงานอยู่
     recent_output: "{header}\n\nผลลัพธ์ล่าสุด:\n```\n{output}\n```"
   btw:
-    usage: "การใช้งาน: /btw <คำถาม>\nตัวอย่าง: /btw which file was that error in?\n\nตอบคำถามยิบย่อยเกี่ยวกับบทสนทนานี้โดยไม่ขัดจังหวะ สำหรับงานเบื้องหลังแบบอิสระ ใช้ /bg <พรอมต์>"
+    usage: "การใช้งาน: /btw <question>\nตัวอย่าง: /btw which file was that error in?\n\nตอบคำถามยิบย่อยเกี่ยวกับบทสนทนานี้โดยไม่ขัดจังหวะ สำหรับงานเบื้องหลังแบบอิสระ ใช้ /bg <prompt>"
     no_history: ยังไม่มีบทสนทนา — ส่งคำถามของคุณเป็นข้อความปกติแทน
     no_provider: '❌ ตอบคำถามยิบย่อยไม่ได้: ยังไม่ได้ตั้งค่าข้อมูลยืนยันผู้ให้บริการ'
     started: "\U0001F4AC คำถามยิบย่อย: \"{preview}\"\nกำลังตอบจากสแนปชอตของบทสนทนานี้ — งานปัจจุบันทำต่อ"
@@ -1983,13 +2130,13 @@ gateway:
     branched_thread_many: "⑂ แยกไปที่ **{title}** ในเธรดใหม่ (คัดลอก {count} ข้อความ)\nเธรด: {thread}\nเดิม: `{parent}` — แชทนี้ยังอยู่กับเดิม\nสาขา: `{new}`\nใช้ `/branch --here` หากต้องการแยกในแชทนี้แทน"
     thread_fallback: สร้างเธรดที่นี่ไม่ได้ สาขาจึงแทนที่เซสชันของแชทนี้
   commands:
-    usage: 'การใช้งาน: `/commands [หน้า]`'
+    usage: "การใช้งาน: `/help [page]`"
     skill_header: '⚡ **คำสั่งสกิล**:'
     default_desc: คำสั่งสกิล
     none: ไม่มีคำสั่งที่ใช้ได้
     header: 📚 **คำสั่ง** (ทั้งหมด {total} รายการ, หน้า {page}/{total_pages})
-    nav_prev: '`/commands {page}` ← ก่อนหน้า'
-    nav_next: ถัดไป → `/commands {page}`
+    nav_prev: "`/{command} {page}` ← ก่อนหน้า"
+    nav_next: "ถัดไป → `/{command} {page}`"
     out_of_range: _(หน้าที่ขอคือ {requested} เกินช่วง จึงแสดงหน้า {page})_
   compress:
     not_enough: บทสนทนายังน้อยเกินไปที่จะบีบอัด (ต้องมีอย่างน้อย 4 ข้อความ)
@@ -2012,16 +2159,25 @@ gateway:
     upload_failed: '✗ อัปโหลดรายงานดีบักไม่สำเร็จ: {error}'
     header: '**อัปโหลดรายงานดีบักแล้ว:**'
     auto_delete: ⏱ เนื้อหาที่แชร์จะถูกลบอัตโนมัติใน 6 ชั่วโมง
-    full_logs_hint: สำหรับการอัปโหลดล็อกทั้งหมด ใช้ `hermes debug share` จาก CLI
+    full_logs_hint: "รายงานสรุปนี้ไม่มีข้อความจากบันทึก หากทีมสนับสนุนต้องการบันทึกฉบับเต็ม ให้รัน `hermes debug share --nous` จาก CLI (จัดเก็บแบบส่วนตัว)"
     share_hint: แชร์ลิงก์เหล่านี้กับทีม Hermes เพื่อขอความช่วยเหลือ
     report_label: รายงาน
+    local_refused: "`/debug local` เก็บรายงานไว้ในเครื่องที่รัน Hermes จึงใช้จากแชตไม่ได้ ส่ง `/debug upload` เพื่ออัปโหลดรายงานสรุป"
+    upload_hint: "ยังไม่ได้อัปโหลดข้อมูลใด ส่ง `/debug upload` เพื่ออัปโหลดรายงานสรุป"
+    upload_hint_local: "ยังไม่ได้อัปโหลดข้อมูลใด ส่ง `/debug upload` เพื่ออัปโหลดรายงานสรุป หรือ `/debug local` เพื่อดูรายงานที่นี่"
+    nous_refused: "ยังไม่ได้อัปโหลดข้อมูลใด ไม่สามารถอัปโหลดแบบส่วนตัวไปยัง Nous จากที่นี่ได้ ให้รัน `hermes debug share --nous` ในเทอร์มินัล หรือเลือกส่งข้อมูลวินิจฉัยในแอปเดสก์ท็อป ส่วน `/debug upload` จะเผยแพร่รายงานสรุปบนเว็บฝากข้อความสาธารณะ"
   deny:
     stale: ❌ ปฏิเสธคำสั่ง (การอนุมัติหมดอายุแล้ว)
+    job_declined: "❌ ปฏิเสธแล้ว ไม่ได้บันทึกข้อมูลใด"
+    job_declined_reason: "❌ ปฏิเสธแล้ว ไม่ได้บันทึกข้อมูลใด ส่งเหตุผลให้เอเจนต์แล้ว: \"{reason}\""
     no_pending: ไม่มีคำสั่งที่รออนุมัติจะปฏิเสธ
     denied_singular: ❌ ปฏิเสธคำสั่งแล้ว
     denied_plural: ❌ ปฏิเสธคำสั่งแล้ว ({count} คำสั่ง)
     denied_reason_singular: '❌ ปฏิเสธคำสั่งแล้ว เหตุผลที่ส่งต่อไปยังเอเจนต์: "{reason}"'
     denied_reason_plural: '❌ ปฏิเสธคำสั่งแล้ว ({count} คำสั่ง) เหตุผลที่ส่งต่อไปยังเอเจนต์: "{reason}"'
+  usage_limit:
+    picker_title: "ทำงานต่อด้วยโมเดลอื่น:"
+    switch_choice: "เปลี่ยนเป็น {model} ({note})"
   fast:
     not_supported: ⚡ /fast ใช้ได้เฉพาะโมเดล OpenAI ที่รองรับ Priority Processing
     status: "⚡ Priority Processing\n\nโหมดปัจจุบัน: `{mode}`\n\n_การใช้งาน:_ `/fast <normal|fast|auto|cold|ultrafast|status>`"
@@ -2037,8 +2193,8 @@ gateway:
     choice_normal: normal — ประมวลผลแบบมาตรฐาน
     choice_auto: auto — เร็วในช่วงแรกของทุกเทิร์น
     choice_cold: cold — เร็วเฉพาะเทิร์นแรกของเซสชัน
-    choice_ultrafast: ultrafast — OpenAI Ultrafast (GPT-6 Astra, ราคา 6 เท่า)
-    ultrafast_not_supported: '⚡ Ultrafast ใช้ได้เฉพาะ GPT-6 Astra (โมเดลปัจจุบัน: `{model}`)'
+    choice_ultrafast: "ultrafast — OpenAI Ultrafast ราคา 6 เท่า"
+    ultrafast_not_supported: "⚡ โมเดล `{model}` ใช้ Ultrafast ไม่ได้กับบัญชีหรือเส้นทางนี้"
   footer:
     status: "\U0001F4CE ฟุตเตอร์รันไทม์: **{state}**\nฟิลด์: `{fields}`\nแพลตฟอร์ม: `{platform}`"
     usage: 'การใช้งาน: `/footer [on|off|status]`'
@@ -2052,13 +2208,15 @@ gateway:
     paused: '⏸ หยุดเป้าหมายชั่วคราว: {goal}'
     no_resume: ไม่มีเป้าหมายให้ทำต่อ
     resumed: "▶ ทำเป้าหมายต่อ: {goal}\nดำเนินการตอนนี้ — จะทำขั้นตอนถัดไปทันที"
+    round_budget: "ทำงานได้อีก {turns} รอบก่อนจะหยุดชั่วคราวอีกครั้ง"
+    continue_range: "/goal continue: N ต้องอยู่ในช่วง 1-{max} รอบ"
     invalid: 'เป้าหมายไม่ถูกต้อง: {error}'
     set: "⊙ ตั้งเป้าหมายแล้ว (งบ {budget} เทิร์น): {goal}\nจะทำงานต่อจนเป้าหมายสำเร็จ คุณหยุดชั่วคราว/ล้าง หรืองบหมด\nควบคุมด้วย: /goal status · /goal pause · /goal resume · /goal clear"
     gate_add_admin_only: ⛔ /goal gate add ต้องมีการตั้งค่าผู้ดูแลเกตเวย์อย่างชัดเจน (allow_admin_from สำหรับ DM, group_allow_admin_from สำหรับกลุ่ม)
   help:
     header: "\U0001F4D6 **คำสั่งของ Hermes**\n"
     skill_header: "\n⚡ **คำสั่งสกิล** ({count} รายการที่ใช้งานอยู่):"
-    more_use_commands: "\n... และอีก {count} รายการ ใช้ `/commands` เพื่อดูลิสต์ทั้งหมดแบบแบ่งหน้า"
+    more_use_commands: "\n... และอีก {count} รายการ ใช้ `/help 1` เพื่อดูรายการทั้งหมดแบบแบ่งหน้า"
   insights:
     invalid_days: 'ค่า --days ไม่ถูกต้อง: {value}'
     error: 'สร้างอินไซต์ผิดพลาด: {error}'
@@ -2127,7 +2285,7 @@ gateway:
     level_disabled: ไม่มี (ปิดใช้)
     scope_session: โอเวอร์ไรด์ของเซสชัน
     scope_global: config โกลบอล
-    status: "\U0001F9E0 **การตั้งค่าการให้เหตุผล**\n\n**ระดับความพยายาม:** `{level}`\n**ขอบเขต:** {scope}\n**การแสดงผล:** {display}\n\n_การใช้งาน:_ `/reasoning <none|minimal|low|medium|high|xhigh|max|ultra|reset|show|hide> [--global]`"
+    status: "🧠 **การตั้งค่าการให้เหตุผล**\n\n**ระดับความพยายาม:** `{level}`\n**ขอบเขต:** {scope}\n**การแสดงผล:** {display}\n\n_การใช้งาน:_ `/reasoning <{levels}|reset|show|hide> [--global]`"
     display_on: เปิด ✓
     display_off: ปิด
     display_set_on: "\U0001F9E0 ✓ การแสดงการให้เหตุผล: **เปิด**\nจะแสดงความคิดของโมเดลก่อนการตอบแต่ละครั้งบน **{platform}**"
@@ -2148,9 +2306,10 @@ gateway:
     more_lines: "\n_... (อีก {count} บรรทัด)_"
     block: "\U0001F4AD **การให้เหตุผล:**\n```\n{reasoning}\n```\n\n{response}"
   reload_mcp:
-    cancelled: 🟡 ยกเลิก /reload-mcp แล้ว เครื่องมือ MCP ไม่เปลี่ยน
-    always_followup: 'ℹ️ การเรียก `/reload-mcp` ในครั้งถัดไปจะทำงานโดยไม่ต้องยืนยัน เปิดใหม่อีกครั้งด้วย `approvals.mcp_reload_confirm: true` ใน config.yaml'
-    confirm_prompt: "⚠️ **ยืนยัน /reload-mcp**\n\nการโหลด MCP servers ใหม่จะสร้างชุดเครื่องมือของเซสชันนี้ใหม่ทั้งหมด และ**ทำให้แคชพรอมต์ของผู้ให้บริการใช้การไม่ได้** — ข้อความถัดไปจะต้องส่งโทเค็นอินพุตทั้งหมดอีกครั้ง  สำหรับโมเดลบริบทยาวหรือการให้เหตุผลสูง อาจมีค่าใช้จ่ายสูง\n\nเลือก:\n• **อนุมัติครั้งเดียว** — โหลดใหม่ตอนนี้\n• **อนุมัติเสมอ** — โหลดใหม่ตอนนี้และปิดคำถามนี้ถาวร\n• **ยกเลิก** — ไม่เปลี่ยนเครื่องมือ MCP\n\n_ทางเลือกสำรองด้วยข้อความ: ตอบกลับ `/approve`, `/always`, หรือ `/cancel`._"
+    cancelled: "🟡 ยกเลิก /reload mcp แล้ว เครื่องมือ MCP ไม่เปลี่ยน"
+    always_followup: "ℹ️ การเรียก `/reload mcp` ในครั้งถัดไปจะทำงานโดยไม่ต้องยืนยัน เปิดใหม่อีกครั้งด้วย `approvals.mcp_reload_confirm: true` ใน config.yaml"
+    always_save_failed: "⚠️ บันทึกตัวเลือกนี้ไม่ได้ `/reload mcp` จึงจะถามอีกในครั้งถัดไป หากต้องการปิดการถามอย่างถาวร ให้ตั้งค่า `approvals.mcp_reload_confirm: false` ใน config.yaml"
+    confirm_prompt: "⚠️ **ยืนยัน /reload mcp**\n\nการโหลด MCP servers ใหม่จะสร้างชุดเครื่องมือของเซสชันนี้ใหม่ทั้งหมด และ**ทำให้แคชพรอมต์ของผู้ให้บริการใช้การไม่ได้** — ข้อความถัดไปจะต้องส่งโทเค็นอินพุตทั้งหมดอีกครั้ง  สำหรับโมเดลบริบทยาวหรือการให้เหตุผลสูง อาจมีค่าใช้จ่ายสูง\n\nเลือก:\n• **อนุมัติครั้งเดียว** — โหลดใหม่ตอนนี้\n• **อนุมัติเสมอ** — โหลดใหม่ตอนนี้และปิดคำถามนี้ถาวร\n• **ยกเลิก** — ไม่เปลี่ยนเครื่องมือ MCP\n\n_ทางเลือกสำรองด้วยข้อความ: ตอบกลับ `/approve`, `/always`, หรือ `/cancel`._"
     header: "\U0001F504 **โหลด MCP Servers ใหม่แล้ว**\n"
     reconnected: '♻️ เชื่อมต่อใหม่: {names}'
     added: '➕ เพิ่ม: {names}'
@@ -2158,6 +2317,7 @@ gateway:
     none_connected: ไม่มี MCP server ที่เชื่อมต่ออยู่
     tools_available: "\n\U0001F527 มีเครื่องมือ {tools} รายการจาก {servers} server"
     failed: '❌ โหลด MCP ใหม่ไม่สำเร็จ: {error}'
+    not_connected: "⚠️ ไม่ได้เชื่อมต่อ: {names}"
   reload_skills:
     header: "\U0001F504 **โหลดสกิลใหม่แล้ว**\n"
     no_new: ไม่พบสกิลใหม่
@@ -2175,6 +2335,7 @@ gateway:
     title_error_untitled: "\n⚠️ {error} — เริ่มเซสชันแบบไม่มีชื่อเรื่องแล้ว"
     title_empty_untitled: "\n⚠️ ชื่อเรื่องว่างหลังจากทำความสะอาด — เริ่มเซสชันแบบไม่มีชื่อเรื่องแล้ว"
     tip: "\n✦ เคล็ดลับ: {tip}"
+    paused_left: "\n⚠️ ข้อความ {count} ข้อความที่คุณส่งระหว่างที่การสนทนาก่อนหน้าหยุดชั่วคราวยังคงอยู่ในการสนทนานั้นและยังไม่ได้รับคำตอบ หากต้องการให้ประมวลผล ให้ใช้ /resume {session_id} แล้วตามด้วย {discard}"
   restart:
     in_progress: ⏳ กำลังรีสตาร์ทเกตเวย์อยู่แล้ว...
     restarting: ♻ กำลังรีสตาร์ทเกตเวย์ หากไม่มีการแจ้งเตือนภายใน 60 วินาที ให้รีสตาร์ทจากคอนโซลด้วย `hermes gateway restart`
@@ -2225,6 +2386,11 @@ gateway:
     more_untracked: "\n... และอีก {count} รายการ"
     untracked_label: '**ยังไม่ถูกติดตาม:**'
     truncated_note: "\n... (ตัดทอน — ทั้งหมด {lines} บรรทัด; ใช้ /diff --stat เพื่อดูสรุป)"
+  mute:
+    unmuted: "🔊 เปิดรับข้อความในแชตนี้อีกครั้งแล้ว"
+    usage: "วิธีใช้: `/mute [duration]` — เช่น `/mute`, `/mute 30m`, `/mute 2h`"
+    muted_timed: "🔇 ปิดรับข้อความในแชตนี้เป็นเวลา {remaining} — ยังใช้คำสั่งที่ขึ้นต้นด้วย / ได้ และใช้ `/mute` อีกครั้งเพื่อเปิดรับข้อความก่อนครบเวลาได้"
+    muted_indefinite: "🔇 ปิดรับข้อความในแชตนี้จนกว่าคุณจะส่ง `/mute` อีกครั้ง — ยังใช้คำสั่งที่ขึ้นต้นด้วย / ได้"
   set_home:
     save_failed: 'บันทึกโฮมแชนเนิลไม่สำเร็จ: {error}'
     success: "✅ ตั้งโฮมแชนเนิลเป็น **{name}** (ID: {chat_id}) แล้ว\nงาน cron และข้อความข้ามแพลตฟอร์มจะถูกส่งมาที่นี่"
@@ -2274,6 +2440,46 @@ gateway:
       provider_usage_plus_estimate: ค่าจากผู้ให้บริการ + ประมาณข้อความใหม่
     source_line: 'แหล่งที่มา: {source}; จำนวนต่อหมวดเป็นการประมาณการภายในเครื่อง'
     hint_all: ใช้ /context all เพื่อดูค่าใช้จ่ายรายสกิลและรายชุดเครื่องมือ
+    cache_warm: "แคชพรอมต์: ใช้ได้ถึง {until} (เหลือ {remaining}; {ttl}, {confidence})"
+    cache_expired: "แคชพรอมต์: หมดอายุเมื่อ {ago} ที่แล้ว ({ttl}, {confidence}) เมื่อส่งข้อความถัดไป ระบบจะประมวลผลพรอมต์ทั้งหมดใหม่"
+    cache_maybe_warm: "แคชพรอมต์: อาจยังใช้ได้ถึง {until} (อีกไม่เกิน {remaining}; {ttl}, {confidence})"
+    cache_unknown_moved: "แคชพรอมต์: ไม่ทราบสถานะ (เส้นทาง เซสชัน หรือบริบทเปลี่ยนไปหลังจากคำขอล่าสุดที่บันทึกลงแคช)"
+    cache_unknown_route: "แคชพรอมต์: ไม่ทราบสถานะ (ผู้ให้บริการรายนี้ไม่เปิดเผยระยะเวลาเก็บแคช)"
+    cache_unknown_runtime: "แคชพรอมต์: ไม่ทราบสถานะ (รันไทม์นี้กำหนดตัวเลือกแคชเองและ Hermes ตรวจดูไม่ได้)"
+    cache_unknown_storage: "แคชพรอมต์: ไม่ทราบสถานะ (อ่านข้อมูลจากที่เก็บเซสชันไม่ได้)"
+    cache_warming_off: "การส่งสัญญาณเพื่อให้แคชยังใช้งานได้: ปิด (พลาดไปสองครั้ง)"
+    cache_tier_pending: "ระดับ: 5m จนกว่าแคช 5 นาทีจะหมดอายุครั้งแรก จากนั้นเปลี่ยนเป็น 1h"
+    cache_learned: "กฎที่เรียนรู้: {rule}"
+    cache_miss_last: "ครั้งล่าสุดที่ใช้แคชไม่ได้เมื่อ {at}: {cause} ({confidence})"
+    cache_miss_counts: "ใช้แคชไม่ได้: ตามคาด {expected} ครั้ง นอกเหนือจากที่คาด {surprises} ครั้ง (มีรายงานว่าเขียน {written} โทเคน คาดว่าเก็บลงแคชซ้ำ ~{recached} โทเคน)"
+    cache_miss_counts_writes_unknown: "ใช้แคชไม่ได้: ตามคาด {expected} ครั้ง นอกเหนือจากที่คาด {surprises} ครั้ง (มีรายงานว่าเขียน {written} โทเคน โดยไม่มีรายงานการเขียน {unknown} ครั้ง คาดว่าเก็บลงแคชซ้ำ ~{recached} โทเคน)"
+    cache_miss_counts_writes_not_reported: "ใช้แคชไม่ได้: ตามคาด {expected} ครั้ง นอกเหนือจากที่คาด {surprises} ครั้ง (ไม่มีรายงานการเขียน คาดว่าเก็บลงแคชซ้ำ ~{recached} โทเคน)"
+    cache_miss_children: "เอเจนต์ย่อยใช้แคชไม่ได้: ตามคาด {expected} ครั้ง นอกเหนือจากที่คาด {surprises} ครั้ง"
+    cache_miss_none: "ยังไม่พบกรณีที่ใช้แคชไม่ได้"
+    cache_miss_unreported: "จำนวนครั้งที่ใช้แคชไม่ได้: ไม่ทราบ (ผู้ให้บริการรายนี้ไม่รายงานการอ่านแคช)"
+    cache_miss_reply_unreported: "คำตอบล่าสุดไม่มีรายงานการอ่านแคช"
+    cache_miss_cause:
+      compaction: "มีการย่อบริบท"
+      route_change: "เปลี่ยนโมเดลหรือเส้นทาง"
+      new_session: "เริ่มเซสชันใหม่"
+      tools_changed: "รายการเครื่องมือเปลี่ยนไป"
+      system_changed: "พรอมต์ระบบเปลี่ยนไป"
+      history_changed: "ข้อความก่อนหน้าเปลี่ยนไป"
+      effort_changed: "ระดับความพยายามในการให้เหตุผลเปลี่ยนไป"
+      thinking_changed: "โหมดการคิดเปลี่ยนไป"
+      expired: "แคชหมดอายุแล้ว"
+      upstream_changed: "ระบบต้นทางที่ให้บริการเปลี่ยนไป"
+      scope_changed: "ขอบเขตแคชเปลี่ยนไป"
+      unexplained: "ไม่พบการเปลี่ยนแปลงทางฝั่ง Hermes"
+    cache_miss_confidence:
+      expected: "ตามคาด"
+      likely: "น่าจะใช่"
+      possible: "เป็นไปได้"
+      unknown: "ไม่ทราบสาเหตุ"
+    cache_confidence:
+      proven: "ยืนยันแล้ว"
+      declared: "ตามที่ระบุไว้"
+      assumed: "จากการคาดการณ์"
   status:
     header: 📊 **สถานะเกตเวย์ Hermes**
     matrix_scope_header: '**ขอบเขต Matrix:**'
@@ -2288,7 +2494,6 @@ gateway:
     last_activity: '**ใช้งานล่าสุด:** {timestamp}'
     model: '**โมเดล:** `{model}`'
     model_provider: '**โมเดล:** `{model}` ({provider})'
-    free_tier: Nous · ฟรีเทียร์ · nous/welcome · ใช้ /login เพื่อลงชื่อเข้าใช้
     context: '**บริบท:** {used} / {total} ({pct}%)'
     context_used: '**บริบท:** ~{used} โทเค็น'
     tokens: '**โทเค็นที่คิดเงินสะสมทั้งหมด:** {tokens} _(ไม่ใช่ขนาดบริบทปัจจุบันของคุณ; ใช้ `/context`)_'
@@ -2296,12 +2501,18 @@ gateway:
     state_yes: ใช่ ⚡
     state_no: ไม่
     queued: '**งานติดตามที่อยู่ในคิว:** {count}'
+    network_wait: "**บันทึกการรอเครือข่าย:** {since} กำหนดสิ้นสุดเดิม {deadline}"
+    network_wait_interrupted: "**รอบที่ยังไม่เสร็จ:** บันทึกการรอเครือข่ายไว้เมื่อ {since}"
     platforms: '**แพลตฟอร์มที่เชื่อมต่อ:** {platforms}'
+  discard:
+    nothing: "ไม่มีอะไรให้ทิ้ง: แชตนี้ไม่มีรอบที่สูญหายระหว่างรีสตาร์ต"
+    done: "🗑️ ทิ้งรอบที่สูญหาย {count} รอบแล้วโดยไม่ได้รันซ้ำ ระบบจะตอบข้อความที่บันทึกไว้ของคุณตอนนี้"
   stop:
     stopped_pending: ⚡ หยุดแล้ว เอเจนต์ยังไม่เริ่มงาน — คุณทำเซสชันนี้ต่อได้
     stopped: ⚡ หยุดแล้ว คุณทำเซสชันนี้ต่อได้
     no_active: ไม่มีงานที่ทำงานอยู่ให้หยุด
     force_stopped_pending: ⚡ หยุดแบบบังคับแล้ว เอเจนต์ยังกำลังเริ่มงานอยู่ — ปลดล็อกเซสชันแล้ว
+    processes_stopped: "หยุดโปรเซสเบื้องหลังที่เริ่มจากแชตนี้อีก {count} โปรเซสด้วย"
   title:
     db_unavailable: ฐานข้อมูลเซสชันไม่พร้อมใช้งาน
     warn_prefix: ⚠️ {error}
@@ -2328,8 +2539,6 @@ gateway:
     root_new: "หากต้องการเริ่มแชท Hermes แบบขนานใหม่ ให้เปิดท็อปปิก All Messages ที่ด้านบนของอินเทอร์เฟซบอทนี้ แล้วส่งข้อความใดก็ได้ที่นั่น Telegram จะสร้างท็อปปิกใหม่ให้\n\nแต่ละท็อปปิกเป็นเซสชัน Hermes อิสระ ใช้ /new ภายในท็อปปิกที่มีอยู่เท่านั้นเมื่อคุณต้องการแทนเซสชันปัจจุบันของท็อปปิกนั้น"
     new_header: "เริ่มเซสชัน Hermes ใหม่ในท็อปปิกนี้แล้ว\n\nเคล็ดลับ: สำหรับงานแบบขนาน ให้เปิด All Messages แล้วส่งข้อความที่นั่นเพื่อสร้างท็อปปิกแยกต่างหาก แทนการใช้ /new ที่นี่ /new จะแทนเซสชันที่ผูกกับท็อปปิกปัจจุบัน"
     help: "/topic — เปิดโหมด DM หลายเซสชัน (บอทเดียว แชทขนานได้หลายอัน)\n\nการใช้งาน:\n  /topic             เปิดโหมดท็อปปิก หรือแสดงสถานะหากเปิดอยู่แล้ว\n  /topic help        แสดงข้อความนี้\n  /topic off         ปิดโหมดท็อปปิกและล้างการผูกท็อปปิก\n  /topic <id>        ภายในท็อปปิก: กู้คืนเซสชันก่อนหน้าด้วย ID\n\nวิธีทำงาน:\n1. รัน /topic ครั้งเดียวใน DM นี้ — Hermes จะตรวจสอบว่าการตั้งค่า Threads ของ BotFather เปิดอยู่\n   แล้วเปิดโหมดหลายเซสชัน\n2. แตะ All Messages ที่ด้านบนของบอท แล้วส่งข้อความใดก็ได้\n   Telegram จะสร้างท็อปปิกใหม่สำหรับข้อความนั้น แต่ละท็อปปิก\n   เป็นเซสชัน Hermes อิสระ (ประวัติใหม่ บริบทใหม่)\n3. DM หลักจะกลายเป็นล็อบบี้ระบบ — ส่ง /topic, /status,\n   /help, /usage ที่นั่น พรอมต์ปกติส่งในท็อปปิก\n4. /new ในท็อปปิกจะรีเซ็ตเฉพาะเซสชันของท็อปปิกนั้น\n5. /topic <id> ในท็อปปิกจะกู้คืนเซสชันเก่าเข้ามาในท็อปปิกนั้น"
-    system_topic_name: ระบบ
-    system_topic_intro: ท็อปปิกระบบสำหรับคำสั่งและสถานะของ Hermes
     setup_image_caption: BotFather → Bot Settings → Threads Settings
     no_chat_id: ระบุรหัสแชทไม่ได้
     mode_not_enabled: ยังไม่ได้เปิดใช้โหมดท็อปปิกหลายเซสชันสำหรับแชทนี้
@@ -2357,6 +2566,7 @@ gateway:
     not_git_repo: ✗ ไม่ใช่ git repository — อัปเดตไม่ได้
     hermes_cmd_not_found: ✗ หาคำสั่ง `hermes` ไม่พบ Hermes ทำงานอยู่ แต่คำสั่งอัปเดตหาไฟล์ปฏิบัติการไม่เจอทั้งใน PATH และผ่านอินเทอร์พรีเตอร์ Python ปัจจุบัน ลองรัน `hermes update` ด้วยตัวเองในเทอร์มินัลของคุณ
     start_failed: '✗ เริ่มการอัปเดตไม่สำเร็จ: {error}'
+    already_running: "⏳ กำลังอัปเดตอยู่ เฉพาะผู้ที่เริ่มอัปเดตเท่านั้นที่ตอบคำถามระหว่างอัปเดตได้ รอให้อัปเดตเสร็จแล้วลอง /update อีกครั้ง"
     starting: ☤ กำลังเริ่มอัปเดต Hermes… จะสตรีมความคืบหน้าที่นี่
     reply_failed: '✗ ส่งการตอบกลับไปยังโพรเซสอัปเดตไม่สำเร็จ: {error}'
     reply_sent: ✓ ส่ง `{label}` ไปยังโพรเซสอัปเดตแล้ว
@@ -2383,6 +2593,9 @@ gateway:
     label_cost_included: 'ค่าใช้จ่าย: รวมอยู่แล้ว'
     label_context: 'บริบท: {used} / {total} ({pct}%)'
     label_compressions: 'การบีบอัด: {count}'
+    label_prompt_cache: "แคชพรอมต์: {state}"
+    cache_live: "ใช้งานได้ เหลือ {remaining} (ถึง {until})"
+    cache_cold: "ไม่พร้อมใช้งาน (เมื่อส่งข้อความถัดไป ระบบจะประมวลผลพรอมต์ทั้งหมดใหม่)"
     breakdown_header: 🧩 **รายละเอียดบริบท** _(ประมาณการ)_
     breakdown_line: '• {label}: ~{count} ({pct}%)'
     breakdown_cat_system_prompt: พรอมต์ระบบ
@@ -2400,6 +2613,8 @@ gateway:
     no_data: ไม่มีข้อมูลการใช้งานสำหรับเซสชันนี้
     unknown_subcommand: 'ไม่รู้จักคำสั่งย่อย /usage: `{args}` ลอง `/usage` หรือ `/usage reset [--force]`'
     reset_wrong_provider: การรีเซ็ตการใช้ที่สะสมไว้ใช้ได้เฉพาะผู้ให้บริการ openai-codex เท่านั้น สลับด้วย `/model` ก่อน
+    private_only: "🔒 เฉพาะเจ้าของบัญชีเท่านั้นที่ดูข้อมูลการใช้งานบัญชี (แพ็กเกจ ค่าใช้จ่าย และรอบรีเซ็ต) ได้ในแชตส่วนตัว ส่ง {command} มาทางข้อความส่วนตัวเพื่อดูข้อมูล"
+    account_unknown: "📈 การใช้งานบัญชี: ไม่ทราบ (ผู้ให้บริการ {provider} ไม่ได้รายงานแพ็กเกจ ค่าใช้จ่าย หรือเวลารีเซ็ต)"
   credits:
     not_logged_in: ยังไม่ได้ลงชื่อเข้าใช้ Nous Portal ลงชื่อเข้าใช้เพื่อดูยอดเครดิตและเติมเงิน
   verbose:
@@ -2411,9 +2626,11 @@ gateway:
     mode_log: '⚙️ ความคืบหน้าเครื่องมือ: **ล็อก** — เงียบในแชท; การเรียกเครื่องมือเขียนลง ~/.hermes/logs/tool_calls.log'
     saved_suffix: _(บันทึกสำหรับ **{platform}** แล้ว — มีผลกับข้อความถัดไป)_
     save_failed: '_(บันทึกลง config ไม่ได้: {error})_'
+    usage: "วิธีใช้: `/verbose` สลับโหมดแสดงความคืบหน้าของเครื่องมือทีละโหมด ส่วน `/verbose {modes}` ใช้ระบุโหมดโดยตรง"
   voice:
     enabled_voice_only: "เปิดโหมดเสียงแล้ว\nจะตอบด้วยเสียงเมื่อคุณส่งข้อความเสียง\nใช้ /voice tts เพื่อรับการตอบกลับด้วยเสียงสำหรับข้อความทั้งหมด"
     disabled_text: ปิดโหมดเสียงแล้ว ตอบกลับเป็นข้อความเท่านั้น
+    reply_failed: "ตอบกลับด้วยเสียงไม่สำเร็จ: {error}"
     tts_enabled: "เปิด Auto-TTS แล้ว\nการตอบกลับทั้งหมดจะมีข้อความเสียงประกอบ"
     status_mode: 'โหมดเสียง: {label}'
     status_channel: 'แชนเนลเสียง: #{channel}'
@@ -2435,13 +2652,18 @@ gateway:
     channel_deps_missing: 'ขาดไลบรารีที่เสียงต้องใช้ (PyNaCl / davey) รัน: `{hint}`'
     channel_join_permissions: เข้าแชนเนลเสียงไม่สำเร็จ ตรวจสอบสิทธิ์ของบอท (Connect + Speak)
     channel_joined: "เข้าแชนเนลเสียง **{name}** แล้ว\nจะพูดตอบกลับด้วยเสียงและฟังคุณ ใช้ /voice leave เพื่อออก"
+    channel_pipeline_supervisor: "การประมวลผลเสียง: **ผู้ควบคุมแบบเรียลไทม์ (grok)** — ตอบทันที แล้วมอบหมายงานจริงให้ Hermes"
+    channel_pipeline_classic: "การประมวลผลเสียง: **ถอดเสียงแบบดั้งเดิม** (บันทึกเสียง → STT → เอเจนต์ → TTS)"
     channel_not_joined: ไม่ได้อยู่ในแชนเนลเสียง
     channel_left: ออกจากแชนเนลเสียงแล้ว
     transcript_echo: '**[เสียง]** <@{user}>: {text}'
   yolo:
     disabled: ⚠️ โหมด YOLO **ปิด** สำหรับเซสชันนี้ — คำสั่งที่อันตรายจะต้องขออนุมัติ
     enabled: ⚡ โหมด YOLO **เปิด** สำหรับเซสชันนี้ — ทุกคำสั่งได้รับการอนุมัติอัตโนมัติ ใช้ด้วยความระมัดระวัง
+    admin_only: "เฉพาะผู้ดูแลเกตเวย์เท่านั้นที่เปิดโหมด YOLO ได้"
+    shared_refused: "เปิดโหมด YOLO ในแชตหรือเธรดที่ใช้ร่วมกันไม่ได้ เพราะจะมีผลกับสมาชิกคนอื่นด้วย ให้ใช้ข้อความส่วนตัวแทน"
   shared:
+    fallback_model_suffix: " — โมเดลสำรองสำหรับ `{primary}`"
     session_db_unavailable: ฐานข้อมูลเซสชันไม่พร้อมใช้งาน
     session_db_unavailable_prefix: ฐานข้อมูลเซสชันไม่พร้อมใช้งาน
     session_not_found: ไม่พบเซสชันในฐานข้อมูล
@@ -2466,6 +2688,11 @@ gateway:
     action_always: อนุญาตเสมอ
     action_deny: ปฏิเสธ
     deadline: หากไม่ตอบภายใน {window} คำสั่งนี้**จะไม่**ถูกเรียก
+    not_requester: "เฉพาะ {requester} เท่านั้นที่ตอบคำขออนุญาตนี้ได้"
+    not_requester_admins_only: "เฉพาะผู้ดูแลระบบหรือผู้อนุมัติที่มีรายชื่อเท่านั้นที่ตอบคำขออนุญาตนี้ได้"
+    audience_requester: "ผู้ที่ตอบได้: {requester} ผู้อนุมัติที่มีรายชื่อ หรือผู้ดูแลระบบ"
+    audience_listed: "ผู้ที่ตอบได้: ผู้อนุมัติที่มีรายชื่อหรือผู้ดูแลระบบ"
+    audience_reviewer: "ผู้ที่อนุมัติได้: ผู้อนุมัติที่มีรายชื่อหรือผู้ดูแลระบบ ทุกคนในแชตนี้ปฏิเสธได้"
     text_choice_once: ตอบกลับ `{prefix}approve` เพื่อรันครั้งเดียว
     text_choice_session: '`{prefix}approve session` เพื่ออนุญาตแพตเทิร์นนี้ตลอดเซสชันนี้'
     text_choice_always: '`{prefix}approve always` เพื่ออนุญาตแบบถาวร'
@@ -2473,6 +2700,30 @@ gateway:
     text_choice_joiner: ', '
     text_choice_last: ", หรือ {choice}\n"
     text_body: "{heading}\n```\n{command}\n```\n{reason_label}: {reason}\n\n"
+    truncated_full_above: "แสดงตัวอย่างแบบย่อ: ดูคำสั่งเต็ม ({total} อักขระ) ได้ในข้อความด้านบน"
+    truncated_deny_only: "แสดงตัวอย่างแบบย่อ ({total} อักขระ) และแสดงคำสั่งเต็มที่นี่ไม่ได้ จึงเลือกได้เฉพาะปฏิเสธ โปรดตรวจสอบใน CLI หรือแอปเดสก์ท็อป"
+    text_prompt_deny_only: "คำขออนุญาตฉบับเต็มยาวเกินกว่าที่แพลตฟอร์มนี้จะแสดงได้ จึงเลือกได้เฉพาะปฏิเสธ โปรดตรวจสอบใน CLI หรือแอปเดสก์ท็อป"
+    schedule_header: "Hermes ต้องการตั้งเวลางาน"
+    schedule_batch_header: "Hermes ต้องการตั้งเวลาให้งานเหล่านี้"
+    schedule_edit_header: "Hermes ต้องการแก้ไขงานที่ตั้งเวลาไว้"
+    schedule_action_once: "อนุญาต"
+    schedule_action_session: "อนุญาตสำหรับแชตนี้"
+    schedule_action_always: "อนุญาตให้สร้างงานใหม่เสมอ"
+    schedule_deadline: "หากคุณไม่ตอบภายใน {window} ระบบจะไม่สร้างงานนี้"
+    schedule_batch_deadline: "หากคุณไม่ตอบภายใน {window} ระบบจะไม่สร้างงานเหล่านี้"
+    schedule_edit_deadline: "หากคุณไม่ตอบภายใน {window} ระบบจะไม่แก้ไขงานนี้"
+    schedule_timed_out_notice: "⌛ หมดเวลารออนุมัติหลังจาก {window} — ไม่ได้สร้างงานนี้ หากยังต้องการให้สร้าง โปรดขอให้ลองอีกครั้ง หรือเพิ่มค่า approvals.timeout ใน config.yaml"
+    schedule_batch_timed_out_notice: "⌛ หมดเวลารออนุมัติหลังจาก {window} — ไม่ได้สร้างงานเหล่านี้ หากยังต้องการให้สร้าง โปรดขอให้ลองอีกครั้ง หรือเพิ่มค่า approvals.timeout ใน config.yaml"
+    schedule_edit_timed_out_notice: "⌛ หมดเวลารออนุมัติหลังจาก {window} — ไม่ได้แก้ไขงานนี้ หากยังต้องการให้แก้ไข โปรดขอให้ลองอีกครั้ง หรือเพิ่มค่า approvals.timeout ใน config.yaml"
+    schedule_text_choice_once: "ตอบ `{prefix}approve` เพื่อสร้างงานนี้"
+    schedule_batch_text_choice_once: "ตอบ `{prefix}approve` เพื่อสร้างงานเหล่านี้"
+    schedule_edit_text_choice_once: "ตอบ `{prefix}approve` เพื่อแก้ไขงานนี้"
+    schedule_text_choice_session: "`{prefix}approve session` เพื่ออนุญาตให้สร้างงานใหม่จนจบแชตนี้"
+    schedule_text_choice_always: "`{prefix}approve always` เพื่ออนุญาตให้สร้างงานใหม่เสมอ"
+    schedule_truncated_full_above: "แสดงตัวอย่างแบบย่อ: ดูรายละเอียดงานทั้งหมด ({total} อักขระ) ได้ในข้อความด้านบน"
+    schedule_truncated_deny_only: "แสดงตัวอย่างแบบย่อ ({total} อักขระ) และแสดงรายละเอียดงานทั้งหมดที่นี่ไม่ได้ จึงเลือกได้เฉพาะปฏิเสธ โปรดตรวจสอบใน CLI หรือแอปเดสก์ท็อป"
+    schedule_timed_out_card_body: "{notice}\n```\n{command}\n```"
+    schedule_text_body: "{heading}\n```\n{command}\n```\n\n"
   notify:
     media_kind:
       audio: เสียง
@@ -2483,15 +2734,13 @@ gateway:
     media_delivery_failed_with_name: ⚠️ ส่งไฟล์แนบชนิด {kind} ไม่สำเร็จ ({file_name})
     delivery_failed_retry: ⚠️ ส่งข้อความไม่สำเร็จแม้ลองหลายครั้ง โปรดลองอีกครั้ง — คำขอของคุณถูกดำเนินการแล้ว แต่การตอบกลับส่งไม่ได้
     plain_fallback_prefix: "(จัดรูปแบบการตอบกลับล้มเหลว ข้อความดิบ:)\n\n{content}"
-    turn_error_no_details: ไม่มีรายละเอียด
-    turn_error_detailed: "ขอโทษ เกิดข้อผิดพลาด ({error_type})\n{error_detail}\nลองอีกครั้ง หรือใช้ /reset เพื่อเริ่มเซสชันใหม่"
     turn_error: ขอโทษ เกิดข้อผิดพลาด
     context_injection_refused: ปฏิเสธการแทรกบริบท
     no_home_channel: "\U0001F4EC ยังไม่ได้ตั้งโฮมแชนเนิลสำหรับ {platform} โฮมแชนเนิลคือที่ที่ Hermes ส่งผลงาน cron และข้อความข้ามแพลตฟอร์ม\n\nพิมพ์ {sethome_cmd} เพื่อทำให้แชทนี้เป็นโฮมแชนเนลของคุณ หรือปล่อยว่างไว้เพื่อข้าม"
   unauthorized:
     action_notice: บอทนี้เป็นส่วนตัวและคุณไม่อยู่ในรายการที่อนุญาต หากคุณเป็นเจ้าของ ให้รัน `hermes pairing approve {platform} <request-id>` บนโฮสต์ (`hermes pairing list` แสดงรหัส)
     admin_only_can_run: 'คุณใช้คำสั่งเหล่านี้ได้: '
-    admin_only_whoami_hint: ' ใช้ /whoami เพื่อดูลิสต์ทั้งหมด'
+    admin_only_whoami_hint: ". ใช้ /whoami เพื่อดูรายการทั้งหมด"
     admin_only_none: ไม่มีคำสั่งสแลชที่เปิดใช้สำหรับผู้ที่ไม่ใช่ผู้ดูแลบนแพลตฟอร์มนี้ ถามผู้ดูแลเพื่อเพิ่มคุณใน allow_admin_from หรือตั้งค่า user_allowed_commands
     admin_only: ⛔ /{command} ใช้ได้เฉพาะผู้ดูแลที่นี่ {suffix}
     owner_hint_env: เพิ่ม ID ลงใน {env_var} ใน {home}/.env แล้วรีสตาร์ทเกตเวย์
@@ -2539,6 +2788,10 @@ gateway:
     generic_failed_with_hint: "⚠️ มีบางอย่างผิดพลาดและฉันตอบกลับนี้ไม่เสร็จ{hint}\nใช้ /retry เพื่อลองใหม่ หรือ /new เพื่อเริ่มบทสนทนาใหม่ รายละเอียดทางเทคนิคอยู่ในล็อกเกตเวย์ (`hermes logs`)"
     history_unavailable: ⚠️ ประวัติของเซสชันนี้ใช้ไม่ได้ชั่วคราว จึงไม่ประมวลผลข้อความนี้ ขอให้ผู้ดูแลตรวจสอบ state.db แล้วส่งใหม่เมื่อสถานะปกติ ใช้ /reset ก็ต่อเมื่อคุณตั้งใจเริ่มบทสนทนาใหม่จริง ๆ
     no_credentials: ⚠️ ฉันเชื่อมต่อบริการโมเดล AI ไม่ได้ จึงไม่ประมวลผลข้อความนี้ ใช้ /login เพื่อลงชื่อเข้าใช้ใหม่ หรือ /model เพื่อเลือกโมเดลอื่น หากยังล้มเหลวซ้ำ ให้รัน `hermes doctor` บนโฮสต์
+    cron_session_read_only: "⚠️ แชตนี้เป็นของงานที่ตั้งเวลาไว้และรันได้เฉพาะงานนั้น จึงไม่ได้ประมวลผลข้อความของคุณ โปรดเริ่มแชตใหม่เพื่อส่งข้อความนี้"
+    workspace_unavailable: "⚠️ ไม่พบโฟลเดอร์ทำงานของแชตนี้แล้ว ({path}) จึงไม่ได้ประมวลผลข้อความของคุณ โปรดสร้างโฟลเดอร์เดิมขึ้นใหม่ หรือย้ายแชตไปยังโฟลเดอร์อื่น (ใช้ `/worktree new` ใน CLI หรือเลือกย้ายไปยังโปรเจกต์ในแอปเดสก์ท็อป) แล้วส่งข้อความอีกครั้ง"
+    workspace_recreated: "⚠️ ไม่พบเวิร์กทรีของแชตนี้แล้ว Hermes จึงสร้างเวิร์กทรีใหม่ที่ {path} การเปลี่ยนแปลงที่ยังไม่ได้คอมมิตในเวิร์กทรีเดิมจะไม่อยู่ในเวิร์กทรีใหม่"
+    launch_credentials_unavailable: "⚠️ แชตนี้ใช้คีย์ API ที่ใช้ตอนเริ่มแชตไม่ได้อีกต่อไป{detail} จึงรันงานใด ๆ ไม่ได้ แชตที่เปิดอยู่จะไม่เปลี่ยนคีย์เอง ดังนั้น /retry จะล้มเหลวด้วยเหตุผลเดิม ใช้ /new เพื่อเริ่มแชตใหม่ด้วยคีย์ปัจจุบัน"
   skills:
     disabled: "สกิล **{name}** ถูกติดตั้งแล้วแต่ปิดใช้งานอยู่\nเปิดใช้งานด้วย: `hermes skills config`"
     not_installed: "สกิล **{name}** มีอยู่แต่ยังไม่ถูกติดตั้ง\nติดตั้งด้วย: `hermes skills install {install_name}`"
@@ -2564,22 +2817,25 @@ gateway:
     ack_detail_joiner: ', '
     ack: '{head}{detail}{tail}'
     steered_subagents_head: ⏩ ป้อนเข้ารันปัจจุบันและซับเอเจนต์ที่ทำงานอยู่แล้ว
-    steered_subagents_tail: ' ข้อความของคุณจะถึงหลังการเรียกเครื่องมือถัดไปของพวกมัน'
+    steered_subagents_tail: ". เอเจนต์ย่อยจะได้รับข้อความของคุณหลังจากเรียกเครื่องมือครั้งถัดไป"
     steered_head: ⏩ ป้อนเข้ารันปัจจุบันแล้ว
-    steered_tail: ' ข้อความของคุณจะถึงหลังการเรียกเครื่องมือถัดไป'
+    steered_tail: ". เอเจนต์จะได้รับข้อความของคุณหลังจากเรียกเครื่องมือครั้งถัดไป"
     redirected_head: ↪ เปลี่ยนทิศรันปัจจุบันแล้ว
-    redirected_tail: ' ฉันจะปรับตามคำแก้ไขของคุณ'
+    redirected_tail: ". จะปรับตามที่คุณแก้ไข"
     subagent_working_head: ⏳ ซับเอเจนต์กำลังทำงาน
     compressing_head: ⏳ กำลังบีบอัดบริบท
     queued_head: ⏳ เข้าคิวสำหรับเทิร์นถัดไป
-    queued_tail: ' จะตอบกลับทันทีที่งานปัจจุบันเสร็จ'
+    queued_tail: ". จะตอบกลับทันทีที่งานปัจจุบันเสร็จ"
     interrupting_head: ⚡ กำลังขัดจังหวะงานปัจจุบัน
-    interrupting_tail: ' จะตอบข้อความของคุณในไม่ช้า'
+    interrupting_tail: ". จะตอบข้อความของคุณในอีกสักครู่"
     slash_rejected: ⏳ เอเจนต์ทำงานอยู่ — `/{command}` รันกลางเทิร์นไม่ได้ รอการตอบกลับปัจจุบันหรือใช้ `/stop` ก่อน
     reject_goal: เอเจนต์ทำงานอยู่ — ใช้ /goal status / pause / clear / รอกลางรัน หรือ /stop ก่อนตั้งเป้าหมายใหม่
     reject_loop: เอเจนต์ทำงานอยู่ — ใช้ /loop status / pause / stop กลางรัน หรือ /stop ก่อนตั้งลูปใหม่
     draining_maintenance: ⏳ เอเจนต์นี้กำลังระบายสำหรับการบำรุงรักษา และไม่รับเทิร์นใหม่ในขณะนี้ จะกลับมาในไม่ช้า — โปรดส่งอีกครั้งในไม่ช้า
+    compressing_history: "⏳ ยังบีบอัดประวัติการสนทนาไม่เสร็จ จึงไม่ได้ประมวลผลข้อความนี้ โปรดรอสักครู่แล้วส่งอีกครั้ง"
     another_turn_running: ⏳ ยังมีเทิร์นอื่นทำงานอยู่บนเซสชันนี้ เพื่อปกป้องทรานสคริปต์ จึงไม่ประมวลผลข้อความนี้ รอเทิร์นที่ทำงานอยู่เสร็จ แล้วส่งอีกครั้ง
+    setup_timeout: "⏳ การเตรียมรอบนี้ค้างและเอเจนต์ไม่มีความเคลื่อนไหว ระบบจึงยกเลิกรอบนี้แล้ว โปรดส่งข้อความอีกครั้ง"
+    setup_waiting: "⏳ ยังอยู่ระหว่างเริ่มรอบนี้ (ผ่านไป {minutes} นาที เอเจนต์ยังไม่มีความเคลื่อนไหว) ข้อความของคุณอยู่ในคิวแล้ว ใช้ /stop เพื่อยกเลิกรอบนี้และทุกรายการในคิว"
     behavior_queue_short: เข้าคิวรอเทิร์นถัดไป
     behavior_queue_long: ข้อความจะเข้าคิวรอเทิร์นถัดไปขณะที่ Hermes กำลังทำงาน
     behavior_steer_short: ป้อนเข้ารันปัจจุบัน (หลังการเรียกเครื่องมือถัดไป)
@@ -2597,12 +2853,12 @@ gateway:
     already_paused: ⏸️ Hermes หยุดชั่วคราวอยู่แล้ว{suffix} ใช้ `/pause off` เพื่อทำต่อ
     paused: ⏸️ หยุดชั่วคราวแล้ว{suffix} งาน cron/kanban/เกตเวย์ใหม่ถูกพักไว้; งานที่กำลังทำจะเสร็จตามปกติ ใช้ `/pause off` เพื่อทำต่อ
   queue:
-    usage: 'การใช้งาน: /queue <พรอมต์>'
+    usage: "การใช้งาน: /queue <prompt>"
     queued: เข้าคิวรอเทิร์นถัดไป
     queued_depth: ' (มี {depth} รายการในคิว)'
   steer:
-    usage: 'การใช้งาน: /steer <พรอมต์>'
-    usage_idle: 'การใช้งาน: /steer <พรอมต์>  (ไม่มีเอเจนต์ทำงานอยู่; จะส่งเป็นข้อความปกติ)'
+    usage: "การใช้งาน: /steer <prompt>"
+    usage_idle: "การใช้งาน: /steer <prompt>  (ไม่มีเอเจนต์ทำงานอยู่; จะส่งเป็นข้อความปกติ)"
     queued_starting: เอเจนต์ยังกำลังเริ่ม — /steer เข้าคิวรอเทิร์นถัดไป
     queued_no_agent: ไม่มีเอเจนต์ที่ทำงานอยู่ — /steer เข้าคิวรอเทิร์นถัดไป
     failed: '⚠️ ป้อนเข้ารันไม่สำเร็จ: {error}'
@@ -2632,14 +2888,13 @@ gateway:
   plan:
     ack_task: 'กำลังวางแผน: {task}'
     ack_conversation: กำลังวางแผนจากบริบทของบทสนทนานี้…
-  initiate_setup:
-    ack: กำลังเริ่มตั้งค่า…
   init:
     start_failed: เริ่ม /init ไม่ได้ — โปรดลองอีกครั้ง
     ack_update: กำลังอัปเดต AGENTS.md จากผลการสแกนโปรเจกต์…
     ack_generate: กำลังสร้าง AGENTS.md จากผลการสแกนโปรเจกต์…
   moa:
     prepare_failed: เตรียมเทิร์น MoA ไม่สำเร็จ
+    managed_session: "เซสชันนี้ใช้ /moa ไม่ได้ เพราะเซสชันแบบ safe-mode, config-free, kanban และ managed-worker ใช้โมเดลของตัวเองทุกรอบ โปรดส่งพรอมต์โดยไม่ใส่ /moa"
   quick_command:
     no_output: คำสั่งไม่มีผลลัพธ์ที่ส่งกลับ
     timed_out: คำสั่งด่วนหมดเวลา (30s)
@@ -2647,7 +2902,7 @@ gateway:
     no_command: คำสั่งด่วน '/{command}' ยังไม่ได้กำหนดคำสั่ง
     unsupported_type: 'คำสั่งด่วน ''/{command}'' มีชนิดที่ไม่รองรับ (รองรับ: ''exec'', ''alias'')'
     no_target: คำสั่งด่วน '/{command}' ยังไม่ได้กำหนดเป้าหมาย
-  unknown_command: ไม่รู้จักคำสั่ง `/{command}` พิมพ์ /commands เพื่อดูที่มี หรือส่งใหม่โดยไม่มีเครื่องหมายสแลชนำเพื่อส่งเป็นข้อความปกติ
+  unknown_command: "ไม่รู้จักคำสั่ง `/{command}` พิมพ์ /help เพื่อดูคำสั่งที่ใช้ได้ หรือส่งอีกครั้งโดยไม่ใส่ / ข้างหน้าเพื่อส่งเป็นข้อความปกติ"
   session:
     auto_reset_notice: "◐ รีเซ็ตเซสชันหลังจากถูกหยุด ล้างประวัติบทสนทนาแล้ว\nใช้ /resume เพื่อเรียกดูและกู้คืนเซสชันก่อนหน้า\n"
     auto_reset_context_exhausted: "\n\n\U0001F504 รีเซ็ตเซสชันอัตโนมัติ — บทสนทนาเกินขนาดบริบทสูงสุดและบีบอัดต่อไม่ได้ ข้อความถัดไปของคุณจะเริ่มเซสชันใหม่"
@@ -2696,12 +2951,13 @@ gateway:
   startup:
     handoff_thread_title: Hermes — {title}
     restarted: ♻ รีสตาร์ทเกตเวย์สำเร็จ เซสชันของคุณทำต่อ
-    free_tier_line: 'อินเฟอเรนซ์: Nous ฟรีเทียร์ (nous/welcome) ลงชื่อเข้าใช้เพื่อใช้มากขึ้น: /login'
     online: ♻️ เกตเวย์ออนไลน์ — Hermes กลับมาและพร้อมแล้ว
     db_corrupt: "⚠️ ตรวจพบความเสียหายของฐานข้อมูลเซสชัน ข้อความอาจไม่ถูกจัดเก็บ ตัวเลือกการกู้คืน:\n1. รัน `hermes {profile_arg}doctor --fix`\n2. หยุดเกตเวย์ แล้วกู้คืนด้วย:\n   hermes {profile_arg}sessions recover --source {db_path} --inspect-only\n   (ถ้ารายงานว่ากู้คืนได้) hermes {profile_arg}sessions recover --source {db_path} --output recovered-state.db\n   — การกู้คืนจะสแนปชอตไฟล์ที่เสียหายเก็บไว้ก่อน; อย่ารัน `sqlite3 ... \".recover\"` กับ state.db ที่ทำงานอยู่ เพราะ sqlite3 CLI ที่มีช่องโหว่อาจทำให้เสียหายมากขึ้น\n3. กู้คืนจากสำรองใน {backups_dir}/\nรัน `hermes {profile_arg}doctor` เพื่อดูการวินิจฉัยที่คลีนแล้ว"
     db_fts_corrupt: '⚠️ ฐานข้อมูลเซสชันรายงานความเสียหายที่จำกัดอยู่ในดัชนีค้นหา (FTS5); ตารางข้อความไม่เสียหาย ข้อความอาจไม่ถูกจัดเก็บจนกว่าจะซ่อมแซม: รัน `hermes {profile_arg}doctor --fix` แล้วรีสตาร์ทเกตเวย์ อย่ารันเครื่องมือกู้คืนหรือกู้คืนจากสำรอง เว้นแต่ `hermes {profile_arg}doctor` จะยืนยันว่ามีความเสียหาย'
     db_then_restart: '{action} แล้วรัน `hermes {profile_arg}gateway restart`'
     db_unavailable: '⚠️ ฐานข้อมูลเซสชันใช้ไม่ได้ — ข้อความอาจไม่ถูกบันทึก และ /resume จะว่างเปล่า สาเหตุ: {cause} {action}'
+  nous_grant:
+    expiring: "⚠️ การเข้าสู่ระบบ Nous Portal ของเกตเวย์นี้จะหมดอายุ {when} (อีกประมาณ {days} วัน) หลังจากนั้นจะใช้โมเดลของ Nous และเครื่องมือของ Tool Gateway ที่นี่ไม่ได้ หากต้องการต่ออายุ ให้ส่ง /login มาทางข้อความส่วนตัว หรือรัน `hermes auth add nous --type oauth` บนเครื่องโฮสต์"
   cron_store:
     unwritable: '⚠️ ที่เก็บ cron {store} เขียนไม่ได้ ({error}) นับตั้งแต่ {since} งานตามกำหนดเวลาถูกข้ามจนกว่าจะเขียนได้อีกครั้ง วิธีแก้: {fix}'
     recovered: ✅ ที่เก็บ cron {store} เขียนได้อีกครั้งแล้ว; ข้ามไป {skipped} รอบ กำลังเก็บงานที่พลาดไปครั้งเดียวต่องาน
@@ -2713,19 +2969,19 @@ gateway:
     tier_admin: "ระดับ: **ผู้ดูแล**\nคำสั่งสแลช: ใช้ได้ทั้งหมด"
     tier_user: "ระดับ: ผู้ใช้\nคำสั่งสแลชที่คุณใช้ได้: {commands}"
   platform:
-    usage: "การใช้งาน: /platform <list|pause|resume> [name]\n  /platform list — แสดงสถานะแพลตฟอร์ม\n  /platform pause <name> — หยุดลองใหม่แพลตฟอร์มที่ล้มเหลว\n  /platform resume <name> — ใส่แพลตฟอร์มที่หยุดไว้กลับเข้าคิว"
+    usage: "การใช้งาน: /platforms <list|pause|resume> [name]\n  /platforms list — แสดงสถานะแพลตฟอร์ม\n  /platforms pause <name> — หยุดลองใหม่แพลตฟอร์มที่ล้มเหลว\n  /platforms resume <name> — ใส่แพลตฟอร์มที่หยุดไว้กลับเข้าคิว"
     header: '**แพลตฟอร์มของเกตเวย์**'
     connected: 'เชื่อมต่อแล้ว: {platforms}'
     reason_default: หยุดไว้
-    reason_manual: หยุดผ่าน /platform pause
-    item_paused: '  · {name} — หยุดไว้ ({reason}) ทำต่อด้วย `/platform resume {name}`'
+    reason_manual: "หยุดผ่าน /platforms pause"
+    item_paused: "  · {name} — หยุดไว้ ({reason}) ทำต่อด้วย `/platforms resume {name}`"
     item_retrying: '  · {name} — กำลังลองใหม่ (ครั้งที่ {attempts})'
     none_failed: 'ล้มเหลว/หยุดไว้: (ไม่มี)'
-    usage_action: 'การใช้งาน: /platform {action} <name>'
+    usage_action: "การใช้งาน: /platforms {action} <name>"
     unknown: 'ไม่รู้จักแพลตฟอร์ม: {name}'
     not_queued_pause: '{name} ไม่ได้อยู่ในคิวลองใหม่ (อาจเชื่อมต่ออยู่หรือยังไม่เปิดใช้)'
     already_paused: '{name} หยุดไว้อยู่แล้ว'
-    paused: ✓ หยุด {name} ไว้แล้ว ทำต่อด้วย `/platform resume {name}` หรือ `hermes gateway restart` เพื่อรีเซ็ต
+    paused: "✓ หยุด {name} ไว้แล้ว ทำต่อด้วย `/platforms resume {name}` หรือ `hermes gateway restart` เพื่อรีเซ็ต"
     not_queued_resume: '{name} ไม่ได้อยู่ในคิวลองใหม่ — ไม่มีอะไรให้ทำต่อ'
     already_retrying: '{name} กำลังลองใหม่อยู่แล้ว — ไม่ต้องทำต่อ'
     resumed: ✓ ทำ {name} ต่อแล้ว — จะลองใหม่ในรอบถัดไปของวอตเชอร์
@@ -2744,18 +3000,6 @@ gateway:
     unknown_subcommand: 'ไม่รู้จักคำสั่งย่อย /memory ใช้: pending, approve <id>, reject <id>, approval <on|off>'
   approvals:
     admin_only: เฉพาะผู้ดูแลเกตเวย์จึงเปลี่ยนโหมดการอนุมัติแบบถาวรได้
-  heartbeat:
-    unavailable: ฮาร์ตบีทใช้ไม่ได้ (ไม่มีเซสชัน)
-    paused: '⏸ หยุดฮาร์ตบีทชั่วคราว: {prompt}'
-    none_set: ยังไม่ได้ตั้งฮาร์ตบีท
-    no_resume: ไม่มีฮาร์ตบีทให้ทำต่อ
-    resumed: '▶ ทำฮาร์ตบีทต่อแล้ว (ทุก {interval}): {prompt}'
-    cleared: ✓ ล้างฮาร์ตบีทแล้ว
-    usage: "การใช้งาน: /heartbeat every <interval> <prompt>  (เช่น /heartbeat every 10m Check CI)\nอีกตัวเลือก: /heartbeat status | pause | resume | clear"
-    interval_too_small: ช่วงเวลาเล็กเกินไป — ขั้นต่ำคือ {min_seconds}s
-    prompt_required: 'การใช้งาน: /heartbeat every <interval> <prompt> — ต้องระบุพรอมต์'
-    invalid_prefix: ฮาร์ตบีทไม่ถูกต้อง
-    set: "♥ ตั้งฮาร์ตบีทแล้ว (ทุก {interval}): {prompt}\nจะทำงานเป็นเทิร์นปกติเมื่อเซสชันนี้ว่างและถึงช่วงเวลาที่กำหนด มีผลตราบเท่าที่เกตเวย์ทำงาน — ใช้ `hermes cron` สำหรับกำหนดเวลาที่คงทนถาวร"
   refine:
     unavailable: Refine ใช้ไม่ได้ (ไม่มีเซสชัน)
     nothing_yet: ยังไม่มีอะไรให้ปรับแต่ง — ส่งข้อความก่อน
@@ -2769,8 +3013,8 @@ gateway:
     start_failed: '/review เริ่มไม่สำเร็จ: {error}'
   subgoal:
     no_goal: ไม่มีเป้าหมายที่ทำงานอยู่ ตั้งด้วย /goal <text>
-    usage_remove: 'การใช้งาน: /subgoal remove <n>'
-    remove_not_int: '/subgoal remove: <n> ต้องเป็นจำนวนเต็ม (ดัชนีเริ่มจาก 1)'
+    usage_remove: "การใช้งาน: /goal remove <n>"
+    remove_not_int: "/goal remove: <n> ต้องเป็นจำนวนเต็ม (ดัชนีเริ่มจาก 1)"
     removed: '✓ ลบเป้าหมายย่อย {index} แล้ว: {text}'
     cleared_one: ✓ ล้างเป้าหมายย่อย {count} รายการแล้ว
     cleared_other: ✓ ล้างเป้าหมายย่อย {count} รายการแล้ว
@@ -2787,7 +3031,12 @@ gateway:
     complete: ส่งออกเสร็จสมบูรณ์
     failed: 'ส่งออกเซสชันผิดพลาด: {error}'
   sessions:
-    usage_search: 'การใช้งาน: `/sessions search <query>`'
+    usage_search: "การใช้งาน: `/resume search <query>`"
+    listing_empty: "ไม่พบเซสชัน\nใช้ `/title My Session` เพื่อตั้งชื่อแชตนี้ หรือ `/resume full` เพื่อรวมเซสชันที่ไม่มีชื่อด้วย"
+    listing_current: "(ปัจจุบัน)"
+    listing_footer_pick: "กลับไปทำต่อ: `{command} 1` (ใช้หมายเลขด้านบน), `/resume <title>` หรือ `/resume <session id>`"
+    listing_footer_ids: "กลับไปทำต่อ: `/resume <title>` หรือ `/resume <session id>`"
+    listing_footer_more: "เพิ่มเติม: `/resume all`, `/resume full`, `/resume search <query>`"
     all_requires_admin: 'หมายเหตุ: `all` (ดูลิสต์ข้ามแชท) ต้องมีการตั้งค่าผู้ดูแล; จึงแสดงเฉพาะเซสชันของแชทนี้'
     title_matching: เซสชันที่ตรงกับ “{query}”
     title_all: เซสชัน
@@ -2795,6 +3044,10 @@ gateway:
   codex_runtime:
     config_load_failed: '❌ โหลด config ไม่ได้: {error}'
   topup:
+    billing_usage: "วิธีใช้: /billing [topup|upgrade]"
+    upgrade_link: "เปลี่ยนแพ็กเกจของคุณในพอร์ทัล: {url}"
+    billing_unreachable: "ติดต่อบริการเรียกเก็บเงินไม่ได้ — ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    team_account: "บัญชีนี้อยู่ใน {org} ทีมใช้ยอดเงินร่วมกัน · ใช้ /billing topup เพื่อเติมเงิน"
     header: 💳 **ยอดคงเหลือ Nous**
     portal_link: 'จัดการการเรียกเก็บเงินบนพอร์ทัล: {url}'
     hint: เติมเงินและจัดการการเรียกเก็บเงินในเบราว์เซอร์ — ยอดคงเหลือของคุณจะอัปเดตที่นี่ภายหลัง
@@ -2815,10 +3068,18 @@ platform:
     approved: ✅ อนุมัติแล้ว
     denied: ❌ ปฏิเสธแล้ว
     approval_expired: ⌛ หมดเวลาอนุมัติ — คำสั่งไม่ถูกดำเนินการ (หมดเวลาหรือถูกจัดการที่อื่นแล้ว)
-  yuanbao:
-    slow_response_notice: งานนี้ซับซ้อนหน่อย — กำลังทำต่ออยู่ กรุณารอสักครู่...
-    owner_command_denied: ⚠️ {command} ใช้ได้เฉพาะผู้สร้างในโหมดแชทส่วนตัวเท่านั้น
   shared:
+    vault_code:
+      title: "🔐 รหัสยืนยันสำหรับ {site}"
+      body: "{site} ขอรหัสใช้ครั้งเดียว (ทาง SMS หรืออีเมล) กดปุ่มแล้วกรอกรหัสในแบบฟอร์มที่เปิดขึ้น รหัสจะถูกส่งไปยังหน้าเว็บโดยตรงและจะไม่ปรากฏในแชตนี้"
+      button: "กรอกรหัส"
+      modal_title: "รหัสสำหรับ {site}"
+      input_label: "รหัสใช้ครั้งเดียว"
+      submitted: "ส่งรหัสแล้ว กำลังกรอกลงในหน้าเว็บ"
+      ended: "คำขอรหัสนี้สิ้นสุดแล้ว ไม่ได้กรอกข้อมูลใด"
+      not_author: "เฉพาะผู้ที่เริ่มคำขอนี้เท่านั้นที่กรอกรหัสได้"
+      submitted_footer: "✓ ส่งรหัสแล้ว"
+    response_as_file: "📎 คำตอบยาวเกินไป จึงแนบข้อความฉบับเต็มมาด้วย"
     truncated_suffix: "\n...(ถูกตัดทอน)"
     unknown: ไม่ทราบ
     approval_expired: ⌛ หมดเวลาอนุมัติ — คำสั่งไม่ถูกดำเนินการ (หมดเวลาหรือถูกจัดการที่อื่นแล้ว)
@@ -2831,8 +3092,6 @@ platform:
       video_failed: ⚠️ ส่งไฟล์แนบวิดีโอไม่สำเร็จ
       file_failed: ⚠️ ส่งไฟล์แนบ ({name}) ไม่สำเร็จ
       attachment_failed: ⚠️ ส่งไฟล์แนบไม่สำเร็จ
-  weixin:
-    voice_as_attachment: '[ข้อความเสียงแนบมาด้วย]'
   signal:
     batch_pacing_notice: (มีภาพอีกหลายรูป — หยุดพัก ~{wait} ชั่วคราวตามข้อจำกัดอัตราของ Signal รอบที่ {batch}/{total})
     wait_seconds: '{count} วิ'
@@ -2849,11 +3108,17 @@ platform:
       confirm_title: ยืนยัน
       already_resolved: การอนุมัตินี้ได้รับการจัดการแล้ว~
       expired: ⌛ หมดเวลาอนุมัติ — คำสั่งไม่ถูกดำเนินการ (หมดเวลาหรือถูกจัดการที่อื่นแล้ว)
+      no_longer_pending: "⌛ คำขออนุญาตนี้ไม่รอคำตอบแล้ว (หมดเวลาหรือมีผู้ตอบจากที่อื่นแล้ว)"
+      click_failed: "⚠️ บันทึกตัวเลือกของคุณไม่ได้ คลิกอีกครั้ง หรือตอบด้วย /approve หรือ /deny"
       by_user: '{label} โดย {user}'
       resolved_once: อนุมัติครั้งนี้แล้ว
       resolved_session: อนุมัติสำหรับเซสชันแล้ว
       resolved_always: อนุมัติถาวรแล้ว
       resolved_deny: ปฏิเสธแล้ว
+      schedule_question: "ต้องการให้ Hermes สร้างงานตามกำหนดเวลานี้ไหม?"
+      schedule_batch_question: "ต้องการให้ Hermes สร้างงานตามกำหนดเวลาเหล่านี้ไหม?"
+      schedule_edit_question: "ต้องการให้ Hermes แก้ไขงานที่ตั้งเวลาไว้นี้ไหม?"
+      schedule_requested_command_label: "งาน:"
     slash_confirm:
       already_resolved: พรอมป์นี้ได้รับการจัดการแล้ว~
       approve_once: อนุมัติครั้งนี้
@@ -2953,6 +3218,8 @@ platform:
         description: แสดงคำสั่งที่มี
       insights:
         arg_days: 'จำนวนวันที่ต้องการวิเคราะห์ (ค่าเริ่มต้น: 7)'
+      reload:
+        arg_target: "สิ่งที่ต้องการโหลดใหม่"
       reload_skills:
         description: สแกน ~/.hermes/skills/ ใหม่เพื่อหาสกิลใหม่หรือที่ถอนการติดตั้ง
       voice:
@@ -3007,8 +3274,6 @@ platform:
         unknown: 'ไม่รู้จักสกิล: `{name}` พิมพ์ต่อเพื่อดูคำแนะนำอัตโนมัติ'
       auto_args_description: 'อาร์กิวเมนต์: {args_hint}'
       auto_description_fallback: รัน /{name}
-    limits:
-      response_truncated: ⚠️ **ตอบกลับถูกตัดทอน** — ข้อความนี้เกินขีดจำกัดการส่ง ({max_messages} ข้อความ) มี {dropped_chars} ตัวอักษรที่ไม่ได้ส่ง ข้อความเต็มอยู่ในบันทึกเซสชัน
     forum:
       default_title: โพสต์ใหม่
     voice:
@@ -3018,6 +3283,7 @@ platform:
       ack_4: รอแป๊บนึง
       ack_5: รับทราบ
       left_inactivity: ออกจากช่องเสียงแล้ว (หมดเวลาเนื่องจากไม่มีกิจกรรม)
+      realtime_lost: "*การเชื่อมต่อเสียงแบบเรียลไทม์ขาดหาย — กลับไปใช้การถอดเสียงแบบดั้งเดิม*"
     security:
       unauthorized_slash_alert: "⚠️ มีการพยายามใช้ Discord slash โดยไม่มีสิทธิ์\nผู้ใช้: {user_name} ({user_id})\nช่องทาง: {chan_id} (กิลด์ {guild_id})\nคำสั่ง: {command_text}\nเหตุผล: {reason}"
     thread:
@@ -3030,6 +3296,9 @@ platform:
       upload_too_large: ⚠️ ไม่สามารถแนบ `{filename}` ได้ — {size_mb} MB เกินขีดจำกัดการอัปโหลดของ Discord ที่ {limit_mb} MB สำหรับช่องทางนี้ ให้บีบอัดไฟล์หรือแชร์ลิงก์แทน
       image_skipped_too_large: ⚠️ ข้าม `{filename}` — {size_mb} MB เกินขีดจำกัดการอัปโหลดของ Discord ที่ {limit_mb} MB
   telegram:
+    vault_code:
+      body: "ตอบกลับข้อความนี้ด้วยรหัส Hermes จะลบคำตอบของคุณทันทีและกรอกรหัสลงในหน้าเว็บ โมเดลจะไม่เห็นรหัสนี้"
+      delete_failed: "ลบข้อความตอบกลับของคุณที่นี่ไม่ได้ โปรดลบด้วยตนเอง"
     approval:
       action_once: ✅ อนุญาตครั้งนี้
       action_session: ✅ เซสชัน
@@ -3045,6 +3314,9 @@ platform:
       resolved_by_user: '{label} โดย {user}'
       expired: ⌛ หมดเวลาอนุมัติ
       expired_detail: '{label} — ไม่มีคำสั่งที่รออยู่ หมดเวลาไปแล้ว (และถูกปฏิเสธ) หรือถูกจัดการที่อื่น'
+      schedule_action_once: "✅ อนุญาต"
+      schedule_action_session: "✅ อนุญาตสำหรับแชตนี้"
+      schedule_action_always: "✅ อนุญาตให้สร้างงานใหม่เสมอ"
     slash_confirm:
       approve_once: ✅ อนุมัติครั้งนี้
       always_approve: 🔒 อนุมัติเสมอ
@@ -3087,6 +3359,11 @@ platform:
       affirm: ✓ ใช่
       negate: ✗ ไม่
       other: ✏️ อื่น ๆ (พิมพ์คำตอบ)
+      multi_hint: "เลือกอย่างน้อยหนึ่งตัวเลือก แล้วแตะส่ง"
+      send: "✅ ส่ง"
+      selected_count: "เลือกแล้ว: {count}"
+      select_one: "โปรดเลือกอย่างน้อยหนึ่งตัวเลือกก่อน"
+      toggle_failed: "อัปเดตตัวเลือกไม่ได้ — แตะอีกครั้ง"
       expired_toast: ⚠️ พรอมป์นี้หมดเวลา — กรุณา /retry
       expired_body: ⚠️ คำถามนี้หมดเวลาหรือเซสชันถูกรีเซ็ต — กรุณา /retry
       type_answer: ✏️ พิมพ์คำตอบของคุณในแชท
@@ -3132,6 +3409,9 @@ platform:
       resolved_session: ✅ อนุมัติสำหรับเซสชันโดย {user}
       resolved_always: ✅ อนุมัติถาวรโดย {user}
       resolved_deny: ❌ ปฏิเสธโดย {user}
+      schedule_fallback_text: "⚠️ Hermes ต้องการตั้งเวลางาน: {command}"
+      schedule_batch_fallback_text: "⚠️ Hermes ต้องการตั้งเวลาให้งานเหล่านี้: {command}"
+      schedule_edit_fallback_text: "⚠️ Hermes ต้องการแก้ไขงานที่ตั้งเวลาไว้: {command}"
     confirm:
       default_title: ยืนยัน
       approve_once: อนุมัติครั้งนี้
@@ -3193,6 +3473,11 @@ platform:
       legend_deny: ❎ = ปฏิเสธ
       invalid_reaction: reaction นี้ไม่ถูกต้องสำหรับพรอมป์อนุมัตินี้
       expired: พรอมป์อนุมัตินี้หมดเวลาแล้ว รันคำสั่งอีกครั้งหากยังต้องการอนุมัติ
+      schedule_typed_hint_once: "ตอบ `!approve` เพื่อสร้างงานนี้ หรือ `!deny` เพื่อยกเลิก"
+      schedule_batch_typed_hint_once: "ตอบ `!approve` เพื่อสร้างงานเหล่านี้ หรือ `!deny` เพื่อยกเลิก"
+      schedule_edit_typed_hint_once: "ตอบ `!approve` เพื่อแก้ไขงานนี้ หรือ `!deny` เพื่อยกเลิก"
+      schedule_typed_hint_session: "ตอบ `!approve session` เพื่ออนุญาตให้สร้างงานใหม่จนจบแชตนี้, `!approve` เพื่อสร้างงานนี้ หรือ `!deny` เพื่อยกเลิก"
+      schedule_typed_hint_always: "ตอบ `!approve session` เพื่ออนุญาตให้สร้างงานใหม่จนจบแชตนี้, `!approve always` เพื่ออนุญาตให้สร้างงานใหม่เสมอ, `!approve` เพื่อสร้างงานนี้ หรือ `!deny` เพื่อยกเลิก"
     picker:
       no_models: ไม่มีโมเดลที่ยืนยันตัวตนแล้วสำหรับเซสชันนี้
       title: ⚙ **กำหนดค่าโมเดล**
@@ -3209,28 +3494,6 @@ platform:
     reaction:
       unauthorized: เฉพาะผู้ใช้ Matrix ที่ได้รับอนุญาตเท่านั้นถึงจะใช้ปุ่มเหล่านี้ได้
       not_requester: เฉพาะผู้ใช้ที่ร้องขอการกระทำนี้เท่านั้นถึงจะใช้ปุ่มเหล่านี้ได้
-  feishu:
-    approval:
-      action_session: เซสชัน
-      action_always: เสมอ
-      resolved_once: อนุมัติครั้งนี้แล้ว
-      resolved_session: อนุมัติสำหรับเซสชันแล้ว
-      resolved_always: อนุมัติถาวรแล้ว
-      resolved_deny: ปฏิเสธแล้ว
-      resolved_fallback: ดำเนินการแล้ว
-      resolved_by_user: '{icon} **{label}** โดย {user}'
-    update_prompt:
-      title: ☤ อัปเดตต้องการข้อมูลจากคุณ
-      default_hint: "\n\nค่าเริ่มต้น: `{default}`"
-      answer_yes: ✓ ใช่
-      answer_no: ✗ ไม่
-      word_yes: ใช่
-      word_no: ไม่
-      answered_title: '{icon} ตอบพรอมป์อัปเดตแล้ว: {answer}'
-      answered_by: ตอบโดย **{user}**
-    media:
-      gif_downgraded: '[GIF ถูกแปลงเป็นไฟล์]'
-      gif_downgraded_caption: "[GIF ถูกแปลงเป็นไฟล์]\n{caption}"
   google_chat:
     clarify:
       other_button: อื่น ๆ / พิมพ์คำตอบ
@@ -3247,7 +3510,7 @@ platform:
       host_path: 'ระหว่างนี้ไฟล์อยู่ที่โฮสต์: `{path}`'
     setup_files:
       not_configured: "🔧 ยังไม่ได้**กำหนดค่า**การส่งไฟล์แนบแบบเนทีฟ\n**ขั้นตอนที่ 1 (ครั้งเดียว บนโฮสต์):** สร้าง OAuth client credentials ที่ https://console.cloud.google.com/apis/credentials → *Create credentials* → *OAuth client ID* → *Desktop app* แล้วดาวน์โหลดไฟล์ JSON จากนั้นบนโฮสต์รัน:\n```\npython -m plugins.platforms.google_chat.oauth --client-secret /path/to/client_secret.json\n```\n**ขั้นตอนที่ 2:** กลับมาที่นี่แล้วส่ง `/setup-files start`"
-      start_instructions: "1. เปิด URL นี้ในเบราว์เซอร์และอนุญาต:\n{auth_url}\n\n2. หลังจากคลิก *Allow* เบราว์เซอร์ของคุณจะโหลด `http://localhost:1/?...&code=...` ไม่สำเร็จ ซึ่งเป็นเรื่องปกติ\n\n3. คัดลอก URL ทั้งหมดจากแถบที่อยู่ของเบราว์เซอร์ แล้ววางกลับมาที่นี่ในรูปแบบ: `/setup-files <วาง_URL>` (หรือเพียงค่า `code=...`)\n\nเคล็ดลับ: URL นี้มีสิทธิ์การเข้าถึงของคุณ — เก็บเป็นความลับ"
+      start_instructions: "1. เปิด URL นี้ในเบราว์เซอร์และอนุญาต:\n{auth_url}\n\n2. หลังจากคลิก *Allow* เบราว์เซอร์ของคุณจะโหลด `http://localhost:1/?...&code=...` ไม่สำเร็จ ซึ่งเป็นเรื่องปกติ\n\n3. คัดลอก URL ทั้งหมดจากแถบที่อยู่ของเบราว์เซอร์ แล้ววางกลับมาที่นี่ในรูปแบบ: `/setup-files <PASTE_URL>` (หรือเพียงค่า `code=...`)\n\nเคล็ดลับ: URL นี้มีสิทธิ์การเข้าถึงของคุณ — เก็บเป็นความลับ"
       start_failed: ❌ ไม่สามารถสร้าง OAuth URL ได้ ตรวจสอบบันทึกของเกตเวย์และยืนยันว่า client_secret.json ถูกต้อง
       exchange_failed: ❌ การแลกเปลี่ยนโทเคนล้มเหลว โค้ดอาจหมดอายุหรือ URL มีรูปแบบผิด ส่ง `/setup-files start` เพื่อรับ OAuth URL ใหม่
       revoke_completed: ถอนสิทธิ์เสร็จสิ้น (บางขั้นตอนอาจถูกข้าม)
@@ -3288,21 +3551,9 @@ platform:
       expired: คำขอนี้หมดเวลาแล้ว — ส่งข้อความอีกครั้ง
     standalone:
       attachments_not_deliverable: '[สร้างไฟล์แนบ {count} รายการ ส่งจาก cron ไม่ได้]'
-  wecom:
-    media:
-      kind_image: ภาพ
-      kind_video: วิดีโอ
-      kind_voice: ข้อความเสียง
-      file_too_large: ขนาดไฟล์ {size_mb}MB เกินขีดจำกัด 20MB ของ WeCom จึงส่งไม่ได้ ลองบีบอัดไฟล์หรือลดขนาด
-      voice_format_downgraded: รูปแบบเสียง {content_type} ไม่รองรับ (WeCom รับเฉพาะ AMR) จึงส่งเป็นไฟล์แทน
-      size_downgraded: ขนาด{label} {size_mb}MB เกินขีดจำกัด {cap} จึงส่งเป็นไฟล์แทน
   email:
     image_line: 'ภาพ: {url}'
     standalone_subject: Hermes Agent
-  dingtalk:
-    emotion:
-      thinking: 🤔 กำลังคิด
-      done: 🥳 เสร็จสิ้น
   irc:
     quit_message: Hermes Agent กำลังปิดตัว
     standalone_quit: ส่งแล้ว
@@ -3313,6 +3564,15 @@ platform:
     prompt_other: ✏️ อื่น ๆ (พิมพ์คำตอบ)
     prompt_expired: ⌛ พรอมป์นั้นไม่ได้รอคำตอบอีกต่อไป ส่งคำตอบของคุณเป็นข้อความปกติ
 slash:
+  folded:
+    goal-add: "เพิ่มหรือจัดการเกณฑ์เพิ่มเติมของเป้าหมายปัจจุบัน"
+    model-runtime: "เปิดหรือปิดรันไทม์ codex app-server สำหรับโมเดล OpenAI/Codex"
+    status-egress: "แสดงสถานะพร็อกซีขาออกของ Docker"
+    help-pages: "ดูคำสั่งและทักษะทั้งหมดทีละหน้า"
+    reload-mcp: "โหลดเซิร์ฟเวอร์ MCP จากการตั้งค่าอีกครั้ง"
+    reload-skills: "สแกน {home}/skills/ อีกครั้งเพื่อค้นหาทักษะที่เพิ่มหรือลบออก"
+  rewind:
+    description: "ย้อนกลับไปแก้ไขและส่งพรอมต์ก่อนหน้าอีกครั้ง หรือแยกสาขาจากจุดนั้น (Esc Esc)"
   approve:
     description: อนุมัติคำสั่งที่มีความเสี่ยงที่รอดำเนินการ
   bg:
@@ -3377,14 +3637,10 @@ slash:
     description: บีบอัดบริบทการสนทนา (เพิ่ม 'here [N]' เพื่อเก็บ N เทิร์นล่าสุด; --preview แสดงสิ่งที่จะเกิดขึ้น)
   rollback:
     description: แสดงหรือกู้คืนเช็คพอยต์ของระบบไฟล์ (การกู้คืนจะคงการแก้ไขของคุณไว้; --all เพื่อเขียนทับทั้งหมด)
-  snapshot:
-    description: สร้างหรือกู้คืนสแนปชอตสถานะของ config/state ของ Hermes
-  export:
-    description: ส่งออกโปรไฟล์ (config, skills, theme) เป็นไฟล์เก็บถาวรที่แชร์ได้
-  import:
-    description: นำเข้าไฟล์เก็บถาวรโปรไฟล์ที่แชร์มาเป็นโปรไฟล์ใหม่
   stop:
     description: ปิดกระบวนการพื้นหลังที่ทำงานอยู่ทั้งหมด
+  discard:
+    description: "ทิ้งรอบที่สูญหายตอน Hermes รีสตาร์ต เพื่อให้คิวของแชตนี้ทำงานต่อได้"
   pause:
     description: หยุดงานใหม่ทั่วทั้งระบบ (หยุดฉุกเฉิน); '/pause off' เพื่อทำต่อ
   deny:
@@ -3401,8 +3657,6 @@ slash:
     description: แทรกข้อความหลังการเรียกเครื่องมือครั้งถัดไปโดยไม่ขัดจังหวะ
   goal:
     description: ตั้งเป้าหมายถาวรให้ Hermes ทำงานข้ามเทิร์นจนบรรลุ
-  heartbeat:
-    description: ตั้งพรอมต์แบบเกิดซ้ำที่จะกลับเข้าสู่เซสชันนี้เมื่อว่าง
   refine:
     description: ตรวจสอบการสนทนานี้ตอนนี้และบันทึกบทเรียนลง memory/skills
   review:
@@ -3411,16 +3665,10 @@ slash:
     description: รันพรอมต์ซ้ำตามช่วงเวลาในเซสชันนี้
   plan:
     description: เขียนแผนการทำงานแบบ markdown ลง .hermes/plans/ โดยไม่ดำเนินการใด ๆ
-  initiate-setup:
-    description: 'รันการตั้งค่าครั้งแรก: เรียนรู้เกี่ยวกับคุณและปรับ Hermes ให้เข้ากับคุณ'
   moa:
     description: รันพรอมต์หนึ่งรายการผ่านพรีเซ็ต Mixture of Agents เริ่มต้น แล้วคืนค่าโมเดลของคุณ
-  subgoal:
-    description: เพิ่มหรือจัดการเกณฑ์เพิ่มเติมของเป้าหมายที่ใช้งานอยู่
   status:
     description: แสดงข้อมูลเซสชัน โมเดล โทเคน และบริบท
-  egress:
-    description: แสดงสถานะ Docker egress proxy
   context:
     description: แสดงมุมมองบริบทรายละเอียดพร้อมเกจการใช้งาน การแยกหมวดหมู่ สถิติการบีบอัด และ throughput
   whoami:
@@ -3433,22 +3681,16 @@ slash:
     description: แสดงการตั้งค่าปัจจุบัน
   model:
     description: สลับโมเดล (เฉพาะเซสชัน; --global เพื่อบันทึกถาวร)
-  codex-runtime:
-    description: สลับ codex app-server runtime สำหรับโมเดล OpenAI/Codex
   personality:
     description: ตั้งบุคลิกที่กำหนดไว้ล่วงหน้า
   statusbar:
     description: สลับแถบสถานะบริบท/โมเดล
-  battery:
-    description: สลับตัวแสดงแบตเตอรี่แบบสีในแถบสถานะ
   timestamps:
     description: สลับเวลา [HH:MM] บนข้อความและ /history
   diff:
     description: แสดงการเปลี่ยนแปลง git ในไดเรกทอรีทำงาน
   verbose:
     description: 'สลับการแสดงความคืบหน้าของเครื่องมือ: off -> new -> all -> verbose'
-  focus:
-    description: สลับมุมมองโฟกัส — แสดงเฉพาะพรอมต์ของคุณและคำตอบสุดท้าย
   footer:
     description: สลับฟุตเตอร์ข้อมูล runtime ของเกตเวย์ในคำตอบสุดท้าย
   yolo:
@@ -3461,8 +3703,6 @@ slash:
     description: โหมดเร็ว — OpenAI Priority Processing / Anthropic Fast Mode (normal/fast/auto/cold/ultrafast)
   skin:
     description: แสดงหรือเปลี่ยนสกิน/ธีมการแสดงผล
-  indicator:
-    description: เลือกรูปแบบตัวแสดงว่ากำลังทำงานของ TUI
   voice:
     description: สลับโหมดเสียง
   wake:
@@ -3480,9 +3720,7 @@ slash:
   bundles:
     description: แสดงชุดสกิล (นามแฝง /<name> สำหรับหลายสกิล)
   pet:
-    description: สลับหรือรับมาสัตว์เลี้ยง petdex (/pet, /pet list, /pet <slug>)
-  hatch:
-    description: สร้างสัตว์เลี้ยง petdex ใหม่จากคำอธิบาย
+    description: "เปิดหรือปิดมาสคอต petdex หรือรับมาเลี้ยง (/pet, /pet list, /pet <slug>)"
   learn:
     description: เรียนรู้สกิลที่ใช้ซ้ำได้จากสิ่งที่คุณอธิบาย (ไดเรกทอรี, URL, แชทนี้, โน๊ต)
   init:
@@ -3498,35 +3736,27 @@ slash:
   kanban:
     description: บอร์ดร่วมมือหลายโปรไฟล์ (งาน, ลิงก์, ความคิดเห็น)
   reload:
-    description: โหลดตัวแปร .env ลงในเซสชันที่รันอยู่ใหม่
-  reload-mcp:
-    description: โหลด MCP servers จาก config ใหม่
-  reload-skills:
-    description: สแกน ~/.hermes/skills/ ใหม่เพื่อหาสกิลที่ติดตั้งหรือถอนการติดตั้ง
+    description: "โหลด .env เซิร์ฟเวอร์ MCP (mcp) หรือทักษะ (skills) ใหม่"
   browser:
-    description: เชื่อมต่อเครื่องมือเบราว์เซอร์กับเบราว์เซอร์ Chromium-family ของคุณผ่าน CDP หรือสลับไปโหมด Browser Use
+    description: "เชื่อมต่อเครื่องมือเบราว์เซอร์กับเบราว์เซอร์ตระกูล Chromium ที่เปิดอยู่ผ่าน CDP"
   plugins:
     description: แสดงปลั๊กอินที่ติดตั้งไว้และสถานะของปลั๊กอิน
-  commands:
-    description: เรียกดูคำสั่งและสกิลทั้งหมด (แบ่งหน้า)
   help:
-    description: แสดงคำสั่งที่ใช้ได้ (/help skills แสดงคำสั่งสกิล, /help <text> เพื่อกรอง)
+    description: "แสดงคำสั่งที่ใช้ได้ (/help skills แสดงคำสั่งทักษะ ใช้ /help <text> เพื่อกรอง)"
   palette:
     description: เปิดคำสั่งพาเลตแบบ fuzzy (หรือ Ctrl+P)
   restart:
     description: รีสตาร์ตเกตเวย์อย่างนุ่มนวลหลังจากให้งานที่ทำงานอยู่เสร็จสิ้น
   usage:
     description: แสดงการใช้งานโทเคนและข้อจำกัดอัตรา; `reset` เพื่อใช้การรีเซ็ตโควตา Codex ที่สะสมไว้
-  subscription:
-    description: ดูแพ็กเกจ Nous ของคุณและเปลี่ยนในเบราว์เซอร์
   login:
     description: เข้าสู่ระบบด้วยบัญชี Nous (เก็บ connector ของคุณไว้)
-  topup:
-    description: แสดงยอดคงเหลือ Nous ของคุณและจัดการการเรียกเก็บเงินบนพอร์ทัล
+  backup:
+    description: "บันทึกสถานะ ณ ขณะนั้นและจัดการไฟล์โปรไฟล์ที่แชร์ได้ (snapshot, export, import)"
+  billing:
+    description: "ดูยอดคงเหลือและแพ็กเกจ Nous ของคุณ ใช้ `topup` เพื่อเติมเครดิต หรือ `upgrade` เพื่อเปลี่ยนแพ็กเกจ"
   platforms:
-    description: แสดงสถานะแพลตฟอร์มเกตเวย์/ข้อความ
-  platform:
-    description: หยุดชั่วคราว ทำต่อ หรือแสดงรายการแพลตฟอร์มเกตเวย์ที่มีปัญหา
+    description: "แสดงสถานะแพลตฟอร์มส่งข้อความ หยุดหรือลองเชื่อมต่อแพลตฟอร์มที่มีปัญหาต่อ"
   copy:
     description: คัดลอกคำตอบล่าสุดของ assistant ไปยังคลิปบอร์ด
   paste:
@@ -3536,7 +3766,7 @@ slash:
   version:
     description: แสดงเวอร์ชัน Hermes Agent
   debug:
-    description: อัปโหลดรายงานดีบัก (ข้อมูลระบบ + บันทึก) และรับลิงก์ที่แชร์ได้
+    description: "รายงานดีบัก (เวอร์ชัน คีย์การตั้งค่า จำนวนข้อผิดพลาด ไม่รวมข้อความจากบันทึก): แสดงประกาศความเป็นส่วนตัว ใช้ /debug upload เพื่อแชร์ลิงก์"
   quit:
     description: ออกจาก CLI (ใช้ --delete เพื่อลบประวัติเซสชันด้วย)
 tips:
@@ -3564,7 +3794,7 @@ tips:
   t022: /browser connect เชื่อมต่อเครื่องมือเบราว์เซอร์กับเบราว์เซอร์ตระกูล Chromium ที่เปิดอยู่ผ่าน CDP
   t023: /plugins แสดงรายการปลั๊กอินที่ติดตั้งและสถานะ
   t024: /cron จัดการงานตามกำหนดเวลา — ตั้งพรอมต์ซ้ำพร้อมส่งผลไปยังแพลตฟอร์มใดก็ได้
-  t025: /reload-mcp โหลดการตั้งค่าเซิร์ฟเวอร์ MCP ใหม่ทันทีโดยไม่ต้องรีสตาร์ท
+  t025: "/reload mcp โหลดการตั้งค่าเซิร์ฟเวอร์ MCP ใหม่ทันทีโดยไม่ต้องรีสตาร์ท"
   t026: /usage แสดงการใช้งานโทเค็น รายละเอียดค่าใช้จ่าย และระยะเวลาเซสชัน
   t027: /insights แสดงข้อมูลวิเคราะห์การใช้งานย้อนหลัง 30 วัน
   t028: /paste ตรวจหาภาพในคลิปบอร์ดและแนบไปกับข้อความถัดไปของคุณ
@@ -3606,7 +3836,7 @@ tips:
   t064: hermes sessions browse เปิดตัวเลือกเซสชันแบบโต้ตอบพร้อมค้นหา
   t065: hermes sessions stats แสดงจำนวนเซสชันแยกตามแพลตฟอร์มและขนาดฐานข้อมูล
   t066: hermes sessions prune --older-than 30 ล้างเซสชันเก่าออก
-  t067: hermes skills search react --source skills-sh ค้นหาในไดเรกทอรีสาธารณะ skills.sh
+  t067: "hermes skills search airbnb --source browse-sh ค้นหาในไดเรกทอรีสาธารณะของ browse.sh"
   t068: hermes skills check ตรวจสกิลจากฮับที่ติดตั้งเพื่อหาอัปเดตต้นทาง
   t069: hermes skills tap add myorg/skills-repo เพิ่มแหล่งสกิล GitHub แบบกำหนดเอง
   t070: hermes skills snapshot export setup.json ส่งออกการตั้งค่าสกิลของคุณเพื่อสำรองหรือแชร์
@@ -3637,7 +3867,7 @@ tips:
   t095: 'ตั้ง approvals.mode: smart เพื่อให้ LLM อนุมัติคำสั่งที่ปลอดภัยและปฏิเสธคำสั่งเสี่ยงอัตโนมัติ'
   t096: ตั้ง fallback_model ใน config.yaml เพื่อสลับไปผู้ให้บริการสำรองอัตโนมัติเมื่อเกิดปัญหา
   t097: 'ตั้ง privacy.redact_pii: true เพื่อแฮช ID ผู้ใช้และหมายเลขโทรศัพท์ก่อนส่งให้ LLM'
-  t098: 'ตั้ง browser.record_sessions: true เพื่อบันทึกเซสชันเบราว์เซอร์เป็นวิดีโอ WebM อัตโนมัติ'
+  t098: "ตั้งค่า browser.headed: true เพื่อดูหน้าต่าง Chromium ในเครื่องขณะที่เอเจนต์ท่องเว็บ"
   t099: 'ตั้ง worktree: true ใน config.yaml เพื่อสร้าง git worktree ทุกครั้ง (เทียบเท่า hermes -w)'
   t100: 'ตั้ง security.website_blocklist.enabled: true เพื่อบล็อกโดเมนที่ระบุไม่ให้เครื่องมือเว็บเข้าถึง'
   t101: 'ตั้ง cron.wrap_response: false เพื่อส่งผลลัพธ์ดิบของเอเจนต์โดยไม่มีส่วนหัว/ท้ายของ cron'
@@ -3654,8 +3884,8 @@ tips:
   t112: patch รองรับรูปแบบ V4A สำหรับแก้หลายไฟล์ครั้งเดียวในคำสั่งเดียว
   t113: read_file แนะนำชื่อไฟล์ที่คล้ายกันเมื่อหาไฟล์ไม่เจอ
   t114: read_file ตัดข้อมูลซ้ำอัตโนมัติ — การอ่านไฟล์ที่ไม่เปลี่ยนอีกจะคืนสตับแบบเบา
-  t115: browser_vision จับภาพหน้าจอแล้ววิเคราะห์ด้วย AI — ใช้ได้กับ CAPTCHA และเนื้อหาภาพ
-  t116: browser_console ประเมินนิพจน์ JavaScript ได้ในบริบทของหน้าเว็บ
+  t115: "ตั้งค่า browser.user_data_dir เป็นพาธโฟลเดอร์เพื่อใช้โปรไฟล์ Chromium เดิมทุกครั้ง จะได้ไม่ต้องลงชื่อเข้าใช้เว็บไซต์ใหม่เมื่อเปลี่ยนเซสชัน"
+  t116: "browser.chromium_args ใช้เพิ่มแฟล็ก Chromium ให้เซสชันเบราว์เซอร์ในเครื่อง เช่น --lang=de"
   t117: image_generate สร้างภาพด้วย FLUX 2 Pro พร้อมอัปสเกล 2x อัตโนมัติ
   t118: text_to_speech แปลงข้อความเป็นเสียง — เล่นเป็นบับเบิลเสียงบน Telegram
   t119: send_message ส่งไปยังแพลตฟอร์มข้อความที่เชื่อมต่อได้ทุกตัวจากภายในเซสชัน
@@ -3719,13 +3949,13 @@ tips:
   t177: Hermes โหลดบริบทโปรเจกต์จาก .hermes.md, AGENTS.md, CLAUDE.md หรือ .cursorrules (ตัวแรกที่เจอ)
   t178: ไฟล์ AGENTS.md ในซับไดเรกทอรีถูกค้นพบทีละขั้นเมื่อเอเจนต์วนเข้าโฟลเดอร์
   t179: ไฟล์บริบทจำกัดไว้ 20,000 ตัวอักษร โดยตัดส่วนหัว/ท้ายอย่างชาญฉลาด
-  t180: 'มีผู้ให้บริการเบราว์เซอร์ห้าแบบ: local Chromium, Browserbase, Browser Use, Camofox และ Firecrawl'
-  t181: Camofox เป็นเบราว์เซอร์ต่อต้านการตรวจจับ — ฟอร์กจาก Firefox พร้อมปลอมฟิงเกอร์ปรินต์ด้วย C++
-  t182: browser_navigate คืนสแนปช็อตหน้าเว็บอัตโนมัติ — ไม่ต้องเรียก browser_snapshot ต่อ
-  t183: browser_vision เมื่อ annotate=true จะวางป้ายเลขลงบนองค์ประกอบที่โต้ตอบได้
-  t184: hermes mcp เปิดตัวเลือก MCP ที่ Nous อนุมัติแบบโต้ตอบ ติดตั้งได้ในแป้นเดียว
-  t185: hermes mcp catalog แสดงรายการเซิร์ฟเวอร์ MCP ที่ Nous อนุมัติและมากับรีโป
-  t186: hermes mcp install <name> ติดตั้งรายการจากคาตาล็อก ถามข้อมูลรับรอง และให้คุณเลือกเปิดเครื่องมือใด
+  t180: "ระบบเบราว์เซอร์ที่รองรับ: Chromium ในเครื่อง, Lightpanda, Browserbase, Browser Use และ Firecrawl รวมถึง Camofox ในรูปแบบปลั๊กอิน"
+  t181: "ตอนนี้ Camofox (Firefox ที่ป้องกันการตรวจจับ) เป็นปลั๊กอินแล้ว: hermes plugins install camofox"
+  t182: "browser_exec ทำงานหลายขั้นตอนในเบราว์เซอร์ได้ด้วยการเรียก Python ครั้งเดียว ทั้งเปิดหน้าเว็บ ดึงข้อมูล และคลิก"
+  t183: "browser.dialog_policy กำหนดวิธีจัดการกล่องโต้ตอบของหน้าเว็บ: must_respond (เอเจนต์ตอบด้วย browser_dialog), auto_dismiss หรือ auto_accept"
+  t184: "hermes mcp add <name> --url <url> --auth oauth เชื่อมต่อเซิร์ฟเวอร์ MCP ระยะไกลและลงชื่อเข้าใช้ด้วย OAuth"
+  t185: "hermes mcp configure <name> เปิดรายการให้เลือกเครื่องมือของเซิร์ฟเวอร์ที่เอเจนต์มองเห็นได้"
+  t186: "hermes mcp test <name> เชื่อมต่อเซิร์ฟเวอร์ MCP ที่ตั้งค่าไว้และแสดงรายการเครื่องมือ ให้รันคำสั่งนี้ทันทีหลังเพิ่มเซิร์ฟเวอร์"
   t187: เซิร์ฟเวอร์ MCP ตั้งค่าใน config.yaml — รองรับทั้งทรานสปอร์ต stdio และ HTTP
   t188: 'กรองเครื่องมือต่อเซิร์ฟเวอร์ได้: tools.include อนุญาต และ tools.exclude บล็อกเครื่องมือที่ระบุ'
   t189: เซิร์ฟเวอร์ MCP สร้างชุดเครื่องมือขณะรันอัตโนมัติ — ใช้ hermes tools สลับได้แยกตามแพลตฟอร์ม
@@ -3783,12 +4013,12 @@ tips:
   t241: เกตเวย์แคชอินสแตนซ์ AIAgent ต่อเซสชัน — ล้างแคชนี้จะทำให้การแคชพรอมต์ของ Anthropic พัง
   t242: เว็บไซต์ใดก็เปิดเผยสกิลผ่าน /.well-known/skills/index.json ได้ — ฮับสกิลจะค้นพบเองอัตโนมัติ
   t243: ล็อกตรวจสอบสกิลที่ ~/.hermes/skills/.hub/audit.log บันทึกทุกการติดตั้งและถอนการติดตั้ง
-  t244: 'git worktree ที่ค้างเก่าถูก cleaned เองตอนสตาร์ทอัป: ต้นไม้ที่สะอาดและผสานครบจะถูกตัดทิ้ง งานสกปรกหรือยังไม่พุชจะถูกรักษาไว้เสมอ'
+  t244: "ระบบล้างเวิร์กทรี Git เก่าโดยอัตโนมัติ โดยนำเวิร์กทรีที่ผสานแล้วและไม่มีการเปลี่ยนแปลงค้างอยู่ออก ส่วนเวิร์กทรีที่ไม่ได้ใช้งานและยังมีการเปลี่ยนแปลงค้างอยู่หรือยังไม่ได้พุชจะถูกเก็บสำเนาไว้ก่อน กู้คืนได้ด้วย hermes worktree restore"
   t245: โปรไฟล์กำหนดขอบเขตสถานะ Hermes ผ่าน HERMES_HOME ส่วนซับโพรเซสเครื่องมือโฮสต์ยังใช้ HOME จริงของคุณ นอกจาก terminal.home_mode จะเป็น profile
   t246: ตัวแปรสภาพแวดล้อม HERMES_HOME_MODE (ฐานแปด เช่น 0701) กำหนดสิทธิ์ไดเรกทอรีแบบกำหนดเองสำหรับการเข้าถึงของเว็บเซิร์ฟเวอร์
   t247: 'โหมดคอนเทนเนอร์: วาง .container-mode ใน HERMES_HOME แล้ว CLI โฮสต์จะ exec เข้าคอนเทนเนอร์เอง'
   t248: 'Ctrl+C มีลำดับความสำคัญ 5 ขั้น: ยกเลิกการบันทึก → ยกเลิกพรอมต์ → ยกเลิกตัวเลือก → ขัดจังหวะเอเจนต์ → ออก'
-  t249: การขัดจังหวะทุกครั้งขณะเอเจนต์ทำงานถูกบันทึกลง ~/.hermes/interrupt_debug.log พร้อมเวลาประทับ
+  t249: "ระบบบันทึกการขัดจังหวะระหว่างที่เอเจนต์ทำงานลงใน agent.log (ดูด้วย `hermes logs`) ตั้งค่า HERMES_DEBUG_INTERRUPT=1 เพื่อดูรายละเอียด"
   t250: BROWSER_CDP_URL เชื่อมเครื่องมือเบราว์เซอร์กับเบราว์เซอร์ตระกูล Chromium ที่เปิดอยู่ — รับ WebSocket, HTTP หรือ host:port
   t251: BROWSERBASE_ADVANCED_STEALTH=true เปิดการหลบเลี่ยงการตรวจจับขั้นสูงด้วย Chromium แบบกำหนดเอง (Scale Plan)
   t252: CLI สลับไปโหมดกระชับเองเมื่อเทอร์มินัลแคบกว่า 80 คอลัมน์
@@ -3801,7 +4031,7 @@ tips:
   t259: โมเดล GPT และ Codex ได้คำแนะนำพรอมต์ระบบพิเศษสำหรับวินัยการใช้เครื่องมือและการเรียกเครื่องมือบังคับ
   t260: โมเดล Gemini ได้คำสั่งเฉพาะเรื่องเส้นทางสัมบูรณ์ การเรียกเครื่องมือแบบขนาน และคำสั่งที่ไม่โต้ตอบ
   t261: context.engine ใน config.yaml ตั้งเป็นชื่อปลั๊กอินได้ เพื่อใช้กลยุทธ์จัดการบริบทแบบอื่น
-  t262: สแนปช็อตหน้าเว็บที่เกิน 15,000 ตัวอักษรจะถูกตัดหรือสรุปอัตโนมัติ ส่วนสแนปช็อตเต็มถูกบันทึกลง cache/web เพื่ออ่านต่อด้วย read_file
+  t262: "เมื่อใช้เบราว์เซอร์บนคลาวด์ ระบบจะเปิด URL ของ localhost และเครือข่าย LAN ใน Chromium บนเครื่องแทน (browser.auto_local_for_private_urls เปิดไว้โดยค่าเริ่มต้น)"
   t263: 'ตัวบีบอัดทำพรีแพสแบบประหยัดก่อน: ผลลัพธ์เครื่องมือที่เกิน 200 ตัวอักษรจะถูกแทนด้วยตัวแทนข้อความก่อนที่ LLM จะทำงาน'
   t264: เมื่อการบีบอัดพลาด การพยายามครั้งถัดไปจะหยุดพัก 10 นาทีเพื่อไม่ให้ยิง API ถี่เกินไป
   t265: คำสั่งเสี่ยงที่ยาว (>70 ตัวอักษร) มีตัวเลือก view ในพรอมต์อนุมัติ เพื่อดูข้อความเต็มก่อน
@@ -3814,7 +4044,7 @@ tips:
   t272: GPT-5 และ Codex ใช้บทบาท developer แทน system ในรูปแบบข้อความ
   t273: 'ตัวช่วยปรับแต่งรายงานได้: auxiliary.vision.provider, auxiliary.compression.model ฯลฯ ใน config.yaml'
   t274: ไคลเอนต์ตัวช่วยถือว่า main คือนามแฝงผู้ให้บริการ — แปลว่าไปที่ผู้ให้บริการหลักและโมเดลจริงของคุณ
-  t275: hermes claw migrate --dry-run แสดงตัวอย่างการย้ายจาก OpenClaw โดยไม่เขียนอะไรเลย
+  t275: "hermes import-agent openclaw --dry-run แสดงตัวอย่างการย้ายจาก OpenClaw โดยไม่เขียนข้อมูลใด ๆ"
   t276: เส้นทางไฟล์ที่วางมาพร้อมเครื่องหมายคำพูดหรือช่องว่างที่ escape ถูกจัดการให้อัตโนมัติ — ไม่ต้องแก้เอง
   t277: คำสั่งสแลชไม่ทำให้การวางข้อความยาวถูกยุบ — /command พร้อมอาร์กิวเมนต์ใหญ่ทำงานได้ถูกต้อง
   t278: ในโหมดขัดจังหวะ คำสั่งสแลชที่พิมพ์ระหว่างเอเจนต์ทำงานจะข้ามลอจิกการขัดจังหวะและรันทันที
@@ -3825,7 +4055,7 @@ tips:
   t283: พื้นที่กักกันสกิลที่ ~/.hermes/skills/.hub/quarantine/ เก็บสกิลที่รอตรวจความปลอดภัย
   t284: /steer <prompt> แทรกบันทึกหลังการเรียกเครื่องมือครั้งถัดไป — ปรับทิศกลางงานโดยไม่ขัดจังหวะ
   t285: /goal <text> ตั้งเป้าหมายถาวรแบบ Ralph-loop — Hermes ทำต่อเทิร์นต่อเทิร์นเองจนผู้ตัดสินบอกว่าจบ
-  t286: /snapshot create [label] บันทึกสแนปช็อตสถานะเต็มของการตั้งค่า Hermes ส่วน /snapshot restore <id> กู้คืนภายหลัง
+  t286: "/backup snapshot create [label] บันทึกสแนปช็อตสถานะเต็มของการตั้งค่า Hermes ส่วน /backup snapshot restore <id> กู้คืนภายหลัง"
   t287: /copy [N] คัดลอกคำตอบล่าสุดของผู้ช่วยลงคลิปบอร์ด หรือตัวที่ N จากท้ายเมื่อระบุตัวเลข
   t288: /redraw บังคับวาด UI ใหม่ทั้งหมด แก้อาการหน้าจอเพี้ยนหลังปรับขนาด tmux หรือร่องจากการเลือกด้วยเมาส์
   t289: /agents (นามแฝง /tasks) แสดงเอเจนต์ที่ทำงานและงานพื้นหลังที่รันอยู่ในเซสชันปัจจุบัน
@@ -3839,7 +4069,7 @@ tips:
   t297: cronjob ที่ no_agent=True รันสคริปต์ตามเวลาและส่ง stdout ตรง ๆ — ไม่ใช้โทเค็น ไม่ใช้ LLM
   t298: ถ้า stdout ของสคริปต์ cron ว่างเปล่า แปลว่าเตือนเงียบ — ไม่ส่งอะไรเลย เหมาะกับงานเฝ้าขีดจำกัด
   t299: HERMES_CRON_MAX_PARALLEL (ค่าเริ่มต้น 4) จำกัดจำนวนงาน cron ที่รันต่องวด เพื่อไม่ให้พีคค้างคีย์ของคุณ
-  t300: ฮุกเกตเวย์อยู่ที่ ~/.hermes/hooks/<name>/ มี HOOK.yaml + handler.py — ตัวจัดการต้องตั้งชื่อว่า handle
+  t300: "ฮุกเกตเวย์อยู่ที่ ~/.hermes/hooks/<name>/ มี HOOK.yaml + handler.py — ตัวจัดการต้องตั้งชื่อว่า `handle`"
   t301: อีเวนต์ฮุกมี gateway:startup, session:start, agent:step และการสมัครไวด์การ์ด command:*
   t302: วางเช็กลิสต์ ~/.hermes/BOOT.md ไว้ ฮุก gateway:startup จะสั่งรันมันเป็นเอเจนต์ช็อตเดียวทุกครั้งที่บูต
   t303: hermes curator run --dry-run แสดงตัวอย่างว่าตัว curator จะเก็บเข้าคลังหรือรวมอะไร โดยไม่แก้ไขอะไรเลย
@@ -3880,11 +4110,11 @@ tips:
   t338: '/status แสดงข้อมูลเซสชันในพักตาเดียว: ID, หัวข้อ, โมเดล, การใช้โทเค็น และเวลาที่ผ่านไป'
   t339: /image <path> แนบไฟล์ภาพในเครื่องสำหรับพรอมต์ถัดไป โดยไม่ต้องวางหรือลากมาวาง
   t340: /platforms แสดงสถานะการเชื่อมต่อของเกตเวย์และแพลตฟอร์มข้อความจากในแชทได้เลย
-  t341: /commands แสดงรายการคำสั่งสแลชและสกิลที่ติดตั้งทั้งหมดแบบแบ่งหน้า — สะดวกบนแพลตฟอร์มที่ไม่มี Tab completion
+  t341: "/help แสดงคำสั่งสแลชและทักษะที่ติดตั้งทั้งหมดแบบแบ่งหน้า — สะดวกสำหรับแพลตฟอร์มที่ไม่รองรับการเติมคำด้วย Tab"
   t342: /toolsets แสดงชุดเครื่องมือที่ใช้ได้ทั้งหมด เพื่อให้คุณรู้ว่า -t/--toolsets รับค่าอะไร
   t343: /voice tts สลับโหมด TTS ล้วน — เอเจนต์ตอบออกเสียง แต่คุณยังพิมพ์พรอมต์ได้ตามปกติ
-  t344: /reload-skills สแกน ~/.hermes/skills/ ใหม่ เพื่อให้สกิลที่เพิ่งวางโผล่ได้โดยไม่ต้องรีสตาร์ทเซสชัน
-  t345: /indicator kaomoji|emoji|unicode|ascii เลือกรูปแบบตัวบ่งชี้ว่ากำลังทำงานของ TUI ที่แสดงขณะเอเจนต์รัน
+  t344: "/reload skills สแกน ~/.hermes/skills/ อีกครั้งเพื่อให้เห็นทักษะที่เพิ่งเพิ่มโดยไม่ต้องรีสตาร์ตเซสชัน"
+  t345: "/statusbar indicator kaomoji|emoji|unicode|ascii เลือกรูปแบบตัวบ่งชี้ว่ากำลังทำงานของ TUI ที่แสดงขณะเอเจนต์รัน"
   t346: /debug อัปโหลดชุดข้อมูลซัพพอร์ต (ข้อมูลระบบ + ล็อก) และคืนลิงก์ที่แชร์ได้ — ใช้ในแชทก็ได้
   t347: 'hermes -z "<prompt>" คือช็อตเดียวสุด ๆ: คำตอบสุดท้ายออกทาง stdout ไม่มีอะไรอื่น — เหมาะกับการไปป์ในสคริปต์'
   t348: hermes chat --pass-session-id แทรก ID เซสชันเข้าพรอมต์ระบบ เพื่อให้เอเจนต์อ้างถึงตัวเองได้
@@ -3929,3 +4159,33 @@ tips:
     p09: อธิบายข้อผิดพลาดนี้และวิธีแก้ไข
     p10: ตั้งการเตือนหรือกำหนดเวลางานซ้ำ
     p11: พิมพ์ / เพื่อดูคำสั่ง หรือ Ctrl+P เพื่อเปิดพาเลตต์
+account_usage:
+  persistent:
+    summary: "{label}: ใช้ไป {used}% (เหลือ {remaining}%)"
+    reset: "รีเซ็ต {time}"
+    shares: "สัดส่วนการใช้งานแยกตามโมเดล:"
+    unavailable: "ข้อมูลการใช้งานไม่พร้อมให้ดูชั่วคราว"
+plan_usage:
+  level_free: "ฟรี"
+  basis_line: "1× = ราคาของ {model}"
+  resets_in: "รีเซ็ตในอีก {duration}"
+  resets_soon: "จะรีเซ็ตเร็ว ๆ นี้"
+  limit_reached: "ใช้โควตา{name}ครบแล้ว · {resets}"
+  limit_day: "รายวัน"
+  limit_week: "รายสัปดาห์"
+  limit_month: "รายเดือน"
+  limit_top_tier: "รายเดือนสำหรับโมเดลขนาดใหญ่"
+  then_credits: "ตอนนี้โมเดลแบบเสียเงินจะใช้เครดิตของคุณ (จ่ายตามการใช้งาน)"
+  then_credits_large: "ตอนนี้โมเดลขนาดใหญ่จะใช้เครดิตของคุณ (จ่ายตามการใช้งาน)"
+  then_wait: "ระหว่างนี้ใช้ได้เฉพาะโมเดลฟรี"
+  then_wait_large: "ระงับการใช้โมเดลขนาดใหญ่จนกว่าจะรีเซ็ต"
+shared:
+  no_provider_for_profile: "โปรไฟล์ '{profile}' ยังไม่ได้ตั้งค่าผู้ให้บริการโมเดล ต้องเลือกผู้ให้บริการแยกตามโปรไฟล์ ให้รัน `hermes -p {profile} model` หรือตั้งค่า model.provider ใน {config_path}"
+  undo_rollback:
+    list: "↶ ไฟล์ที่เปลี่ยนไปในรอบที่เลิกทำ: {files} รัน /rollback เพื่อดูเช็กพอยต์และกู้คืนไฟล์"
+    more: "+{count} รายการเพิ่มเติม"
+commands:
+  retired: "ตอนนี้ `/{old}` เปลี่ยนเป็น `/{new}` แล้ว"
+  platforms_messaging_only: "`/platforms {action}` ทำงานกับอะแดปเตอร์ของเกตเวย์ที่กำลังทำงานอยู่ โปรดส่งคำสั่งนี้จากแชตในแอปส่งข้อความ"
+  backup_usage: "วิธีใช้: /backup <subcommand>\n/backup snapshot [list|create [label]|restore <id>|prune [N]] — จัดการสำเนาการตั้งค่าและสถานะของ Hermes ณ เวลาต่าง ๆ\n/backup export [profile] [-o output.tar.gz] — ส่งออกโปรไฟล์เป็นไฟล์เก็บถาวรที่แชร์ได้\n/backup import <archive.tar.gz> [--name <name>] — นำเข้าไฟล์เก็บถาวรที่แชร์มาเป็นโปรไฟล์ใหม่"
+  reload_usage: "วิธีใช้: /reload <mcp|skills>\n/reload mcp — โหลดเซิร์ฟเวอร์ MCP จากการตั้งค่าอีกครั้ง\n/reload skills — สแกน ~/.hermes/skills/ อีกครั้งเพื่อค้นหาทักษะที่เพิ่งติดตั้งหรือลบออก"
