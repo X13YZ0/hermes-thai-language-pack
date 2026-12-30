@@ -1,36 +1,82 @@
-# Thai Language Pack – แพ็กภาษาไทยสำหรับ Hermes
+![Thai Language Pack · แพ็กภาษาไทยสำหรับ Hermes Agent](docs/images/thai-language-pack.png)
 
-ชุดภาษา `hermes-thai-language-pack` รุ่น 1.1.2 สำหรับ Desktop รวมหน้าตาใหม่, CLI/Gateway และ TUI ใช้รหัสภาษา `th` อ้างอิง Hermes Agent 1.1.2 เฉพาะข้อความส่วนติดต่อผู้ใช้ ไม่เปลี่ยนภาษาในบทสนทนาและไม่แปลผลลัพธ์เครื่องมือ
+**[ดาวน์โหลด ZIP รุ่น 1.1.2](https://github.com/X13YZ0/hermes-thai-language-pack/releases/download/v1.1.2/hermes-thai-language-pack-1.1.2.zip)** · [บันทึกประจำรุ่น](https://github.com/X13YZ0/hermes-thai-language-pack/releases/latest) · [แจ้งคำแปลผิด](https://github.com/X13YZ0/hermes-thai-language-pack/issues/new) · [MIT](LICENSE)
 
-## เครดิตและสัญญาอนุญาต
+ใช้เมนู ปุ่ม และข้อความระบบของ **Hermes Agent 1.1.2** เป็นภาษาไทยบน Desktop, CLI, Gateway และ TUI แพ็กนี้ไม่เปลี่ยนภาษาที่เอเจนต์ใช้ตอบแชต และไม่แปลผลลัพธ์จากเครื่องมือ
 
-พัฒนาต่อยอดจาก [shoesroom13/hermes-lang-thai](https://github.com/shoesroom13/hermes-lang-thai/tree/0c2f11bba4225fca17c7bf348c350bf55c3fdc18) รุ่น 1.1.0 โดย **shoesroom13** — Copyright (c) 2026 shoesroom13. ขอบคุณสำหรับคำแปลต้นฉบับ ชุดนี้เป็นงานต่อยอดอิสระ ไม่ใช่รุ่นทางการของผู้เขียนเดิมหรือ Nous Research หากแจกจ่ายต่อให้เก็บไฟล์ [LICENSE](LICENSE) ฉบับเต็มไว้ด้วย (MIT)
+Community Thai translation for Hermes Agent. Maintained by [X13YZ0](https://github.com/X13YZ0), based on [shoesroom13/hermes-lang-thai](https://github.com/shoesroom13/hermes-lang-thai).
 
-สิ่งที่เพิ่ม: ปรับชุดข้อความตาม [Hermes v1.1.2](https://github.com/NousResearch/hermes-agent/tree/v1.1.2) รวมข้อความในหน้าตาใหม่ แก้ตัวแปรและศัพท์บางส่วน เพิ่มอภิธานศัพท์ ตัวตรวจการเปลี่ยนแปลงและเครื่องมือสร้าง ZIP
+## ติดตั้งจาก GitHub
 
-## ความครอบคลุมเทียบกับ Hermes Agent 1.1.2
+หากเปิดแพ็กภาษาไทยอื่นอยู่ ให้ปิดแพ็กนั้นก่อน เพราะทุกแพ็กใช้รหัสภาษา `th` ร่วมกัน จากนั้นเปิด Terminal หรือ PowerShell แล้วรันคำสั่งต่อไปนี้ทีละบรรทัด
 
-| ส่วน | คีย์ที่พบในแพ็ก / คีย์อ้างอิง |
-|---|---:|
-| Desktop รวมหน้าตาใหม่ | 8,012 / 8,032 |
-| CLI, Gateway และแพลตฟอร์ม | 3,704 / 3,704 |
-| TUI | 1,482 / 1,482 |
-| รวม | 13,198 / 13,218 (99.85%) |
+```sh
+hermes plugins install X13YZ0/hermes-thai-language-pack --ref 4cab289ea7e4aec18508410f55958cdc5d2350c5 --no-enable
+hermes plugins enable hermes-thai-language-pack
+hermes config set display.language th
+```
 
-เพิ่มคีย์ที่ตรงกับรุ่นนี้ 3,747 รายการจากต้นฉบับ คงภาษาอังกฤษไว้ 20 รายการบน Desktop เพราะต้องแสดงหลายค่าหรือเปลี่ยนข้อความตามเงื่อนไข เช่น คำแนะนำในช่องพิมพ์ และปุ่มแสดง/ซ่อนแถบด้านข้าง เปอร์เซ็นต์นี้นับตามคีย์ ไม่ใช่สัดส่วนข้อความที่มองเห็นบนหน้าจอ
+หากเห็นคำเตือน `custom (unreviewed) source` หมายถึงกำลังติดตั้งจาก GitHub ของโครงการนี้โดยตรง รุ่นนี้ยังไม่ได้ผ่านการตรวจของ Hermes Market
 
-## ใช้งานบน Windows
+ปิดแล้วเปิด Hermes ใหม่ ตรวจที่ **การตั้งค่า → รูปลักษณ์ → ภาษา** ควรเห็น **ภาษาไทย (Thai Language Pack)** หากใช้ Gateway หรือ TUI ให้เริ่มส่วนที่เปิดค้างไว้ใหม่ด้วย
 
-1. เลือกใช้แพ็กภาษาไทยเพียงชุดเดียว เพราะแพ็กเดิมและ Thai Language Pack ใช้ `th` เหมือนกัน หากมีของเดิม ให้ปิดใช้งานก่อนและอย่าเขียนทับโฟลเดอร์เดิม
-2. ใน PowerShell ใช้ `hermes config path` เพื่อดูที่ตั้ง `config.yaml` ของโปรไฟล์ที่ต้องการ เปิดโฟลเดอร์ที่เก็บไฟล์นั้น แล้วสร้าง `plugins\hermes-thai-language-pack` ถ้ายังไม่มี แตก ZIP ลงในโฟลเดอร์นี้โดยตรง ตรวจว่าได้ `plugins\hermes-thai-language-pack\plugin.yaml` และ `locales` อยู่ข้างกัน
-3. เรียก `hermes plugins info hermes-thai-language-pack` เพื่อตรวจสอบแพ็ก แล้ว `hermes plugins enable hermes-thai-language-pack` หากยังไม่เปิดใช้ ปิดแล้วเปิด Hermes ใหม่ เลือก **ภาษาไทย (Thai Language Pack)** ในตัวเลือกภาษา หรือเรียก `hermes config set display.language th` แล้วเริ่ม Gateway/TUI ที่เปิดอยู่ใหม่
-4. หากต้องการย้อนกลับ ให้เลือกภาษาเดิมก่อน (เช่น `hermes config set display.language en`) แล้วใช้ `hermes plugins disable hermes-thai-language-pack` และเริ่มแอปใหม่
+<details>
+<summary><strong>ติดตั้งจาก ZIP บน Windows</strong></summary>
 
-แพ็กนี้มีแต่ข้อมูล ไม่มีโค้ดที่รันเมื่อโหลด ไม่ต้องติดตั้ง Python เพิ่มเพื่อใช้งานแพ็ก
+1. ดาวน์โหลด [hermes-thai-language-pack-1.1.2.zip](https://github.com/X13YZ0/hermes-thai-language-pack/releases/download/v1.1.2/hermes-thai-language-pack-1.1.2.zip) จากหน้า Release ไม่ใช่ไฟล์ Source code
+2. รัน `hermes config path` ใน PowerShell แล้วเปิดโฟลเดอร์ที่มี `config.yaml` ของโปรไฟล์ที่ต้องการ
+3. สร้างโฟลเดอร์ `plugins\hermes-thai-language-pack` หากยังไม่มี แล้วแตก ZIP ลงในนั้นโดยตรง อย่าเขียนทับแพ็กเดิม ตรวจว่า `plugin.yaml` อยู่ข้างโฟลเดอร์ `locales` โดยไม่มีโฟลเดอร์ซ้อนอีกชั้น
+4. รันคำสั่งด้านล่าง แล้วเปิด Hermes ใหม่
 
-## ตรวจคำแปลหลังอัปเดต (สำหรับผู้พัฒนา)
+```powershell
+hermes plugins info hermes-thai-language-pack
+hermes plugins enable hermes-thai-language-pack
+hermes config set display.language th
+```
 
-จากโฟลเดอร์โครงการ ใช้ Python 3.10+ และ PyYAML 6 ในสภาพแวดล้อมพัฒนาของคุณ ดูตำแหน่ง Install directory ด้วย `hermes --version` แล้วใช้โฟลเดอร์ `locales` ในนั้นเป็นแหล่งอ้างอิง ไม่ใช่ `locales` ของปลั๊กอิน
+ไฟล์ ZIP มีเฉพาะข้อมูลภาษา เอกสาร และใบอนุญาต ไม่ต้องติดตั้ง Python เพิ่มเพื่อใช้แพ็ก
+
+SHA-256 ของ ZIP ที่เผยแพร่ใน GitHub Release v1.1.2: `5546b3688b17bbeffe4845b898e83230ba95c72a1e9d7a707fec7b819393d9f3`
+
+</details>
+
+<details>
+<summary><strong>ยังเห็นภาษาอังกฤษ หรืออยากเปลี่ยนกลับ</strong></summary>
+
+ตรวจด้วย `hermes config get display.language` ว่าได้ `th` และใช้ `hermes plugins info hermes-thai-language-pack` เพื่อตรวจว่าเปิดใช้งานแล้ว หากยังเห็นภาษาอังกฤษเฉพาะบางจุด อาจเป็นข้อความที่แพ็กยังไม่รองรับ
+
+หากต้องการกลับไปใช้ภาษาอังกฤษ ให้เปลี่ยนภาษาก่อนปิดแพ็ก แล้วเปิด Hermes ใหม่
+
+```sh
+hermes config set display.language en
+hermes plugins disable hermes-thai-language-pack
+```
+
+</details>
+
+## แปลไปแล้วเท่าไร
+
+เทียบกับรายการข้อความของ [Hermes Agent 1.1.2](https://github.com/NousResearch/hermes-agent/tree/v1.1.2) โดยนับเฉพาะคีย์ที่ตรงกับต้นฉบับภาษาอังกฤษ
+
+| ส่วนที่ใช้งาน | คีย์ในแพ็ก | คีย์อ้างอิง | คีย์ที่ขาด |
+| :--- | ---: | ---: | ---: |
+| Desktop รวมหน้าตาใหม่ | 8,012 | 8,032 | 20 |
+| CLI, Gateway และแพลตฟอร์ม | 3,704 | 3,704 | 0 |
+| TUI | 1,482 | 1,482 | 0 |
+| **รวม** | **13,198** | **13,218** | **20** |
+
+**99.85% คือสัดส่วนคีย์ที่พบ** ไม่ใช่คะแนนคุณภาพหรือสัดส่วนหน้าจอที่แปลครบ แพ็กนี้เพิ่มคีย์ที่ตรงกับรุ่นอ้างอิง 3,747 รายการจากต้นฉบับ ส่วน 20 คีย์บน Desktop เช่น คำแนะนำในช่องพิมพ์และปุ่มแสดงหรือซ่อนแถบด้านข้าง ต้องเปลี่ยนตามเงื่อนไขหรือแสดงหลายค่า จึงคงข้อความเดิมไว้
+
+[รายงานก่อนปรับ](reports/baseline.json) · [ผลตรวจและรายการคีย์ที่ขาด](reports/coverage.json) · [แนวทางคำแปล](GLOSSARY.md)
+
+## ช่วยปรับภาษาไทย
+
+[เปิด Issue](https://github.com/X13YZ0/hermes-thai-language-pack/issues/new) แล้วระบุรุ่น Hermes ชื่อหน้าจอ ข้อความที่พบ และคำที่อยากใช้แทน เช่น **งานตามกำหนดเวลา → Cron ใหม่ → สร้างงานใหม่** หากแนบภาพ โปรดปิดบังข้อมูลส่วนตัวก่อน
+
+<details>
+<summary><strong>สำหรับผู้พัฒนา: ตรวจคำแปลและสร้าง ZIP</strong></summary>
+
+ใช้ Python 3.10 ขึ้นไปกับ PyYAML 6 รัน `hermes --version` เพื่อดูตำแหน่งติดตั้ง แล้วระบุโฟลเดอร์ `locales` ของ Hermes ไม่ใช่ของปลั๊กอิน
 
 ```powershell
 python -m pip install 'PyYAML>=6,<7'
@@ -41,6 +87,14 @@ hermes plugins validate . --json
 python tools/package.py dist/hermes-thai-language-pack-1.1.2.zip
 ```
 
-ตัวตรวจทำงานในเครื่องเมื่อเรียกใช้ ไม่ส่งข้อความออกไปภายนอก อ่าน `en.yaml`, `_keys.desktop.json` และ `_keys.tui.json` ตรวจคีย์ที่ขาด (`missing`) หรือเลิกใช้ (`obsolete`) ค่า YAML ซ้ำ/ผิดชนิด และตัวแปรของ Core รวมถึง `{name}` ในข้อความ Desktop 4 รายการที่กำหนดไว้ใน `DESKTOP_NAMED` (`format_errors`) คีย์ที่ขาดใช้ภาษาอังกฤษของ Hermes แทน ไม่ควรเติมข้อความเดาเพื่อให้ตัวเลขครบ โดยเฉพาะคีย์ที่ต้องอาศัยอาร์เรย์หรือเงื่อนไข
+ตัวตรวจอ่าน `en.yaml`, `_keys.desktop.json` และ `_keys.tui.json` ในเครื่อง ตรวจคีย์ที่ขาดหรือเลิกใช้ คีย์ซ้ำ ชนิดข้อมูล และตัวแปรของ Core รวมถึง `{name}` ในข้อความ Desktop 4 รายการที่ระบุใน `DESKTOP_NAMED` ไฟล์อ้างอิง Desktop และ TUI มีเฉพาะชื่อคีย์ จึงต้องตรวจความหมายและลำดับอาร์กิวเมนต์กับข้อความภาษาอังกฤษแยกต่างหาก
 
-รหัสจบ 0 = ตรวจผ่าน, 1 = พบตัวแปรที่ตรวจสอบไม่ตรงกับต้นฉบับ หรือเมื่อใช้ `--strict` แล้วยังมีคีย์ขาดหรือเลิกใช้, 2 = อ่านข้อมูลไม่ได้หรือรูปแบบไม่ถูกต้อง ไฟล์ JSON ของ Desktop และ TUI มีเฉพาะชื่อคีย์ จึงต้องตรวจอาร์กิวเมนต์และความหมายจากต้นฉบับภาษาอังกฤษแยกต่างหาก จำนวนคีย์ตรงกันไม่ใช่ผลทดสอบการแสดงผลทุกหน้าจอ ดู `reports/baseline.json`, `reports/coverage.json` และ `GLOSSARY.md` ในคลังซอร์สโค้ด
+รหัสจบ `0` หมายถึงผ่าน, `1` หมายถึงตัวแปรไม่ตรง หรือพบคีย์ขาดหรือเลิกใช้ในโหมด `--strict` และ `2` หมายถึงอ่านข้อมูลไม่ได้หรือรูปแบบไม่ถูกต้อง รุ่นนี้ `--strict` จะคืนค่า `1` เพราะมี 20 คีย์ที่ตั้งใจเว้นไว้ เครื่องมือสร้าง ZIP จะไม่เขียนทับไฟล์เดิม
+
+</details>
+
+## เครดิตและสัญญาอนุญาต
+
+พัฒนาต่อยอดจาก [shoesroom13/hermes-lang-thai รุ่น 1.1.0](https://github.com/shoesroom13/hermes-lang-thai/tree/0c2f11bba4225fca17c7bf348c350bf55c3fdc18) โดย **shoesroom13** · Copyright (c) 2026 shoesroom13
+
+โครงการนี้ดูแลแยกจากต้นฉบับ ไม่ใช่รุ่นทางการของผู้เขียนเดิมหรือ Nous Research หากแจกจ่ายต่อ โปรดแนบ [ใบอนุญาต MIT ฉบับเต็ม](LICENSE) และข้อความลิขสิทธิ์เดิมไว้ด้วย
