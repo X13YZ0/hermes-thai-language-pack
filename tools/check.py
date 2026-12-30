@@ -9,6 +9,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Hermes 1.1.2 exports key names but not UI parameter signatures. Keep
+# these named fields in sync with overviewActions and en_local_models.ts.
+DESKTOP_NAMED = {
+    'redesign.overviewActions.disconnectedTitle': '{name}',
+    'settings.localModels.browseDownloadAria': '{name}',
+    'settings.localModels.browseDownloadStarted': '{name}',
+    'settings.localModels.sideloadDone': '{name}',
+}
+
 
 class UniqueLoader(yaml.SafeLoader):
     def construct_mapping(self, node, deep=False):
@@ -66,13 +75,13 @@ def audit(ref, directory):
         actual = catalog(directory / f'th{suffix}.yaml')
         common = expected.intersection(actual)
         errors = []
-        if name == 'core':
-            for key in sorted(common):
-                try:
-                    if slots(english[key]) != slots(actual[key]):
-                        errors.append(key)
-                except ValueError:
+        references = {'core': english, 'desktop': DESKTOP_NAMED}.get(name, {})
+        for key in sorted(common.intersection(references)):
+            try:
+                if slots(references[key]) != slots(actual[key]):
                     errors.append(key)
+            except ValueError:
+                errors.append(key)
         results[name] = dict(format_errors=errors, matched=len(common), total=len(expected),
                              missing=sorted(expected - actual.keys()),
                              obsolete=sorted(actual.keys() - expected))

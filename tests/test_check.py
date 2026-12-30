@@ -40,6 +40,25 @@ class CatalogDiff(unittest.TestCase):
         self.assertEqual(delta['core']['matched'], 1)
         self.assertEqual(self.check('--strict').returncode, 1)
 
+    def test_new_core_and_tui_keys_are_listed(self):
+        self.write('en.yaml', 'chat.greet: Hi {name}\nchat.new: New')
+        self.write('_keys.tui.json', '["title", "more"]')
+        delta = json.loads(self.check().stdout)
+        self.assertEqual(delta['core']['missing'], ['chat.new'])
+        self.assertEqual(delta['tui']['missing'], ['more'])
+
+    def test_reviewed_desktop_names_must_not_change(self):
+        key = 'redesign.overviewActions.disconnectedTitle'
+        self.write('_keys.desktop.json', json.dumps({'keys': [key]}))
+        for wrong in ['{wrong}', 'ไม่มีชื่อ', '{0}', '{name} {name}']:
+            with self.subTest(wrong=wrong):
+                self.write('locales/th.desktop.yaml', f'{key}: "{wrong} ขาดการเชื่อมต่อ"')
+                result = self.check()
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(json.loads(result.stdout)['desktop']['format_errors'], [key])
+        self.write('locales/th.desktop.yaml', key + ': "{name} ขาดการเชื่อมต่อ"')
+        self.assertEqual(self.check().returncode, 0)
+
     def test_invalid_yaml_is_not_silently_counted(self):
         for bad in ['a: foo\na: bar', 'a.b: hi\na:\n  b: foo', 'a: false',
                     'b: [x, y]', 'a: " "', 'on: test', '{}', 'no mapping']:
