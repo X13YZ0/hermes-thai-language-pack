@@ -12,7 +12,8 @@ from check import catalog
 class Pack(unittest.TestCase):
     def test_manifest_and_credit(self):
         plugin = yaml.safe_load((ROOT / 'plugin.yaml').read_text(encoding='utf-8'))
-        self.assertEqual(plugin['name'], 'hermes-lang-th-plus')
+        self.assertEqual(plugin['name'], 'hermes-siam-ui')
+        self.assertEqual(plugin['provides_locales'][0]['endonym'], 'ไทย (Siam UI)')
         self.assertEqual(plugin['provides_locales'][0]['id'], 'th')
         self.assertIn('Copyright (c) 2026 shoesroom13', (ROOT / 'LICENSE').read_text())
         self.assertIn('shoesroom13/hermes-lang-thai', (ROOT / 'README.md').read_text(encoding='utf-8'))

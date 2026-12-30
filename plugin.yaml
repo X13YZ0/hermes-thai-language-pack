@@ -1,7 +1,7 @@
-name: hermes-lang-th-plus
-version: 1.2.0
-description: Thai Plus (ภาษาไทย) for Hermes Desktop, CLI, Gateway and TUI, based on shoesroom13/hermes-lang-thai
+name: hermes-siam-ui
+version: 1.2.1
+description: Siam UI (ภาษาไทย) for Hermes Desktop, CLI, Gateway and TUI, based on shoesroom13/hermes-lang-thai
 provides_locales:
   - id: th
-    endonym: ไทย
+    endonym: ไทย (Siam UI)
     rtl: false

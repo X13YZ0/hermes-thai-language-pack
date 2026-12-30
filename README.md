@@ -1,6 +1,6 @@
-# Hermes Thai Plus · ภาษาไทยสำหรับ Hermes
+# Siam UI · ภาษาไทยสำหรับ Hermes
 
-ชุดภาษา `hermes-lang-th-plus` รุ่น 1.2.0 สำหรับ Desktop รวมหน้าตาใหม่, CLI/Gateway และ TUI ใช้รหัสภาษา `th` อ้างอิง Hermes Agent 1.1.2 เฉพาะข้อความส่วนติดต่อผู้ใช้ ไม่เปลี่ยนภาษาในบทสนทนาและไม่แปลผลลัพธ์เครื่องมือ
+ชุดภาษา `hermes-siam-ui` รุ่น 1.2.1 สำหรับ Desktop รวมหน้าตาใหม่, CLI/Gateway และ TUI ใช้รหัสภาษา `th` อ้างอิง Hermes Agent 1.1.2 เฉพาะข้อความส่วนติดต่อผู้ใช้ ไม่เปลี่ยนภาษาในบทสนทนาและไม่แปลผลลัพธ์เครื่องมือ
 
 ## เครดิตและสัญญาอนุญาต
 
@@ -21,10 +21,10 @@
 
 ## ใช้งานบน Windows
 
-1. เลือกใช้แพ็กภาษาไทยเพียงชุดเดียว เพราะแพ็กเดิมและ Plus ใช้ `th` เหมือนกัน หากมีของเดิม ให้ปิดใช้งานก่อนและอย่าเขียนทับโฟลเดอร์เดิม
-2. ใน PowerShell ใช้ `hermes config path` เพื่อดูที่ตั้ง `config.yaml` ของโปรไฟล์ที่ต้องการ เปิดโฟลเดอร์ที่เก็บไฟล์นั้น แล้วสร้าง `plugins\hermes-lang-th-plus` ถ้ายังไม่มี แตก ZIP ลงในโฟลเดอร์นี้โดยตรง ตรวจว่าได้ `plugins\hermes-lang-th-plus\plugin.yaml` และ `locales` อยู่ข้างกัน
-3. เรียก `hermes plugins info hermes-lang-th-plus` เพื่อตรวจสอบแพ็ก แล้ว `hermes plugins enable hermes-lang-th-plus` หากยังไม่เปิดใช้ ปิดแล้วเปิด Hermes ใหม่ เลือก **ไทย** ในตัวเลือกภาษา หรือเรียก `hermes config set display.language th` แล้วเริ่ม Gateway/TUI ที่เปิดอยู่ใหม่
-4. หากต้องการย้อนกลับ ให้เลือกภาษาเดิมก่อน (เช่น `hermes config set display.language en`) แล้วใช้ `hermes plugins disable hermes-lang-th-plus` และเริ่มแอปใหม่
+1. เลือกใช้แพ็กภาษาไทยเพียงชุดเดียว เพราะแพ็กเดิมและ Siam UI ใช้ `th` เหมือนกัน หากมีของเดิม ให้ปิดใช้งานก่อนและอย่าเขียนทับโฟลเดอร์เดิม
+2. ใน PowerShell ใช้ `hermes config path` เพื่อดูที่ตั้ง `config.yaml` ของโปรไฟล์ที่ต้องการ เปิดโฟลเดอร์ที่เก็บไฟล์นั้น แล้วสร้าง `plugins\hermes-siam-ui` ถ้ายังไม่มี แตก ZIP ลงในโฟลเดอร์นี้โดยตรง ตรวจว่าได้ `plugins\hermes-siam-ui\plugin.yaml` และ `locales` อยู่ข้างกัน
+3. เรียก `hermes plugins info hermes-siam-ui` เพื่อตรวจสอบแพ็ก แล้ว `hermes plugins enable hermes-siam-ui` หากยังไม่เปิดใช้ ปิดแล้วเปิด Hermes ใหม่ เลือก **ไทย (Siam UI)** ในตัวเลือกภาษา หรือเรียก `hermes config set display.language th` แล้วเริ่ม Gateway/TUI ที่เปิดอยู่ใหม่
+4. หากต้องการย้อนกลับ ให้เลือกภาษาเดิมก่อน (เช่น `hermes config set display.language en`) แล้วใช้ `hermes plugins disable hermes-siam-ui` และเริ่มแอปใหม่
 
 แพ็กนี้มีแต่ข้อมูล ไม่มีโค้ดที่รันเมื่อโหลด ไม่ต้องติดตั้ง Python เพิ่มเพื่อใช้งานแพ็ก
 
@@ -38,7 +38,7 @@ python tools/check.py --reference "C:\path\to\hermes-agent\locales"
 python tools/check.py --reference "C:\path\to\hermes-agent\locales" --json --strict
 python -m unittest discover -s tests
 hermes plugins validate . --json
-python tools/package.py dist/Thai-Plus.zip
+python tools/package.py dist/hermes-siam-ui-1.2.1.zip
 ```
 
 ตัวตรวจทำงานในเครื่องเมื่อเรียกใช้ ไม่ส่งข้อความออกไปภายนอก อ่าน `en.yaml`, `_keys.desktop.json` และ `_keys.tui.json` ตรวจคีย์ที่ขาด (`missing`) หรือเลิกใช้ (`obsolete`) ค่า YAML ซ้ำ/ผิดชนิด และตัวแปรของ Core รวมถึง `{name}` ในข้อความ Desktop 4 รายการที่กำหนดไว้ใน `DESKTOP_NAMED` (`format_errors`) คีย์ที่ขาดใช้ภาษาอังกฤษของ Hermes แทน ไม่ควรเติมข้อความเดาเพื่อให้ตัวเลขครบ โดยเฉพาะคีย์ที่ต้องอาศัยอาร์เรย์หรือเงื่อนไข
